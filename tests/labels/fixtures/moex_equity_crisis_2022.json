@@ -1,0 +1,18 @@
+{
+  "version": "moex-equity-crisis-fixture/2022.1",
+  "timezone": "Europe/Moscow",
+  "start": "2022-02-25",
+  "end": "2022-03-24",
+  "opens": ["2022-02-25T10:00:00", "2022-03-24T10:00:00"],
+  "closed_weekdays": [
+    "2022-02-28", "2022-03-01", "2022-03-02", "2022-03-03", "2022-03-04",
+    "2022-03-07", "2022-03-08", "2022-03-09", "2022-03-10", "2022-03-11",
+    "2022-03-14", "2022-03-15", "2022-03-16", "2022-03-17", "2022-03-18",
+    "2022-03-21", "2022-03-22", "2022-03-23"
+  ],
+  "sources": [
+    "https://www.cbr.ru/collection/collection/file/46299/ar_2022_e.pdf",
+    "https://www.moex.com/n45535?nt=201"
+  ],
+  "scope": "Crisis fixture for an equity admitted at the limited 24 March reopening; not an OFZ calendar or an eligibility registry."
+}

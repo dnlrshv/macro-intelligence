@@ -1,0 +1,105 @@
+[
+  {
+    "symbol": "FIVE",
+    "target_id": "EQ.MOEX.X5",
+    "isin": "US98387E2054",
+    "type": "depositary_receipt",
+    "valid_from": "2018-02-01",
+    "valid_to": "2024-04-04",
+    "status": "delisted",
+    "sources": [
+      "https://www.x5.ru/ru/PublishingImages/Pages/Media/News/X5-MOEX.pdf",
+      "https://www.moex.com/n68669",
+      "https://www.moex.com/n75052"
+    ]
+  },
+  {
+    "symbol": "X5",
+    "target_id": "EQ.MOEX.X5",
+    "isin": "RU000A108X38",
+    "type": "common_share",
+    "valid_from": "2025-01-09",
+    "valid_to": "",
+    "status": "active",
+    "sources": [
+      "https://www.x5.ru/ru/investors/shares/"
+    ]
+  },
+  {
+    "symbol": "HEAD",
+    "target_id": "EQ.MOEX.HEAD",
+    "isin": "RU000A107662",
+    "type": "common_share",
+    "valid_from": "2024-09-26",
+    "valid_to": "",
+    "status": "active",
+    "sources": [
+      "https://www.moex.com/n73195"
+    ]
+  },
+  {
+    "symbol": "POLY",
+    "target_id": "EQ.MOEX.POLY",
+    "isin": "JE00B6T5S470",
+    "type": "common_share",
+    "valid_from": "2013-12-19",
+    "valid_to": "2024-09-25",
+    "status": "delisted",
+    "sources": [
+      "https://www.moex.com/n67677",
+      "https://www.moex.com/n72454"
+    ]
+  },
+  {
+    "symbol": "YNDX",
+    "target_id": "EQ.MOEX.YDEX",
+    "isin": "NL0009805522",
+    "type": "common_share",
+    "valid_from": "2014-06-04",
+    "valid_to": "2024-07-09",
+    "status": "renamed",
+    "sources": [
+      "https://www.moex.com/n69473?nt=0"
+    ]
+  },
+  {
+    "symbol": "YDEX",
+    "target_id": "EQ.MOEX.YDEX",
+    "isin": "RU000A107T19",
+    "type": "common_share",
+    "valid_from": "2024-07-24",
+    "valid_to": "",
+    "status": "active",
+    "sources": [
+      "https://www.moex.com/n71076"
+    ]
+  },
+  {
+    "symbol": "TCSG",
+    "target_id": "EQ.MOEX.T",
+    "isin": "US87238U2033",
+    "type": "depositary_receipt",
+    "valid_from": "2019-10-28",
+    "valid_to": "2024-02-19",
+    "status": "renamed",
+    "sources": [
+      "https://www.moex.com/n67851",
+      "https://www.moex.com/n67373?nt=0",
+      "https://www.moex.com/n68303?nt=101"
+    ]
+  },
+  {
+    "symbol": "TCSG",
+    "target_id": "EQ.MOEX.T",
+    "isin": "RU000A107UL4",
+    "type": "common_share",
+    "valid_from": "2024-03-18",
+    "valid_to": "2024-11-27",
+    "status": "renamed",
+    "sources": [
+      "https://www.moex.com/n67851",
+      "https://www.moex.com/n67373?nt=0",
+      "https://www.moex.com/n68303?nt=101"
+    ]
+  }
+]

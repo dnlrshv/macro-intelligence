@@ -1,0 +1,7 @@
+[
+  {"name": "simple_price_not_log", "kind": "price", "unit": "price", "basis": "main_open", "start": 100, "end": 110, "expected": 0.1, "outcome_unit": "fraction"},
+  {"name": "negative_yield_percentage_points", "kind": "yield", "unit": "percent", "basis": "main_open", "start": -0.25, "end": 0, "expected": 25, "outcome_unit": "bp"},
+  {"name": "yield_fraction", "kind": "yield", "unit": "fraction", "basis": "main_open", "start": 0.0425, "end": 0.0450, "expected": 25, "outcome_unit": "bp"},
+  {"name": "yield_bp", "kind": "yield", "unit": "bp", "basis": "main_open", "start": 425, "end": 450, "expected": 25, "outcome_unit": "bp"},
+  {"name": "dividend_adjusted_ex_date", "kind": "equity", "unit": "price", "basis": "dividend_adjusted_open", "start": 90, "end": 90, "expected": 0, "outcome_unit": "fraction"}
+]

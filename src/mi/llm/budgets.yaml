@@ -1,0 +1,11 @@
+# Monthly USD budget per paid-API account (Q9b). 0 or a missing account = disabled: MI refuses
+# every call on that account. Owner-editable: copy to <MI_DATA_ROOT>/etc/llm_budgets.yaml to
+# override (the data-root copy replaces this file entirely). Spend = settled + still-reserved USD
+# per UTC calendar month, synchronous calls and provider Batch API requests alike; per-seat
+# weekly USD caps live on the seats in annotation_panel.yaml. Owner 2026-11-24: OpenAI and
+# Anthropic USD 200/month each; DeepSeek has no balance (never use deepseek seats).
+version: 1
+monthly_usd:
+  openai: 200
+  anthropic: 200
+  deepseek: 0

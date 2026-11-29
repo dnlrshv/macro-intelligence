@@ -1,0 +1,106 @@
+#!/bin/bash
+# pg-init-cluster ENV_FILE [--apply]
+#
+# Creates the production Postgres cluster at $MI_PG_DATA (mi-fast) with pgvector, using
+# the rendered postgresql.mi.conf and pg_hba.conf from $MI_ETC_DIR. Without --apply it only
+# prints the plan. It never touches an existing cluster: a non-empty $MI_PG_DATA is refused.
+# The cluster is started briefly to create the database and the vector extension, then
+# stopped; from then on the com.mi.postgres LaunchAgent runs it. If any step after the start
+# fails (or the script is interrupted), an exit trap stops that temporary server, so it is
+# never left running outside launchd; the partial cluster is kept for inspection.
+# PGDATA, the socket directory and the log must resolve (symlinks followed) inside their roots.
+set -euo pipefail
+
+env_file=${1:-}
+apply=0
+[[ ${2:-} == --apply ]] && apply=1
+here=$(cd "$(dirname "$0")" && pwd)
+
+die() { echo "pg-init-cluster: $*" >&2; exit 2; }
+run() {
+  printf '+'; printf ' %q' "$@"; printf '\n'
+  if [[ $apply == 1 ]]; then "$@"; fi
+}
+
+[[ -n $env_file && -f $env_file && ! -L $env_file ]] || die "usage: pg-init-cluster ENV_FILE [--apply]"
+# shellcheck source=/dev/null
+source "$env_file"
+# shellcheck source=SCRIPTDIR/../lib/volume-guard.sh
+source "$here/../lib/volume-guard.sh"
+
+reason=$(mi_guard_both) || die "$reason"
+reason=$(mi_path_inside "$MI_PG_ROOT" "$MI_PG_DATA") || die "MI_PG_DATA: $reason"
+reason=$(mi_path_inside "$MI_PG_ROOT" "$MI_PG_SOCKET_DIR") || die "MI_PG_SOCKET_DIR: $reason"
+reason=$(mi_path_inside "$MI_DATA_ROOT" "$MI_LOG_DIR") || die "MI_LOG_DIR: $reason"
+log="$MI_LOG_DIR/pg-init-cluster.log"
+reason=$(mi_path_inside "$MI_DATA_ROOT" "$log") || die "MI_LOG_DIR: $reason"
+if [[ -e $MI_PG_DATA && ( ! -d $MI_PG_DATA || -n $(ls -A "$MI_PG_DATA") ) ]]; then
+  die "$MI_PG_DATA already exists and is not empty; refusing to touch an existing cluster"
+fi
+for tool in initdb pg_ctl postgres createdb psql pg_config; do
+  [[ -x $MI_PG_BIN/$tool ]] || die "$MI_PG_BIN/$tool not found"
+done
+vector_control="$("$MI_PG_BIN/pg_config" --sharedir)/extension/vector.control"
+[[ -f $vector_control ]] || die "pgvector is not installed for $MI_PG_BIN ($vector_control missing)"
+for f in postgresql.mi.conf pg_hba.conf; do
+  [[ -f $MI_ETC_DIR/$f ]] || die "$MI_ETC_DIR/$f missing (render with: mi ops render)"
+done
+
+[[ $apply == 1 ]] || echo "# dry run: nothing is executed; re-run with --apply"
+socket=(-h "$MI_PG_SOCKET_DIR" -p "$MI_PG_PORT" -U "$MI_PG_USER")
+
+echo "+ mkdir -p $MI_PG_DATA $MI_PG_SOCKET_DIR $MI_LOG_DIR (each checked inside its root)"
+if [[ $apply == 1 ]]; then
+  reason=$(mi_contained_dir "$MI_PG_ROOT" "$MI_PG_DATA") || die "MI_PG_DATA: $reason"
+  reason=$(mi_contained_dir "$MI_PG_ROOT" "$MI_PG_SOCKET_DIR") || die "MI_PG_SOCKET_DIR: $reason"
+  reason=$(mi_contained_file "$MI_DATA_ROOT" "$log") || die "MI_LOG_DIR: $reason"
+fi
+run chmod 700 "$MI_PG_DATA" "$MI_PG_SOCKET_DIR"
+# Builtin C.UTF-8 collation: sort order does not depend on the OS locale, so dumps restore
+# identically on any host. Data checksums catch storage corruption.
+run "$MI_PG_BIN/initdb" -D "$MI_PG_DATA" -U "$MI_PG_USER" --encoding=UTF8 \
+  --locale-provider=builtin --builtin-locale=C.UTF-8 --locale=C \
+  --data-checksums --auth-local=peer --auth-host=scram-sha-256
+run cp "$MI_ETC_DIR/postgresql.mi.conf" "$MI_PG_DATA/mi.conf"
+run cp "$MI_ETC_DIR/pg_hba.conf" "$MI_PG_DATA/pg_hba.conf"
+echo "+ echo \"include 'mi.conf'\" >> $MI_PG_DATA/postgresql.conf"
+if [[ $apply == 1 ]]; then echo "include 'mi.conf'" >>"$MI_PG_DATA/postgresql.conf"; fi
+
+# From the start attempt on, any exit stops the temporary server again (pg_ctl -w can time out
+# with the server up, so the flag is set before pg_ctl start).
+server_started=0
+stop_on_exit() {
+  local rc=$?
+  trap - EXIT
+  if [[ $server_started == 1 && ! -e $MI_PG_DATA/postmaster.pid ]]; then
+    server_started=0 # it never came up (or is already down): nothing to stop
+    echo "pg-init-cluster: failed (exit $rc); no server is running" >&2
+  fi
+  if [[ $server_started == 1 ]]; then
+    echo "pg-init-cluster: failed (exit $rc); stopping the temporary server" >&2
+    if ! "$MI_PG_BIN/pg_ctl" -D "$MI_PG_DATA" -w -t 300 -m fast stop >&2 &&
+      ! "$MI_PG_BIN/pg_ctl" -D "$MI_PG_DATA" -w -t 60 -m immediate stop >&2; then
+      echo "pg-init-cluster: could not stop the server on $MI_PG_DATA; stop it by hand:" \
+        "$MI_PG_BIN/pg_ctl -D $MI_PG_DATA -m fast stop" >&2
+      [[ $rc != 0 ]] || rc=1
+    fi
+  fi
+  if [[ $rc != 0 && -e $MI_PG_DATA/PG_VERSION ]]; then
+    echo "pg-init-cluster: $MI_PG_DATA is partially initialised; inspect it, then remove it" \
+      "before re-running" >&2
+  fi
+  exit "$rc"
+}
+trap stop_on_exit EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+if [[ $apply == 1 ]]; then server_started=1; fi
+run "$MI_PG_BIN/pg_ctl" -D "$MI_PG_DATA" -w -t 300 -l "$log" start
+run "$MI_PG_BIN/createdb" "${socket[@]}" "$MI_PG_DATABASE"
+run "$MI_PG_BIN/psql" "${socket[@]}" -d "$MI_PG_DATABASE" -X -v ON_ERROR_STOP=1 \
+  -c "CREATE EXTENSION IF NOT EXISTS vector" \
+  -c "SELECT 'pgvector ' || extversion FROM pg_extension WHERE extname = 'vector'"
+run "$MI_PG_BIN/pg_ctl" -D "$MI_PG_DATA" -w -t 300 -m fast stop
+server_started=0
+echo "# next: start only the Postgres LaunchAgent (docs/ops.md); keep the target empty for migration"
+echo "# cutover: restore first, then mi db upgrade, then start the remaining LaunchAgents"

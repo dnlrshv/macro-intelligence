@@ -1,0 +1,1824 @@
+- id: US.CPI.YOY
+  name: United States CPI inflation
+  kind: macro
+  region: US
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: US.PCE.YOY
+  name: United States PCE inflation
+  kind: macro
+  region: US
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means a lower reported rate/growth
+  reference_period: monthly
+- id: US.GDP.QOQ
+  name: United States Real GDP growth
+  kind: macro
+  region: US
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: US.UNEMPLOYMENT
+  name: United States Unemployment rate
+  kind: macro
+  region: US
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CA.CPI.YOY
+  name: Canada CPI inflation
+  kind: macro
+  region: CA
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CA.GDP.QOQ
+  name: Canada Real GDP growth
+  kind: macro
+  region: CA
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: CA.UNEMPLOYMENT
+  name: Canada Unemployment rate
+  kind: macro
+  region: CA
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: MX.CPI.YOY
+  name: Mexico CPI inflation
+  kind: macro
+  region: MX
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: MX.GDP.QOQ
+  name: Mexico Real GDP growth
+  kind: macro
+  region: MX
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: MX.UNEMPLOYMENT
+  name: Mexico Unemployment rate
+  kind: macro
+  region: MX
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: BR.CPI.YOY
+  name: Brazil CPI inflation
+  kind: macro
+  region: BR
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: BR.GDP.QOQ
+  name: Brazil Real GDP growth
+  kind: macro
+  region: BR
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: BR.UNEMPLOYMENT
+  name: Brazil Unemployment rate
+  kind: macro
+  region: BR
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: AR.CPI.YOY
+  name: Argentina CPI inflation
+  kind: macro
+  region: AR
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: AR.GDP.QOQ
+  name: Argentina Real GDP growth
+  kind: macro
+  region: AR
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: AR.UNEMPLOYMENT
+  name: Argentina Unemployment rate
+  kind: macro
+  region: AR
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CL.CPI.YOY
+  name: Chile CPI inflation
+  kind: macro
+  region: CL
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CL.GDP.QOQ
+  name: Chile Real GDP growth
+  kind: macro
+  region: CL
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: CL.UNEMPLOYMENT
+  name: Chile Unemployment rate
+  kind: macro
+  region: CL
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: GB.CPI.YOY
+  name: United Kingdom CPI inflation
+  kind: macro
+  region: GB
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: GB.GDP.QOQ
+  name: United Kingdom Real GDP growth
+  kind: macro
+  region: GB
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: GB.UNEMPLOYMENT
+  name: United Kingdom Unemployment rate
+  kind: macro
+  region: GB
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: EA.CPI.YOY
+  name: Euro Area CPI inflation
+  kind: macro
+  region: EA
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: EA.GDP.QOQ
+  name: Euro Area Real GDP growth
+  kind: macro
+  region: EA
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: EA.UNEMPLOYMENT
+  name: Euro Area Unemployment rate
+  kind: macro
+  region: EA
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CH.CPI.YOY
+  name: Switzerland CPI inflation
+  kind: macro
+  region: CH
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CH.GDP.QOQ
+  name: Switzerland Real GDP growth
+  kind: macro
+  region: CH
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: CH.UNEMPLOYMENT
+  name: Switzerland Unemployment rate
+  kind: macro
+  region: CH
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SE.CPI.YOY
+  name: Sweden CPI inflation
+  kind: macro
+  region: SE
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SE.GDP.QOQ
+  name: Sweden Real GDP growth
+  kind: macro
+  region: SE
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: SE.UNEMPLOYMENT
+  name: Sweden Unemployment rate
+  kind: macro
+  region: SE
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NO.CPI.YOY
+  name: Norway CPI inflation
+  kind: macro
+  region: 'NO'
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NO.GDP.QOQ
+  name: Norway Real GDP growth
+  kind: macro
+  region: 'NO'
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: NO.UNEMPLOYMENT
+  name: Norway Unemployment rate
+  kind: macro
+  region: 'NO'
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: DK.CPI.YOY
+  name: Denmark CPI inflation
+  kind: macro
+  region: DK
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: DK.GDP.QOQ
+  name: Denmark Real GDP growth
+  kind: macro
+  region: DK
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: DK.UNEMPLOYMENT
+  name: Denmark Unemployment rate
+  kind: macro
+  region: DK
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: PL.CPI.YOY
+  name: Poland CPI inflation
+  kind: macro
+  region: PL
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: PL.GDP.QOQ
+  name: Poland Real GDP growth
+  kind: macro
+  region: PL
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: PL.UNEMPLOYMENT
+  name: Poland Unemployment rate
+  kind: macro
+  region: PL
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CZ.CPI.YOY
+  name: Czechia CPI inflation
+  kind: macro
+  region: CZ
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CZ.GDP.QOQ
+  name: Czechia Real GDP growth
+  kind: macro
+  region: CZ
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: CZ.UNEMPLOYMENT
+  name: Czechia Unemployment rate
+  kind: macro
+  region: CZ
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: HU.CPI.YOY
+  name: Hungary CPI inflation
+  kind: macro
+  region: HU
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: HU.GDP.QOQ
+  name: Hungary Real GDP growth
+  kind: macro
+  region: HU
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: HU.UNEMPLOYMENT
+  name: Hungary Unemployment rate
+  kind: macro
+  region: HU
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: TR.CPI.YOY
+  name: Türkiye CPI inflation
+  kind: macro
+  region: TR
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: TR.GDP.QOQ
+  name: Türkiye Real GDP growth
+  kind: macro
+  region: TR
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: TR.UNEMPLOYMENT
+  name: Türkiye Unemployment rate
+  kind: macro
+  region: TR
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: RU.CPI.YOY
+  name: Russia CPI inflation
+  kind: macro
+  region: RU
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: RU.CPI.MOM
+  name: Russia monthly CPI inflation
+  kind: macro
+  region: RU
+  asset_class: macro
+  unit: percent month over month
+  sign_convention: higher value means faster monthly consumer price growth
+  reference_period: monthly
+  meta:
+    aliases: [Russia CPI MoM, Russian monthly inflation, месячная инфляция в России]
+- id: RU.GDP.QOQ
+  name: Russia Real GDP growth
+  kind: macro
+  region: RU
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: RU.UNEMPLOYMENT
+  name: Russia Unemployment rate
+  kind: macro
+  region: RU
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CN.CPI.YOY
+  name: China CPI inflation
+  kind: macro
+  region: CN
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: CN.GDP.QOQ
+  name: China Real GDP growth
+  kind: macro
+  region: CN
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: CN.UNEMPLOYMENT
+  name: China Unemployment rate
+  kind: macro
+  region: CN
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: JP.CPI.YOY
+  name: Japan CPI inflation
+  kind: macro
+  region: JP
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: JP.GDP.QOQ
+  name: Japan Real GDP growth
+  kind: macro
+  region: JP
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: JP.UNEMPLOYMENT
+  name: Japan Unemployment rate
+  kind: macro
+  region: JP
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: KR.CPI.YOY
+  name: South Korea CPI inflation
+  kind: macro
+  region: KR
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: KR.GDP.QOQ
+  name: South Korea Real GDP growth
+  kind: macro
+  region: KR
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: KR.UNEMPLOYMENT
+  name: South Korea Unemployment rate
+  kind: macro
+  region: KR
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: IN.CPI.YOY
+  name: India CPI inflation
+  kind: macro
+  region: IN
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: IN.GDP.QOQ
+  name: India Real GDP growth
+  kind: macro
+  region: IN
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: IN.UNEMPLOYMENT
+  name: India Unemployment rate
+  kind: macro
+  region: IN
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: ID.CPI.YOY
+  name: Indonesia CPI inflation
+  kind: macro
+  region: ID
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: ID.GDP.QOQ
+  name: Indonesia Real GDP growth
+  kind: macro
+  region: ID
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: ID.UNEMPLOYMENT
+  name: Indonesia Unemployment rate
+  kind: macro
+  region: ID
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: AU.CPI.YOY
+  name: Australia CPI inflation
+  kind: macro
+  region: AU
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: AU.GDP.QOQ
+  name: Australia Real GDP growth
+  kind: macro
+  region: AU
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: AU.UNEMPLOYMENT
+  name: Australia Unemployment rate
+  kind: macro
+  region: AU
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NZ.CPI.YOY
+  name: New Zealand CPI inflation
+  kind: macro
+  region: NZ
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NZ.GDP.QOQ
+  name: New Zealand Real GDP growth
+  kind: macro
+  region: NZ
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: NZ.UNEMPLOYMENT
+  name: New Zealand Unemployment rate
+  kind: macro
+  region: NZ
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SG.CPI.YOY
+  name: Singapore CPI inflation
+  kind: macro
+  region: SG
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SG.GDP.QOQ
+  name: Singapore Real GDP growth
+  kind: macro
+  region: SG
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: SG.UNEMPLOYMENT
+  name: Singapore Unemployment rate
+  kind: macro
+  region: SG
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: ZA.CPI.YOY
+  name: South Africa CPI inflation
+  kind: macro
+  region: ZA
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: ZA.GDP.QOQ
+  name: South Africa Real GDP growth
+  kind: macro
+  region: ZA
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: ZA.UNEMPLOYMENT
+  name: South Africa Unemployment rate
+  kind: macro
+  region: ZA
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NG.CPI.YOY
+  name: Nigeria CPI inflation
+  kind: macro
+  region: NG
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: NG.GDP.QOQ
+  name: Nigeria Real GDP growth
+  kind: macro
+  region: NG
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: NG.UNEMPLOYMENT
+  name: Nigeria Unemployment rate
+  kind: macro
+  region: NG
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: EG.CPI.YOY
+  name: Egypt CPI inflation
+  kind: macro
+  region: EG
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: EG.GDP.QOQ
+  name: Egypt Real GDP growth
+  kind: macro
+  region: EG
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: EG.UNEMPLOYMENT
+  name: Egypt Unemployment rate
+  kind: macro
+  region: EG
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SA.CPI.YOY
+  name: Saudi Arabia CPI inflation
+  kind: macro
+  region: SA
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: SA.GDP.QOQ
+  name: Saudi Arabia Real GDP growth
+  kind: macro
+  region: SA
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: SA.UNEMPLOYMENT
+  name: Saudi Arabia Unemployment rate
+  kind: macro
+  region: SA
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: IL.CPI.YOY
+  name: Israel CPI inflation
+  kind: macro
+  region: IL
+  asset_class: macro
+  unit: percent year over year
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: IL.GDP.QOQ
+  name: Israel Real GDP growth
+  kind: macro
+  region: IL
+  asset_class: macro
+  unit: percent quarter over quarter annualized
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: quarterly
+- id: IL.UNEMPLOYMENT
+  name: Israel Unemployment rate
+  kind: macro
+  region: IL
+  asset_class: macro
+  unit: percent
+  sign_convention: higher value means a higher reported rate/growth; lower value means
+    a lower reported rate/growth
+  reference_period: monthly
+- id: US.POLICY_RATE
+  name: United States policy rate
+  kind: rate
+  region: US
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: CA.POLICY_RATE
+  name: Canada policy rate
+  kind: rate
+  region: CA
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: MX.POLICY_RATE
+  name: Mexico policy rate
+  kind: rate
+  region: MX
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: BR.POLICY_RATE
+  name: Brazil policy rate
+  kind: rate
+  region: BR
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: AR.POLICY_RATE
+  name: Argentina policy rate
+  kind: rate
+  region: AR
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: CL.POLICY_RATE
+  name: Chile policy rate
+  kind: rate
+  region: CL
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: GB.POLICY_RATE
+  name: United Kingdom policy rate
+  kind: rate
+  region: GB
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: EA.POLICY_RATE
+  name: Euro Area policy rate
+  kind: rate
+  region: EA
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: CH.POLICY_RATE
+  name: Switzerland policy rate
+  kind: rate
+  region: CH
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: SE.POLICY_RATE
+  name: Sweden policy rate
+  kind: rate
+  region: SE
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: NO.POLICY_RATE
+  name: Norway policy rate
+  kind: rate
+  region: 'NO'
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: DK.POLICY_RATE
+  name: Denmark policy rate
+  kind: rate
+  region: DK
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: PL.POLICY_RATE
+  name: Poland policy rate
+  kind: rate
+  region: PL
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: CZ.POLICY_RATE
+  name: Czechia policy rate
+  kind: rate
+  region: CZ
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: HU.POLICY_RATE
+  name: Hungary policy rate
+  kind: rate
+  region: HU
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: TR.POLICY_RATE
+  name: Türkiye policy rate
+  kind: rate
+  region: TR
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: RU.POLICY_RATE
+  name: Russia policy rate
+  kind: rate
+  region: RU
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: CN.POLICY_RATE
+  name: China policy rate
+  kind: rate
+  region: CN
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: JP.POLICY_RATE
+  name: Japan policy rate
+  kind: rate
+  region: JP
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: KR.POLICY_RATE
+  name: South Korea policy rate
+  kind: rate
+  region: KR
+  asset_class: rates
+  unit: percent per annum
+  sign_convention: higher value means tighter monetary policy; lower value means easier
+    monetary policy
+  reference_period: policy decision date
+- id: US.GOVT_YIELD.2Y
+  name: United States government bond yield 2Y
+  kind: yield
+  region: US
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: US.GOVT_YIELD.10Y
+  name: United States government bond yield 10Y
+  kind: yield
+  region: US
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CA.GOVT_YIELD.2Y
+  name: Canada government bond yield 2Y
+  kind: yield
+  region: CA
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CA.GOVT_YIELD.10Y
+  name: Canada government bond yield 10Y
+  kind: yield
+  region: CA
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: MX.GOVT_YIELD.2Y
+  name: Mexico government bond yield 2Y
+  kind: yield
+  region: MX
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: MX.GOVT_YIELD.10Y
+  name: Mexico government bond yield 10Y
+  kind: yield
+  region: MX
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: BR.GOVT_YIELD.2Y
+  name: Brazil government bond yield 2Y
+  kind: yield
+  region: BR
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: BR.GOVT_YIELD.10Y
+  name: Brazil government bond yield 10Y
+  kind: yield
+  region: BR
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: AR.GOVT_YIELD.2Y
+  name: Argentina government bond yield 2Y
+  kind: yield
+  region: AR
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: AR.GOVT_YIELD.10Y
+  name: Argentina government bond yield 10Y
+  kind: yield
+  region: AR
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CL.GOVT_YIELD.2Y
+  name: Chile government bond yield 2Y
+  kind: yield
+  region: CL
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CL.GOVT_YIELD.10Y
+  name: Chile government bond yield 10Y
+  kind: yield
+  region: CL
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: GB.GOVT_YIELD.2Y
+  name: United Kingdom government bond yield 2Y
+  kind: yield
+  region: GB
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: GB.GOVT_YIELD.10Y
+  name: United Kingdom government bond yield 10Y
+  kind: yield
+  region: GB
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+  meta:
+    aliases: [Gilt, Gilts]
+- id: EA.GOVT_YIELD.2Y
+  name: Euro Area government bond yield 2Y
+  kind: yield
+  region: EA
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: EA.GOVT_YIELD.10Y
+  name: Euro Area government bond yield 10Y
+  kind: yield
+  region: EA
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CH.GOVT_YIELD.2Y
+  name: Switzerland government bond yield 2Y
+  kind: yield
+  region: CH
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: CH.GOVT_YIELD.10Y
+  name: Switzerland government bond yield 10Y
+  kind: yield
+  region: CH
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: SE.GOVT_YIELD.2Y
+  name: Sweden government bond yield 2Y
+  kind: yield
+  region: SE
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: SE.GOVT_YIELD.10Y
+  name: Sweden government bond yield 10Y
+  kind: yield
+  region: SE
+  asset_class: rates
+  unit: percent yield
+  sign_convention: higher yield means lower bond price; lower yield means higher bond
+    price
+  reference_period: daily close
+- id: INDEX.SPX
+  name: S&P 500
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: SPY
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.NDX
+  name: Nasdaq 100
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: QQQ
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.DJI
+  name: Dow Jones Industrial Average
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: DIA
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.STOXX50E
+  name: Euro Stoxx 50
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: FEZ
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.FTSE
+  name: FTSE 100
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: ISF.L
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.DAX
+  name: DAX
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: EWG
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.N225
+  name: Nikkei 225
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: EWJ
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: INDEX.HSI
+  name: Hang Seng Index
+  kind: index
+  region: GLOBAL
+  asset_class: equity_index
+  unit: index points
+  sign_convention: positive means index appreciation; negative means depreciation
+  reference_period: daily close
+  meta:
+    yahoo_symbol: EWH
+    proxy_type: dividend-reinvested ETF total return proxy
+- id: FX.EURUSD
+  name: EUR/USD
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: USD per EUR
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: EURUSD=X
+- id: FX.USDJPY
+  name: USD/JPY
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: JPY per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: JPY=X
+- id: FX.GBPUSD
+  name: GBP/USD
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: USD per GBP
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: GBPUSD=X
+- id: FX.USDCHF
+  name: USD/CHF
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: CHF per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: CHF=X
+- id: FX.USDCAD
+  name: USD/CAD
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: CAD per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: CAD=X
+- id: FX.AUDUSD
+  name: AUD/USD
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: USD per AUD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: AUDUSD=X
+- id: FX.NZDUSD
+  name: NZD/USD
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: USD per NZD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: NZDUSD=X
+- id: FX.EURCHF
+  name: EUR/CHF
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: CHF per EUR
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: EURCHF=X
+- id: FX.USDRUB
+  name: USD/RUB
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: RUB per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: RUB=X
+    aliases: [USDRUB, доллар рубль, доллар к рублю]
+- id: FX.USDINR
+  name: USD/INR
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: INR per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: INR=X
+- id: FX.USDCNY
+  name: USD/CNY
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: CNY per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: CNY=X
+- id: FX.USDMXN
+  name: USD/MXN
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: MXN per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: MXN=X
+- id: FX.USDZAR
+  name: USD/ZAR
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: ZAR per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: ZAR=X
+- id: FX.USDTRY
+  name: USD/TRY
+  kind: fx
+  region: GLOBAL
+  asset_class: fx
+  unit: TRY per USD
+  sign_convention: positive means the first currency strengthens versus the second;
+    negative means it weakens
+  reference_period: daily close
+  meta:
+    yahoo_symbol: TRY=X
+- id: CMDTY.BRENT
+  name: Brent crude oil
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: BNO
+    aliases: [Brent, нефть, цены на нефть, Oil, Crude oil]
+    proxy_type: commodity ETF total return proxy
+- id: CMDTY.WTI
+  name: WTI crude oil
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: USO
+    proxy_type: commodity ETF total return proxy
+- id: CMDTY.GOLD
+  name: Gold
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: GLD
+    proxy_type: commodity ETF total return proxy
+- id: CMDTY.COPPER
+  name: Copper
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: CPER
+    proxy_type: commodity ETF total return proxy
+- id: CMDTY.NATGAS
+  name: Natural gas
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: UNG
+    proxy_type: commodity ETF total return proxy
+- id: CMDTY.SILVER
+  name: Silver
+  kind: commodity
+  region: GLOBAL
+  asset_class: commodity
+  unit: USD per contract unit
+  sign_convention: positive means commodity price appreciation; negative means depreciation
+  reference_period: daily total return
+  meta:
+    yahoo_symbol: SLV
+    proxy_type: commodity ETF total return proxy
+- id: SECTOR.GICS.ENERGY
+  name: GICS Energy
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Energy]
+    total_return_proxy: XLE
+- id: SECTOR.GICS.MATERIALS
+  name: GICS Materials
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Materials]
+    total_return_proxy: XLB
+- id: SECTOR.GICS.INDUSTRIALS
+  name: GICS Industrials
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Industrials]
+    total_return_proxy: XLI
+- id: SECTOR.GICS.CONSUMER_DISCRETIONARY
+  name: GICS Consumer Discretionary
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Consumer Discretionary]
+    total_return_proxy: XLY
+- id: SECTOR.GICS.CONSUMER_STAPLES
+  name: GICS Consumer Staples
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Consumer Staples]
+    total_return_proxy: XLP
+- id: SECTOR.GICS.HEALTH_CARE
+  name: GICS Health Care
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Health Care]
+    total_return_proxy: XLV
+- id: SECTOR.GICS.FINANCIALS
+  name: GICS Financials
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Financials]
+    total_return_proxy: XLF
+- id: SECTOR.GICS.INFORMATION_TECHNOLOGY
+  name: GICS Information Technology
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Information Technology]
+    total_return_proxy: XLK
+- id: SECTOR.GICS.COMMUNICATION_SERVICES
+  name: GICS Communication Services
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Communication Services]
+    total_return_proxy: XLC
+- id: SECTOR.GICS.UTILITIES
+  name: GICS Utilities
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Utilities]
+    total_return_proxy: XLU
+- id: SECTOR.GICS.REAL_ESTATE
+  name: GICS Real Estate
+  kind: sector
+  region: GLOBAL
+  asset_class: equity_sector
+  unit: total return percent
+  sign_convention: positive means positive sector total return; negative means negative
+    total return
+  reference_period: daily total return
+  meta:
+    aliases: [Real Estate]
+    total_return_proxy: XLRE
+- id: EQ.MOEX.SBER.ISSUER
+  name: Sberbank issuer
+  kind: issuer
+  region: RU
+  asset_class: equity
+  unit: issuer identity
+  sign_convention: not applicable
+  reference_period: not applicable
+  description: Issuer identity for Sberbank; distinct from ordinary and preferred shares.
+  meta:
+    aliases: [Сбербанк, Сбер, Sberbank, Sber]
+    issuer_vs_security: issuer
+- id: INDEX.IMOEX
+  name: MOEX Russia Index
+  kind: index
+  region: RU
+  asset_class: equity_index
+  unit: index points
+  sign_convention: higher level means a positive price return
+  reference_period: daily
+  meta:
+    aliases: [IMOEX, Индекс МосБиржи, Индекс Московской биржи, MICEX Index]
+- id: INDEX.MCFTR
+  name: MOEX Russia Total Return Index
+  kind: index
+  region: RU
+  asset_class: equity_index
+  unit: index points
+  sign_convention: higher level means a positive total return
+  reference_period: daily
+  meta:
+    aliases: [MCFTR, MOEX Russia Total Return, Индекс полной доходности МосБиржи]
+- id: FX.CNYRUB
+  name: Chinese yuan to Russian ruble
+  kind: fx
+  region: RU
+  asset_class: currency
+  unit: RUB per CNY
+  sign_convention: direct quote; higher value means more RUB per CNY
+  reference_period: daily
+  meta:
+    aliases: [CNY/RUB, CNYRUB, юань рубль, юань к рублю]
+- id: RU.GOVT_YIELD.3M
+  name: Russian OFZ 3-month benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 3M, OFZ3M, ОФЗ 3 месяца]
+- id: RU.GOVT_YIELD.1Y
+  name: Russian OFZ 1-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 1Y, OFZ1Y, ОФЗ 1 год]
+- id: RU.GOVT_YIELD.2Y
+  name: Russian OFZ 2-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 2Y, OFZ2Y, ОФЗ 2 года]
+- id: RU.GOVT_YIELD.3Y
+  name: Russian OFZ 3-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 3Y, OFZ3Y, ОФЗ 3 года]
+- id: RU.GOVT_YIELD.5Y
+  name: Russian OFZ 5-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 5Y, OFZ5Y, ОФЗ 5 лет]
+- id: RU.GOVT_YIELD.10Y
+  name: Russian OFZ 10-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases:
+    - OFZ 10Y
+    - OFZ10Y
+    - ОФЗ 10 лет
+    - доходность ОФЗ
+    - Индикативная доходность 10-ти летних ОФЗ
+- id: RU.GOVT_YIELD.15Y
+  name: Russian OFZ 15-year benchmark yield
+  kind: yield
+  region: RU
+  asset_class: government_bond_yield
+  unit: percent yield
+  sign_convention: higher yield means a lower bond price
+  reference_period: daily
+  meta:
+    aliases: [OFZ 15Y, OFZ15Y, ОФЗ 15 лет]
+- id: INDEX.RGBI
+  name: Russian Government Bond Index
+  kind: index
+  region: RU
+  asset_class: government_bond_index
+  unit: index points
+  sign_convention: higher level means a positive bond price return
+  reference_period: daily
+  meta:
+    aliases: [RGBI, OFZ index, Индекс государственных облигаций]
+
+# Single currencies are positioning targets, without an implied counter-currency.
+- id: AUD
+  name: Australian dollar
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [aussie, австралийский доллар]
+- id: CNY
+  name: Chinese yuan
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [yuan, renminbi, RMB, юань, юаня]
+- id: EUR
+  name: Euro
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [euro, евро]
+- id: GBP
+  name: Pound sterling
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [sterling, British pound, фунт стерлингов]
+- id: JPY
+  name: Japanese yen
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [yen, the yen, йена, иена]
+- id: RUB
+  name: Russian ruble
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [ruble, rouble, рубль, рубля]
+- id: USD
+  name: US dollar
+  kind: currency
+  asset_class: currency
+  unit: currency identity
+  sign_convention: positive means appreciation or a long position in this currency
+  reference_period: not applicable
+  meta:
+    aliases: [dollar, U.S. dollar, доллар, доллара]

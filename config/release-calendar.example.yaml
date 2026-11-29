@@ -1,0 +1,24 @@
+# Copy to $MI_DATA_ROOT/config/release-calendar.yaml and maintain upcoming releases.
+# Times must be ISO 8601 values with a timezone. `consensus` is optional.
+# Set reference_period to the measurement period (YYYY-MM, YYYYQn, YYYY,
+# or YYYY-MM-DD for a decision). This matches forecast meta.period/reference_period;
+# without explicit period metadata, only a horizon ending on that period's last
+# UTC date identifies it. Calls with neither period nor horizon are excluded when
+# reference_period is set. Without it, period-specific calls are excluded and
+# other stated horizons must reach release_at (horizonless calls remain available).
+- name: US CPI
+  kind: cpi
+  target_id: US.CPI.YOY
+  release_at: '2026-11-12T13:30:00+00:00'
+  reference_period: '2026-10'
+  consensus: 2.8
+- name: US Employment Situation
+  kind: nfp
+  target_id: US.NFP
+  release_at: '2026-11-06T13:30:00+00:00'
+  reference_period: '2026-10'
+- name: Federal Reserve decision
+  kind: central_bank
+  target_id: US.FEDFUNDS
+  release_at: '2026-12-09T19:00:00+00:00'
+  reference_period: '2026-12-09'

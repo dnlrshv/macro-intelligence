@@ -1,0 +1,2031 @@
+{
+  "aew_research": {
+    "fixture": "aew_research.html",
+    "fixture_url": "https://www.aew.com/research",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.aew.com/research/solid-growth-higher-rates",
+      "https://www.aew.com/research/looking-through-the-noise-conviction-returning",
+      "https://www.aew.com/research/positive-outlook-for-prime-offices-despite-elevated-lease-incentives",
+      "https://www.aew.com/research/commercial-real-estate-recovery-where-are-we-in-the-cycle",
+      "https://www.aew.com/research/european-debt-market-report",
+      "https://www.aew.com/research/adding-physical-climate-risks",
+      "https://www.aew.com/research/growth-is-fundamental",
+      "https://www.aew.com/research/seniors-housing-market-perspective-3"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "amundi_research": {
+    "fixture": "amundi_research.html",
+    "fixture_url": "https://research-center.amundi.com/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://research-center.amundi.com/article/investing-low-trust-world",
+      "https://research-center.amundi.com/article/2026-mid-year-outlook",
+      "https://research-center.amundi.com/article/esg-thema-24-assessing-physical-climate-risks-sovereigns-focus-asia",
+      "https://research-center.amundi.com/article/agentic-ai-financial-applications-comprehensive-survey",
+      "https://research-center.amundi.com/article/outerblue-talks-research-lifecycle-remix-how-glidepath-fits-retirement-solutions",
+      "https://research-center.amundi.com/article/invitation-2027-global-investment-outlook-price-power",
+      "https://research-center.amundi.com/article/global-investment-views-november-2026",
+      "https://research-center.amundi.com/article/cross-asset-investment-strategy-october-2026"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "aton": {
+    "fixture": "aton.html",
+    "fixture_url": "https://www.aton.ru/expertise/",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://www.aton.ru/expertise/industries-and-issuers/",
+        "text": "Обзоры компаний",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded expertise page exposes only the Company reviews category (industries-and-issuers); no substantive publication destination was verified."
+  },
+  "aviva_investors_views": {
+    "fixture": "aviva_investors_views.html",
+    "fixture_url": "https://www.avivainvestors.com/en-gb/views/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/11/bond-voyage/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/03/week-in-markets/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/11/security-and-transition/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/11/us-midterm-elections/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/11/how-nature-markets-will-mature/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/10/the-new-realities-of-investing/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/10/uk-budget/",
+      "https://www.avivainvestors.com/en-gb/views/aiq-investment-thinking/2026/10/semiconductor-valuations-surge-on-ai-demand/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "baird_am_insights": {
+    "fixture": "baird_am_insights.xml",
+    "fixture_url": "https://www.bairdassetmanagement.com/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.bairdassetmanagement.com/insights/2021/10/there-is-value-in-the-fixed-income-markets/",
+      "https://www.bairdassetmanagement.com/insights/2023/10/baird-advisors-bonds-are-back/",
+      "https://www.bairdassetmanagement.com/insights/2023/10/investing-in-china-weighing-the-risks-and-opportunities/",
+      "https://www.bairdassetmanagement.com/insights/2024/04/q1-2024-chautauqua-international-global-growth-funds-commentary/",
+      "https://www.bairdassetmanagement.com/insights/2024/06/a-world-full-of-opportunities/",
+      "https://www.bairdassetmanagement.com/insights/2024/07/q2-2024-international-and-global-growth-fund-commentary/",
+      "https://www.bairdassetmanagement.com/insights/2025/03/controversies-in-ai-in-light-of-deepseek/",
+      "https://www.bairdassetmanagement.com/insights/2025/04/q1-2025-international-and-global-growth-fund-commentary/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "bellingcat": {
+    "fixture": "bellingcat.html",
+    "fixture_url": "https://www.bellingcat.com/news/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.bellingcat.com/news/2026/11/05/how-online-maps-lay-bare-the-us-military-bases-targeted-by-iran/",
+      "https://www.bellingcat.com/news/2026/11/02/ai-super-pacs-political-advertising/",
+      "https://www.bellingcat.com/news/2026/10/29/eu-satellite-imagery-delayed-over-gaza-and-parts-of-west-bank-by-24-hours/",
+      "https://www.bellingcat.com/news/us-canada/2026/10/15/satellite-images-show-extent-of-trump-admins-tree-felling-at-dc-golf-course/",
+      "https://www.bellingcat.com/news/2026/10/06/dafs-india-rss-donations/",
+      "https://www.bellingcat.com/news/middle-east/2026/10/01/viral-google-maps-images-shared-widely-this-week-show-gaza-ruins-we-obtained-more-recent-satellite-imagery/",
+      "https://www.bellingcat.com/news/2026/09/19/christy-kinahans-uae-residence-visa-cancelled/",
+      "https://www.bellingcat.com/news/2026/09/16/drone-strike-civilians-killed-aes-sahel-mali-russia-africa-corps-guilt-by-location-jeune-afrique/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "blackrock_public": {
+    "fixture": "blackrock_public.html",
+    "fixture_url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary",
+      "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/outlook",
+      "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/bulletin/us-midterms-2026",
+      "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/global-insights/middle-east-august-2026",
+      "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/higher-bond-yields-fixed-income-restored"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/mega-forces",
+        "text": "Mega forces",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/interactive-charts/geopolitical-risk-dashboard",
+        "text": "Explore the dashboard",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/global-insights",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "bnp_wealth_insights": {
+    "fixture": "bnp_wealth_insights.html",
+    "fixture_url": "https://wealthmanagement.bnpparibas/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://wealthmanagement.bnpparibas/en/insights/market-strategy/equity-focus-november-2026.html",
+      "https://wealthmanagement.bnpparibas/en/insights/video-podcast-hubs/podcasts-hub/podcast-key-lessons-after-blue-sweep.html",
+      "https://wealthmanagement.bnpparibas/en/insights/market-strategy/fixed-income-focus-november-2026.html",
+      "https://wealthmanagement.bnpparibas/en/insights/market-strategy/currencies-focus-november-2026.html",
+      "https://wealthmanagement.bnpparibas/en/insights/market-strategy/investment-strategy-focus-november-2026.html",
+      "https://wealthmanagement.bnpparibas/en/insights/market-strategy/flash-US-mid-term-elections.html",
+      "https://wealthmanagement.bnpparibas/en/insights/investment-themes/our-2026-investment-themes-mid-year-update.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://wealthmanagement.bnpparibas/en/insights/wealth-stories.html",
+        "text": "Wealth stories Discover our inspiring stories Read more",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "bny_insights": {
+    "fixture": "bny_insights.html",
+    "fixture_url": "https://www.bny.com/corporate/global/en/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.bny.com/corporate/global/en/insights/questions-about-stablecoin-adoption-in-treasury.html",
+      "https://www.bny.com/corporate/global/en/insights/integrated-post-trade-operations-combat-market-fragmentation.html",
+      "https://www.bny.com/corporate/global/en/insights/modernizing-the-payments-operating-model.html",
+      "https://www.bny.com/corporate/global/en/insights/evolving-role-custody.html"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "boe_research": {
+    "fixture": "boe_research.html",
+    "fixture_url": "https://www.bankofengland.co.uk/research",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://www.bankofengland.co.uk/research/bank-of-england-agenda-for-research",
+        "text": "Bank of England Agenda for Research, 2025-2028",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.bankofengland.co.uk/research/fintech",
+        "text": "Fintech",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.bankofengland.co.uk/research/future-finance",
+        "text": "The Future of Finance - our response",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.bankofengland.co.uk/research/visitor-programme",
+        "text": "Research Visitor Programme",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.bankofengland.co.uk/research/research-funding-and-fellowships",
+        "text": "Research funding and fellowships",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.bankofengland.co.uk/research/researchers",
+        "text": "Researchers",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded research page exposes programmes, staff, funding, fintech and research-agenda navigation; no substantive research publication route was verified."
+  },
+  "bofa_institute": {
+    "fixture": "bofa_institute.xml",
+    "fixture_url": "https://institute.bankofamerica.com/content/institute/bank-of-america-institute.sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://institute.bankofamerica.com/economic-insights/small-business-checkpoint-may-2025.html",
+      "https://institute.bankofamerica.com/economic-insights/consumer-spending-momentum.html",
+      "https://institute.bankofamerica.com/economic-insights/us-pet-ownership.html",
+      "https://institute.bankofamerica.com/economic-insights/on-the-move-q1-2025.html",
+      "https://institute.bankofamerica.com/economic-insights/reshoring-vs-friendshoring.html",
+      "https://institute.bankofamerica.com/economic-insights/consumer-checkpoint-june-2025.html",
+      "https://institute.bankofamerica.com/economic-insights/autos-cost-buying-ahead.html",
+      "https://institute.bankofamerica.com/economic-insights/small-business-checkpoint-june-2025.html"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "bostonfed_speeches": {
+    "fixture": "bostonfed_speeches.xml",
+    "fixture_url": "https://www.bostonfed.org/sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.bostonfed.org/publications/current-policy-perspectives/2026/early-warnings-private-credit-bdc-portfolios.aspx",
+      "https://www.bostonfed.org/publications/research-department-working-paper/2026/the-effects-of-tariffs-on-firms.aspx",
+      "https://www.bostonfed.org/publications/first-district-community-banking-trends/october-2026.aspx",
+      "https://www.bostonfed.org/publications/new-england-public-policy-center-regional-briefs/2026/new-englands-rural-economy.aspx",
+      "https://www.bostonfed.org/publications/new-england-public-policy-center-regional-briefs/2026/public-private-labor-market-data-new-england-vs-nation.aspx",
+      "https://www.bostonfed.org/publications/research-department-working-paper/2026/local-labor-market-impacts-of-semiconductor-mega-investments.aspx",
+      "https://www.bostonfed.org/publications/new-england-economic-conditions/2026/october.aspx",
+      "https://www.bostonfed.org/publications/research-department-working-paper/2026/oligopoly-networks-tariffs.aspx"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "brandes_insights": {
+    "fixture": "brandes_insights.html",
+    "fixture_url": "https://www.brandes.com/insights/publications",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.brandes.com/insights/publications/four-compelling-reasons-for-brandes-us-value-equity",
+      "https://www.brandes.com/docs/default-source/default-document-library/publication/handout/when-value-works-brandes-has-done-better-us.pdf?sfvrsn=c96ce440_27",
+      "https://www.brandes.com/docs/default-source/default-document-library/publication/handout/brandes-note-iran-middle-east-conflict.pdf?sfvrsn=b67801be_0",
+      "https://www.brandes.com/insights/publications/the-pursuit-of-alpha",
+      "https://www.brandes.com/insights/publications/are-your-portfolios-ready-for-reversals",
+      "https://www.brandes.com/docs/default-source/default-document-library/publication/handout/market-cycles-us.pdf?sfvrsn=b61f1327_23",
+      "https://www.brandes.com/insights/publications/value-from-the-ground-up-september-2025",
+      "https://www.brandes.com/insights/publications/four-compelling-reasons-for-brandes-international-equity"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "brown_advisory_insights": {
+    "fixture": "brown_advisory_insights.html",
+    "fixture_url": "https://www.brownadvisory.com/us/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.brownadvisory.com/us/insights/episode-6-lessons-learned-lessons-shared-featuring-john-canning-cfa",
+      "https://www.brownadvisory.com/us/insights/declaration-today-democracy-and-americas-next-250-years",
+      "https://www.brownadvisory.com/us/insights/practising-value-more-deliberately-data-led-investment-process",
+      "https://www.brownadvisory.com/us/insights/roth-conversions-using-tax-timing-build-retirement-optionality",
+      "https://www.brownadvisory.com/us/insights/leadership-civil-discourse-and-americas-next-250-years",
+      "https://www.brownadvisory.com/us/insights/mind-inflection-points-global-interest-rates",
+      "https://www.brownadvisory.com/us/insights/annual-planning-checklist",
+      "https://www.brownadvisory.com/us/insights/navigating-world-transition"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "bruegel_publications": {
+    "fixture": "bruegel_publications.html",
+    "fixture_url": "https://www.bruegel.org/publications",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.bruegel.org/analysis/europes-strategic-bet-us-technology-air-superiority-unravelling",
+      "https://www.bruegel.org/analysis/invest-now-or-pay-more-later-can-eu-climate-resilience-framework-break-disaster-relief",
+      "https://www.bruegel.org/analysis/why-generals-need-economists-win-long-wars",
+      "https://www.bruegel.org/analysis/lessons-renminbi-yen-internationalisation-story",
+      "https://www.bruegel.org/analysis/europes-strained-social-model",
+      "https://www.bruegel.org/analysis/more-flexible-european-union-spending-needs-stronger-parliamentary-scrutiny",
+      "https://www.bruegel.org/policy-brief/opportunity-stocktake-and-strengthen-governance-and-policies-european-central-bank",
+      "https://www.bruegel.org/analysis/why-ai-goes-rogue-and-what-can-be-done-about-it"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "capital_group_insights": {
+    "fixture": "capital_group_insights.html",
+    "fixture_url": "https://www.capitalgroup.com/institutional/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.capitalgroup.com/institutional/insights/articles/midterm-impacts-AI-data-centers-tariffs-Iran.html",
+      "https://www.capitalgroup.com/institutional/insights/articles/5-charts-worried-rising-rates.html",
+      "https://www.capitalgroup.com/institutional/insights/articles/how-bond-investors-can-ride-debt-wave.html",
+      "https://www.capitalgroup.com/institutional/insights/articles/ai-boom-doom-your-questions-answered.html",
+      "https://www.capitalgroup.com/institutional/insights/articles/active-muni-investing.html"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "causeway_insights": {
+    "fixture": "causeway_insights.html",
+    "fixture_url": "https://www.causewaycap.com/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.causewaycap.com/wp-content/uploads/CausewayInsight-QuantitativeAIDisruptionFactor-20260801.pdf",
+      "https://www.causewaycap.com/wp-content/uploads/20260320CausewayInsight-TheNewInfrastructureCycle-NotesFromTheRoad.pdf",
+      "https://www.causewaycap.com/wp-content/uploads/CausewayRiskLensQA_Kuhnert_risk-metrics-that-matter_2026-05-11.pdf"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.causewaycap.com/wp-content/uploads/Form-ADV.pdf",
+        "text": "Form ADV",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.causewaycap.com/wp-content/uploads/Form-CRS.pdf",
+        "text": "Form CRS Relationship Summary",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.causewaycap.com/wp-content/uploads/Risk-Disclosures.pdf",
+        "text": "Risk Disclosures",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "cbonds_review": {
+    "fixture": "cbonds_review.html",
+    "fixture_url": "https://review.cbonds.info/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://review.cbonds.info/article/magazines/6777/",
+      "https://review.cbonds.info/article/magazines/6779/",
+      "https://review.cbonds.info/article/6781/",
+      "https://review.cbonds.info/article/magazines/6781/",
+      "https://review.cbonds.info/article/magazines/6783/",
+      "https://review.cbonds.info/article/6785/",
+      "https://review.cbonds.info/article/magazines/6785/"
+    ],
+    "excluded": [
+      {
+        "url": "https://review.cbonds.info/article/magazines/6775/",
+        "text": "Содержание",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "cbr_analytics": {
+    "fixture": "cbr_analytics.html",
+    "fixture_url": "https://www.cbr.ru/analytics/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.cbr.ru/Content/Document/File/200240/results_13112026.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/64512/finflows_20261112.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/62433/finflows_20261008.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/62366/finflows_20260914.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/62249/finflows_20260806.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/62121/finflows_20260709.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/62062/finflows_20260611.pdf",
+      "https://www.cbr.ru/Collection/Collection/File/60959/finflows_20260507.pdf"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "ceps_publications": {
+    "fixture": "ceps_publications.html",
+    "fixture_url": "https://www.ceps.eu/ceps-publications/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.ceps.eu/ceps-publications/ceps-research-priorities-2024-2025/",
+      "https://www.ceps.eu/ceps-publications/the-european-green-deal-after-corona/",
+      "https://www.ceps.eu/ceps-publications/the-next-steps-for-european-economic-security/",
+      "https://www.ceps.eu/ceps-publications/science-in-2050-alternative-futures-and-lessons-for-today/",
+      "https://www.ceps.eu/ceps-publications/a-dataset-of-eu-legal-and-policy-instruments-for-the-digital-world-2/",
+      "https://www.ceps.eu/ceps-publications/the-european-parliaments-cordon-sanitaire-reinterpreted-through-competition-and-coordination-on-the-right/",
+      "https://www.ceps.eu/ceps-publications/from-financial-literacy-to-retail-investment-a-comparative-playbook-for-the-eu-savings-and-investments-union/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "cfa_research_foundation": {
+    "fixture": "cfa_research_foundation.html",
+    "fixture_url": "https://rpc.cfainstitute.org/research-foundation",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://rpc.cfainstitute.org/research/foundation/2026/understanding-return-expectations",
+      "https://rpc.cfainstitute.org/research/foundation/2026/exponential-wealth-centuries-stocks-bond-returns",
+      "https://rpc.cfainstitute.org/research/foundation/2026/total-portfolio-approach-literature-review"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "cfr_reports": {
+    "fixture": "cfr_reports.html",
+    "fixture_url": "https://www.cfr.org/reports",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.cfr.org/reports/the-end-of-convergence",
+      "https://www.cfr.org/reports/the-war-on-military-talent",
+      "https://www.cfr.org/reports/europes-defense-dilemma",
+      "https://www.cfr.org/reports/bypassing-the-pharma-chokepoint",
+      "https://www.cfr.org/reports/betting-on-democracy",
+      "https://www.cfr.org/reports/the-china-drug-dependency",
+      "https://www.cfr.org/reports/india-after-the-liberal-order",
+      "https://www.cfr.org/reports/dismantling-chinas-supply-chain-weapon"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "citi_gps": {
+    "fixture": "citi_gps.html",
+    "fixture_url": "https://www.citigroup.com/global/insights/citi-institute",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.citigroup.com/global/insights/tokenization-2030",
+      "https://www.citigroup.com/global/insights/rebuilding-ukraine",
+      "https://www.citigroup.com/global/insights/supply-chain-financing-2026"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.citigroup.com/global/insights/the-citi-institute-podcast-season-2",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.citigroup.com/global/insights/citi-institute-qa",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.citigroup.com/global/insights/must-c",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.citigroup.com/global/insights/research-citi-podcasts",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "columbia_threadneedle": {
+    "fixture": "columbia_threadneedle.html",
+    "fixture_url": "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/macro-pulse-it-looks-like-the-fed-has-more-work-to-do/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/navigating-the-rate-repricing-european-short-term-high-yield/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/glp-1s-still-early-in-the-growth-story/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/global-technology-investing-ai-and-beyond/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/emerging-markets-a-broadening-opportunity/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/rethinking-the-core-why-active-etfs-can-play-a-bigger-role-in-todays-equity-portfolios/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/too-big-to-bundle-why-japan-merits-a-dedicated-equity-allocation/",
+      "https://www.columbiathreadneedle.com/en/gb/intermediary/insights/the-uk-the-path-from-squeeze-to-spending/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "dallas_fed_economics": {
+    "fixture": "dallas_fed_economics.html",
+    "fixture_url": "https://www.dallasfed.org/research/economics/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.dallasfed.org/research/economics/2026/1110",
+      "https://www.dallasfed.org/research/economics/2026/1016"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "dallasfed_economics": {
+    "fixture": "dallasfed_economics.html",
+    "fixture_url": "https://www.dallasfed.org/research/economics",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.dallasfed.org/research/economics/2026/1110",
+      "https://www.dallasfed.org/research/economics/2026/1016"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "danske_research": {
+    "fixture": "danske_research.xml",
+    "fixture_url": "https://research.danskebank.com/link/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://research.danskebank.com/research/article/fa136e16-e074-4346-9bf1-415a2f4ac78b/EN",
+      "https://research.danskebank.com/research/article/ab304cc4-3c41-4a21-9482-f6eb8873f15b/EN",
+      "https://research.danskebank.com/research/article/458d7d79-6cb0-48dd-a688-4f5ca72d2467/EN",
+      "https://research.danskebank.com/research/article/817ab815-54f9-4da6-80ce-e6c46dd6f936/EN",
+      "https://research.danskebank.com/research/article/b58fff41-8590-4ace-bf6d-e68dfe5733bd/EN",
+      "https://research.danskebank.com/research/article/bde1356f-6856-4d55-9a1d-9c35fb9d237f/DK",
+      "https://research.danskebank.com/research/article/69ad1587-2aed-43d8-ab1f-3c007b30292a/EN",
+      "https://research.danskebank.com/research/article/c186146c-b4cb-40b1-8bca-0b1605f7e95a/EN"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "db_wealth_cio": {
+    "fixture": "db_wealth_cio.html",
+    "fixture_url": "https://wealth.db.com/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://wealth.db.com/en/insights/investing-insights.html",
+        "text": "Investing Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/investing-insights/economic-and-market-outlook.html",
+        "text": "Economic Outlook",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/investing-insights/investing-themes.html",
+        "text": "Investing Themes",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/investing-insights/asset-class-insights.html",
+        "text": "Asset-class Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/wealth-insights.html",
+        "text": "Wealth Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/wealth-insights/managing-and-investing-wealth-insights.html",
+        "text": "Managing and Investing Wealth Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/wealth-insights/financing-insights.html",
+        "text": "Financing and Liquidity Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://wealth.db.com/en/insights/wealth-insights/wealth-planning-insights.html",
+        "text": "Wealth Planning Insights",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded insights page exposes Investing Insights, Economic Outlook, Investing Themes and wealth section hubs only; no substantive publication destination was verified."
+  },
+  "defense_news_europe": {
+    "fixture": "defense_news_europe.html",
+    "fixture_url": "https://www.defensenews.com/global/europe/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.defensenews.com/global/europe/2026/11/13/italy-boosts-gcap-fighter-spending-as-army-vehicles-take-a-hit-in-budget/",
+      "https://www.defensenews.com/global/europe/2026/11/13/us-army-names-officer-held-on-allegations-of-espionage/",
+      "https://www.defensenews.com/global/europe/2026/11/12/pentagon-greenlit-permanent-presence-of-us-troops-in-poland-official-says/",
+      "https://www.defensenews.com/global/europe/2026/11/12/germany-poland-tap-satim-to-analyze-military-satellite-imagery/",
+      "https://www.defensenews.com/global/europe/2026/11/12/3-iranian-backed-men-indicted-in-attempted-plot-on-raf-fairford/",
+      "https://www.defensenews.com/global/europe/2026/11/12/finland-says-it-detects-strike-on-russian-warship-in-baltic-sea/",
+      "https://www.defensenews.com/global/europe/2026/11/11/romanian-servers-targeted-by-russian-hackers-to-scoop-up-emails-about-nato-eu/",
+      "https://www.defensenews.com/global/europe/2026/11/10/us-soldier-arrested-in-uk-for-suspected-espionage-for-russia/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "deloitte_insights": {
+    "fixture": "deloitte_insights.html",
+    "fixture_url": "https://www.deloitte.com/us/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.deloitte.com/us/en/insights/topics/talent/human-capital-trends.html",
+      "https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends.html",
+      "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions.html",
+      "https://www.deloitte.com/us/en/insights/topics/talent/improve-human-ai-interaction.html",
+      "https://www.deloitte.com/us/en/insights/topics/business-strategy-growth/change-management-roi.html",
+      "https://www.deloitte.com/us/en/insights/topics/emerging-technologies/personal-ai-agents-at-work.html",
+      "https://www.deloitte.com/us/en/insights/topics/economy/spotlight/middle-east-shipping-routes-and-global-energy-exports.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.deloitte.com/us/en/insights/deloitte-insights-magazine.html",
+        "text": "Deloitte Insights Magazine, issue 33 Magazine",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "dws_insights": {
+    "fixture": "dws_insights.xml",
+    "fixture_url": "https://www.deutsche-am.com/sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.deutsche-am.com/insights/global-research-institute/esg-in-strategic-asset-allocation-saa-a-practical-implementation-framework/",
+      "https://www.deutsche-am.com/insights/global-research-institute/esg-in-strategic-asset-allocation-the-2022-update/",
+      "https://www.deutsche-am.com/insights/global-research-institute/esg-in-strategic-asset-allocation-the-2023-update/",
+      "https://www.deutsche-am.com/insights/global-research-institute/energy-efficiency-policies-and-investments/",
+      "https://www.deutsche-am.com/insights/global-research-institute/yes-virginia-there-are-active-etfs/",
+      "https://www.deutsche-am.com/insights/global-research-institute/is-mr-market-apolitical-not-quite/"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.deutsche-am.com/insights/global-research-institute/european-transformation-research-hub/",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.deutsche-am.com/insights/cio-view/asset-classes/",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "ebrd_chief_economist": {
+    "fixture": "ebrd_chief_economist.xml",
+    "fixture_url": "https://www.ebrd.com/sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/blended-finance-women-entrepreneurs-evidence-from-turkiye.html",
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/how-households-respond-to-better-water-infrastructure-evidence-kyrgyz-republic.html",
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/small-business-and-job-creation-evidence-ebrd-regions.html",
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/transport-infrastructure-regional-growth-evidence-from-roads-railways-ebrd-regions.html",
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/private-equity-and-value-creation.html",
+      "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs/gender-discrimination-in-small-business-lending-evidence-turkey.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.ebrd.com/home/news-and-events/publications/economics.html",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.ebrd.com/home/news-and-events/publications/economics/impact-briefs.html",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "esma_news": {
+    "fixture": "esma_news.html",
+    "fixture_url": "https://www.esma.europa.eu/press-news/esma-news",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.esma.europa.eu/press-news/esma-news/eu-seeks-nominations-stakeholder-group-tokenisation-standards-finance",
+      "https://www.esma.europa.eu/press-news/esma-news/esma-publishes-latest-edition-its-newsletter-45",
+      "https://www.esma.europa.eu/press-news/esma-news/esma-proposes-simpler-eu-taxonomy-reporting",
+      "https://www.esma.europa.eu/press-news/esma-news/esma-streamlines-several-qas-part-simplification-efforts",
+      "https://www.esma.europa.eu/press-news/esma-news/esma-specifies-requirements-facilitate-safe-use-post-trade-risk-reduction",
+      "https://www.esma.europa.eu/press-news/esma-news/new-qas-available-27",
+      "https://www.esma.europa.eu/press-news/esma-news/esma-finalises-review-guidelines-delay-disclosure-inside-information",
+      "https://www.esma.europa.eu/press-news/esma-news/one-year-go-t1-settlement-regulatory-framework-complete-now-lets-make-it"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "fpri_articles": {
+    "fixture": "fpri_articles.html",
+    "fixture_url": "https://www.fpri.org/article/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.fpri.org/article/2026/11/the-next-global-industrial-hubs-may-not-be-where-investors-expect/",
+      "https://www.fpri.org/article/2026/11/the-cosmos-iceye-incident-a-glimpse-of-the-past-and-the-future/",
+      "https://www.fpri.org/article/2026/11/an-awkward-relationship-the-german-far-right-and-trump/",
+      "https://www.fpri.org/article/2026/11/drone-defense-and-deterrence-questions-in-germany/",
+      "https://www.fpri.org/article/2026/10/russian-information-war-in-the-baltic-states/",
+      "https://www.fpri.org/article/2026/10/asylum-and-the-rise-of-reform-uk/",
+      "https://www.fpri.org/article/2026/10/germanys-defense-shift-merz-nato-and-rearmament/",
+      "https://www.fpri.org/article/2026/10/saudi-arabia-expands-missile-production-at-al-duwadimi/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "frank_rg": {
+    "fixture": "frank_rg.html",
+    "fixture_url": "https://frankrg.com/research",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://frankrg.com/research/trehletnij-stsenarnyj-prognoz",
+        "text": "Трехлетний сценарный прогноз Frank RG ежеквартально обновляет прогноз на основе ключевых экзогенных и эндогенных показателей финансового рынка на ближайшие 3-5",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/monitoring-rynka-mikrofinansovyh-organizatsij",
+        "text": "Мониторинг рынка микрофинансовых организаций Ввиду заметного роста рынка микрофинансового сектора Frank RG летом 2025 года запустил регулярный мониторинг по рын",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/monitoring-tarifov-brokerskogo-obsluzhivaniya",
+        "text": "Мониторинг тарифов брокерского обслуживания Исследование ценовых условий брокерского обслуживания проводится по ТОП-10 крупнейшим игрокам рынка. Список анализир",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/reward-programmy-bankov",
+        "text": "Reward-программы банков Обзор кешбэк-программ банков с калькулятором доходности. Обновление: Ежеквартально",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/research-themes/crm",
+        "text": "CRM/CVM 3 продукта",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/research-themes/unsecured-credit",
+        "text": "Беззалоговые кредиты 9 продуктов",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/research-themes/avtokredity",
+        "text": "Автокредиты 9 продуктов",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://frankrg.com/research/research-themes/mortgage",
+        "text": "Ипотека 76 продуктов",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded research page exposes recurring commercial research product descriptions and research-theme catalogues; no individual substantive publication destination was verified."
+  },
+  "frbsf_economic_letter": {
+    "fixture": "frbsf_economic_letter.html",
+    "fixture_url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/11/are-inflation-expectations-currently-well-anchored/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/11/impact-of-el-nino-on-us-economy/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/bank-regulation-affects-monetary-policy-transmission/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/pricing-inflation-swaps-in-japanese-bond-market/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/what-do-financial-officers-predict-for-labor-market/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/effects-of-oil-supply-disruptions-on-oil-exporters-importers/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/stablecoin-issuers-growing-appetite-for-treasury-securities/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/how-ai-adoption-might-affect-bank-lending/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "freedom_broker_research": {
+    "fixture": "freedom_broker_research.html",
+    "fixture_url": "https://fbroker.kz/analytics",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://fbroker.kz/analytics/analytics-article/rynok-ssa-obzor-i-prognoz-na-13-noiabria-spros-na-texnologii-podderzit-bykov-ru-2",
+      "https://fbroker.kz/analytics/analytics-article/rynok-ssa-obzor-i-prognoz-na-12-noiabria-skandal-vokrug-nvidia-ugrozaet-ii-ralli-ru-2",
+      "https://fbroker.kz/analytics/analytics-article/freeport-mcmoran-proizvoditel-medi-i-zolota-ru-2",
+      "https://fbroker.kz/analytics/analytics-article/rynok-ssa-obzor-i-prognoz-na-11-noiabria-neooblaka-razgoniaiut-tuci-ru-2",
+      "https://fbroker.kz/analytics/analytics-article/kase-neitralen-kogda-kak-novostnoi-fon-aktiven-ru-2",
+      "https://fbroker.kz/analytics/analytics-article/xalyk-bank-daet-signaly-k-rostu-ru-2"
+    ],
+    "excluded": [
+      {
+        "url": "https://fbroker.kz/analytics/mirovoi-rynok",
+        "text": "Все",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://fbroker.kz/analytics/rynok-kazakhstana",
+        "text": "Все",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "fsb_publications": {
+    "fixture": "fsb_publications.xml",
+    "fixture_url": "https://www.fsb.org/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.fsb.org/2026/11/financial-stability-in-a-rapidly-changing-world/",
+      "https://www.fsb.org/2026/11/fsb-recommends-turkiye-further-strengthens-its-regulatory-framework-for-crypto-assets-and-stablecoins/",
+      "https://www.fsb.org/2026/11/peer-review-of-turkiye/",
+      "https://www.fsb.org/2026/11/fsb-regional-consultative-group-for-europe-meets-in-bern/",
+      "https://www.fsb.org/2014/11/standards-and-processes-for-global-securities-financing-data-collection-and-aggregation/",
+      "https://www.fsb.org/2015/03/assessment-methodologies-for-identifying-non-bank-non-insurer-global-systemically-important-financial-institutions/",
+      "https://www.fsb.org/2016/02/possible-measures-of-non-cash-collateral-re-use/",
+      "https://www.fsb.org/2023/06/fsb-and-iosco-open-ended-funds-consultations-launch-event/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "gam_investments": {
+    "fixture": "gam_investments.xml",
+    "fixture_url": "https://www.gam.com/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.gam.com/en/our-thinking/investment-opinions/the-american-stream-investing-globally-in-a-us-dominated-stock-universe",
+      "https://www.gam.com/en/our-thinking/investment-opinions/spacex-ipo-and-beyond",
+      "https://www.gam.com/en/our-thinking/investment-opinions/q2-multi-asset-perspectives-chaos-and-calm",
+      "https://www.gam.com/en/our-thinking/investment-opinions/the-appeal-of-mortgage-backed-securities-as-a-diversifier",
+      "https://www.gam.com/en/our-thinking/investment-opinions/the-swiss-franc-a-blessing-and-a-curse"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "global_energy_monitor_research": {
+    "fixture": "global_energy_monitor_research.html",
+    "fixture_url": "https://globalenergymonitor.org",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://globalenergymonitor.org/article/new-data-insights-global-chemicals-tracker",
+      "https://globalenergymonitor.org/article/takeaways-new-york-climate-week-2026",
+      "https://globalenergymonitor.org/research/offshore-wind-safe-bet-japan-south-korea-and-taiwan",
+      "https://globalenergymonitor.org/research/supply-disruptions-strait-hormuz-stress-test-southeast-asias-gas-buildout",
+      "https://globalenergymonitor.org/research/wind-and-solar-potential-mediterranean",
+      "https://globalenergymonitor.org/article/navigating-turbulent-times-together"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "gmo_research_library": {
+    "fixture": "gmo_research_library.html",
+    "fixture_url": "https://www.gmo.com/europe/research-library/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.gmo.com/europe/research-library/a-catalyst-for-the-ai-bubble-break_gmoquarterlyletter/",
+      "https://www.gmo.com/europe/research-library/the-electricity-tipping-point--the-next-energy-boom_insights/",
+      "https://www.gmo.com/europe/research-library/targeting-outcomes_insights/"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.gmo.com/globalassets/documents---manually-loaded/documents/health-tax-docs/gmo_affordable-care-act-1095-c-forms.pdf",
+        "text": "Important Health Care Coverage Tax Document",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "goldman_sachs_public": {
+    "fixture": "goldman_sachs_public.xml",
+    "fixture_url": "https://www.goldmansachs.com/sitemap-1.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/asianomics-in-america",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/india-womenomics-a-step-forward",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/asia-views-2025-outlook-positioning-for-trade-war-two",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/copper-is-the-new-oil",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/data-center-power-demand-the-6-ps-driving-growth-and-constraints",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/music-in-the-air--focus-on-monetisation--emerging-markets-and-ai",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/the-postmodern-cycle",
+      "https://www.goldmansachs.com/insights/goldman-sachs-research/european-economics-analyst-10-questions-for-2025"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "hennessy_funds_insights": {
+    "fixture": "hennessy_funds_insights.html",
+    "fixture_url": "https://www.hennessyfunds.com/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.hennessyfunds.com/insights/CIO2025",
+      "https://www.hennessyfunds.com/insights/cornerstone-growth-commentary-june-2026",
+      "https://www.hennessyfunds.com/insights/company-spotlight-focus-fund-ast-space-mobile",
+      "https://www.hennessyfunds.com/insights/japan-fund-commentary-july-2026",
+      "https://www.hennessyfunds.com/insights/cornerstone-mid-cap-30-commentary-oct-2026",
+      "https://www.hennessyfunds.com/insights/energy-investmentidea-valuechain",
+      "https://www.hennessyfunds.com/insights/investment-idea-japan-valuations",
+      "https://www.hennessyfunds.com/insights/japan-why-active-matters-inv-idea"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "hermes_investment_insights": {
+    "fixture": "hermes_investment_insights.xml",
+    "fixture_url": "https://www.federatedhermes.com/en-gb/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.federatedhermes.com/en-GB/insights/labor-market-jigsaw-puzzle",
+      "https://www.federatedhermes.com/en-GB/insights/a-good-quarter-for-rates-and-spreads-as-the-bond-market-inches-along",
+      "https://www.federatedhermes.com/en-GB/insights/the-income-conundrum-and-a-potential-solution",
+      "https://www.federatedhermes.com/en-GB/insights/looking-through-the-fog",
+      "https://www.federatedhermes.com/en-GB/insights/after-stormy-weather-the-sun-may-be-shining-on-municipal-bonds",
+      "https://www.federatedhermes.com/en-GB/insights/irrational-exuberance-version-2",
+      "https://www.federatedhermes.com/en-GB/insights/the-pain-is-not-in-spain",
+      "https://www.federatedhermes.com/en-GB/insights/a-word-about-recent-regional-bank-events"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "hsbc_am_au": {
+    "fixture": "hsbc_am_au.html",
+    "fixture_url": "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/accelerating-climate-action-through-technology",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/investment-weekly-13-november-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/china-insights-november-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/investment-weekly-6-november-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/investment-monthly-november-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/multi-asset-insights-november-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/investment-weekly-30-october-2026",
+      "https://www.assetmanagement.hsbc.com.au/en/institutional-investor/news-and-insights/equity-insights-october-2026"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "insight_investment_perspectives": {
+    "fixture": "insight_investment_perspectives.html",
+    "fixture_url": "https://www.insightinvestment.com/united-states/perspectives/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.insightinvestment.com/united-states/perspectives/global-macro-research-hub/GMR-hub/scraping-the-barrel-oil-products-who-runs-out-of-what-and-when/",
+      "https://www.insightinvestment.com/united-states/perspectives/global-macro-research-hub/GMR-hub/a-capex-cycle-comparison-ai-boom-v-dot-com-bubble/",
+      "https://www.insightinvestment.com/united-states/perspectives/global-macro-research-hub/GMR-hub/bottlenecks-and-chokepoints-the-new-global-battleground/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "invesco_emea": {
+    "fixture": "invesco_emea.html",
+    "fixture_url": "https://www.invesco.com/emea/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.invesco.com/emea/en/insights/unlocking-european-upper-middle-market-opportunities.html",
+      "https://www.invesco.com/emea/en/insights/why-securitisation-matters-again-for-european-insurers.html",
+      "https://www.invesco.com/emea/en/insights/capital-markets-assumptions.html",
+      "https://www.invesco.com/emea/en/insights/global-fixed-income-strategy-monthly-report.html",
+      "https://www.invesco.com/emea/en/insights/rising-yields-wont-break-the-economy-or-stocks.html",
+      "https://www.invesco.com/emea/en/insights/market-implications-us-conflict-with-iran.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.invesco.com/emea/en/insights/tactical-asset-allocation-monthly-commentary.html",
+        "text": "Tactical asset allocation Welcome to our Tactical Asset Allocation hub. Here you’ll find a selection of the most recent research from Invesco Solutions. Read ou",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.invesco.com/emea/en/insights/monthly-market-roundup.html",
+        "text": "Monthly Market Roundup | Global Market Insights & Analysis Download Invesco's Monthly Market Roundup for expert analysis of global markets, including Europe, th",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "investfunds_news": {
+    "fixture": "investfunds_news.html",
+    "fixture_url": "https://investfunds.ru/news/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://investfunds.ru/news/172723/",
+      "https://investfunds.ru/news/172721/",
+      "https://investfunds.ru/news/172719/",
+      "https://investfunds.ru/news/172717/",
+      "https://investfunds.ru/news/172715/",
+      "https://investfunds.ru/news/172713/",
+      "https://investfunds.ru/news/172711/",
+      "https://investfunds.ru/news/172709/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "isw_research": {
+    "fixture": "isw_research.xml",
+    "fixture_url": "https://understandingwar.org/post-sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://understandingwar.org/research/middle-east/the-grim-spectacle-of-syrian-faux/",
+      "https://understandingwar.org/research/middle-east/kurdish-elections/",
+      "https://understandingwar.org/research/middle-east/iraqs-prime-minister-abadi-attempts-to/",
+      "https://understandingwar.org/research/middle-east/see-aei-iran-tracker-where-is-quds/",
+      "https://understandingwar.org/research/middle-east/prime-minister-maliki-seeks-to-create/",
+      "https://understandingwar.org/research/middle-east/iraq-prepares-for-national-elections/",
+      "https://understandingwar.org/research/middle-east/iraqi-shi-groups-counter-prime-minister/",
+      "https://understandingwar.org/research/middle-east/iran-update-september-25-2023/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "kiel_publications": {
+    "fixture": "kiel_publications.html",
+    "fixture_url": "https://www.kielinstitut.de/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.kielinstitut.de/publications/kiel-military-procurement-tracker-17722/",
+      "https://www.kielinstitut.de/publications/from-gross-to-net-carbon-dioxide-removal-in-an-analytic-climate-economy-19768/",
+      "https://www.kielinstitut.de/publications/natural-resource-dependence-and-monopolized-imports-18820/",
+      "https://www.kielinstitut.de/publications/inflation-literacy-inflation-expectations-and-trust-in-the-central-bank-a-survey-experiment-18838/",
+      "https://www.kielinstitut.de/publications/fdi-spillovers-in-history-interwar-japanese-zaikabo-investment-in-chinas-cotton-spinning-industry-20118/",
+      "https://www.kielinstitut.de/publications/trade-from-space-shipping-networks-and-the-global-implications-of-local-shocks-18848/",
+      "https://www.kielinstitut.de/publications/the-safety-net-central-bank-balance-sheets-and-financial-crises-1587-2020-20129/",
+      "https://www.kielinstitut.de/publications/heterogeneous-impacts-of-trade-shocks-on-workers-20409/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "kkr_insights": {
+    "fixture": "kkr_insights.html",
+    "fixture_url": "https://www.kkr.com/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.kkr.com/insights/investment-playbook",
+      "https://www.kkr.com/insights/asias-private-capital-opportunity",
+      "https://www.kkr.com/insights/arctos-sports-media-update-2026",
+      "https://www.kkr.com/insights/asia-pacific-infrastructure-investing-myths"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "kyiv_post": {
+    "fixture": "kyiv_post.html",
+    "fixture_url": "https://www.kyivpost.com/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.kyivpost.com/post/90164",
+      "https://www.kyivpost.com/post/90166",
+      "https://www.kyivpost.com/post/90159",
+      "https://www.kyivpost.com/post/89939",
+      "https://www.kyivpost.com/post/90134",
+      "https://www.kyivpost.com/post/90147",
+      "https://www.kyivpost.com/post/90029",
+      "https://www.kyivpost.com/post/89863"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "lazard_research": {
+    "fixture": "lazard_research.html",
+    "fixture_url": "https://www.lazard.com/research-insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.lazard.com/research-insights/financial-advisory/levelized-cost-of-energyplus-lcoeplus/",
+      "https://www.lazard.com/research-insights/financial-advisory/lazard-global-biopharmaceutical-leaders-study-2026/",
+      "https://www.lazard.com/research-insights/financial-advisory/lazard-interim-2026-secondary-market-report/",
+      "https://www.lazard.com/research-insights/financial-advisory/ron-temples-global-mid-year-outlook-2026-three-core-convictions-shaping-markets/"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.lazard.com/research-insights/financial-advisory/shareholder-activism/",
+        "text": "Shareholder Activism Report",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "lgim_insights": {
+    "fixture": "lgim_insights.html",
+    "fixture_url": "https://am.landg.com/en-uk/institutional/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://am.landg.com/en-uk/institutional/insights/market-insights/10-lessons-learnt-from-10-years-of-managing-emerging-market-debt/",
+      "https://am.landg.com/en-uk/institutional/insights/esg-and-long-term-themes/quarterly-engagement-report-q3-2026/",
+      "https://am.landg.com/en-uk/institutional/insights/market-insights/q4-2026-asset-allocation-outlook-navigating-crosscurrents/",
+      "https://am.landg.com/en-uk/institutional/insights/market-insights/q4-2026-etf-outlook-getting-more-from-core/",
+      "https://am.landg.com/en-uk/institutional/insights/client-solutions/Beyond-the-dollar-Why-euro-credit-is-becoming-a-global-opportunity/",
+      "https://am.landg.com/en-uk/institutional/insights/esg-and-long-term-themes/quarterly-engagement-report-q2-2026/",
+      "https://am.landg.com/en-uk/institutional/insights/market-insights/from-benchmarks-to-outcomes/",
+      "https://am.landg.com/en-uk/institutional/insights/client-solutions/Institutional-investment-know-how-isnt-just-for-institutions-anymore/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "macquarie_insights": {
+    "fixture": "macquarie_insights.html",
+    "fixture_url": "https://www.macquarie.com/au/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://www.macquarie.com/au/en/insights/commodities.html",
+        "text": "Commodities",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/energy-and-climate-solutions.html",
+        "text": "Energy and climate solutions",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/industrials.html",
+        "text": "Industrials",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/infrastructure.html",
+        "text": "Infrastructure",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/investing.html",
+        "text": "Investing",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/market-commentary.html",
+        "text": "Market commentary",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/technology-and-services.html",
+        "text": "Technology and services",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.macquarie.com/au/en/insights/sovereign-resilience.html",
+        "text": "Sovereign resilience",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded insights page exposes sector/category hubs only (commodities, industrials, infrastructure and related sections); no substantive publication destination was verified."
+  },
+  "man_group_insights": {
+    "fixture": "man_group_insights.xml",
+    "fixture_url": "https://www.man.com/sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.man.com/insights/a-moment-in-macro/warsh-opens-new-chapter-for-fed",
+      "https://www.man.com/insights/a-moment-in-macro/trends-matter-so-does-fed-credibility",
+      "https://www.man.com/insights/a-moment-in-macro/weak-hiring-fuels-stagflation-worries",
+      "https://www.man.com/insights/a-moment-in-macro/inflation-heats-up-stagflation-risk-rises"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.man.com/insights/subscription",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.man.com/insights/a-moment-in-macro",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "matthews_asia_insights": {
+    "fixture": "matthews_asia_insights.xml",
+    "fixture_url": "https://www.matthewsasia.com/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.matthewsasia.com/insights/china/2018/china-20-years-of-investing/",
+      "https://www.matthewsasia.com/insights/china/china-in-2024-what-investors-need-to-know/",
+      "https://www.matthewsasia.com/insights/china/a-deep-dive-on-china/",
+      "https://www.matthewsasia.com/insights/china/identifying-recovery-catalysts-in-china/",
+      "https://www.matthewsasia.com/insights/china/china-the-stimulus-package/",
+      "https://www.matthewsasia.com/insights/china/our-thinking-on-china/",
+      "https://www.matthewsasia.com/insights/china/is-chinas-performance-sustainable/",
+      "https://www.matthewsasia.com/insights/china/can-chinas-stimulus-package-boost-its-economy/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "minneapolis_fed_research": {
+    "fixture": "minneapolis_fed_research.html",
+    "fixture_url": "https://www.minneapolisfed.org/research",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.minneapolisfed.org/research/institute-working-papers/inequality-risk-and-business-cycles",
+      "https://www.minneapolisfed.org/research/community-development-working-papers/the-early-labor-market-impacts-of-minnesotas-2023-non-compete-enforcement-ban",
+      "https://www.minneapolisfed.org/research/institute-working-papers/tax-productivity-and-economic-development-a-quantitative-macroeconomic-analysis",
+      "https://www.minneapolisfed.org/research/staff-reports/the-macroeconomic-dynamics-of-labor-market-policies",
+      "https://www.minneapolisfed.org/research/community-development-working-papers/federal-oversight-and-benefit-payment-accuracy-evidence-from-the-unemployment-insurance-system",
+      "https://www.minneapolisfed.org/research/staff-reports/unbundling-labor",
+      "https://www.minneapolisfed.org/research/staff-reports/online-job-posts-contain-very-little-wage-information",
+      "https://www.minneapolisfed.org/research/staff-reports/labor-market-power-with-worker-and-firm-heterogeneity"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "morganstanley_insights": {
+    "fixture": "morganstanley_insights.html",
+    "fixture_url": "https://www.morganstanley.com/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.morganstanley.com/insights/articles/healthcare-leaders-discuss-reshaping-industry-global-healthcare-conference-2026",
+      "https://www.morganstanley.com/insights/articles/healthcare-consumerism-drives-26-b-opportunity-2026",
+      "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/bull-market-resilience-isnt-complacency-mike-wilson",
+      "https://www.morganstanley.com/insights/videos/robot-almanac/physical-ai-robotics-adam-jonas"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.morganstanley.com/insights/topics/market-trends",
+        "text": "Market Trends",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.morganstanley.com/insights/topics/public-policy",
+        "text": "Public Policy",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.morganstanley.com/insights/topics/artificial-intelligence",
+        "text": "Artificial Intelligence",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.morganstanley.com/insights/topics/personal-finance",
+        "text": "Personal Finance",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "moscow_times_en": {
+    "fixture": "moscow_times_en.html",
+    "fixture_url": "https://www.themoscowtimes.com/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.themoscowtimes.com/2026/11/13/former-aide-to-pro-russian-ukrainian-pm-seriously-injured-in-moscow-car-blast-a94251",
+      "https://www.themoscowtimes.com/2026/11/13/ukrainian-drone-attack-kills-4-workers-sparks-fire-at-volgograd-oil-refinery-a94250",
+      "https://www.themoscowtimes.com/2026/11/12/russias-war-has-its-novel-a94242",
+      "https://www.themoscowtimes.com/2026/11/14/zelensky-a94262",
+      "https://www.themoscowtimes.com/2026/11/13/russian-youth-agency-deputy-chief-arrested-in-fraud-probe-a94258",
+      "https://www.themoscowtimes.com/2026/11/13/kremlin-says-ready-for-civilian-evacuation-from-ukraines-kostiantynivka-a94257",
+      "https://www.themoscowtimes.com/2026/11/13/seized-western-businesses-donate-86m-to-russian-war-effort-a94252",
+      "https://www.themoscowtimes.com/2026/11/13/russia-says-europeans-can-join-ukraine-peace-talks-if-they-show-readiness-to-contribute-a94236"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "mts_invest": {
+    "fixture": "mts_invest.html",
+    "fixture_url": "https://mts.investments/analytics/week/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-09-11-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-02-11-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-26-10-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-19-10-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-12-10-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-05-10-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-28-09-26/",
+      "https://mts.investments/analytics/week/ezhenedelnyy-obzor-rynkov-21-09-26/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "mufg_research": {
+    "fixture": "mufg_research.html",
+    "fixture_url": "https://www.bk.mufg.jp/global/research/index.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.bk.mufg.jp/report/econew/US-Economic-Brief-20261021.pdf",
+      "https://www.bk.mufg.jp/report/econew/MUFG_Macro_20261019.pdf",
+      "https://www.bk.mufg.jp/report/econew/economic_monthly_ASEANIndiaau20261014e.pdf",
+      "https://www.bk.mufg.jp/report/econew/MUFG_Macro_20260918.pdf",
+      "https://www.bk.mufg.jp/report/econew/outlook_all20260831e.pdf",
+      "https://www.bk.mufg.jp/report/econew/US-Economic-Brief-20260825.pdf",
+      "https://www.bk.mufg.jp/report/econew/economic_monthly_ASEANIndiaau20260820e.pdf",
+      "https://www.bk.mufg.jp/report/econew/US-Economic-Brief-20260731.pdf"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "nber_digest": {
+    "fixture": "nber_digest.html",
+    "fixture_url": "https://www.nber.org/digest",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.nber.org/digest/202611/inflation-and-nominal-wage-adjustment",
+      "https://www.nber.org/sites/default/files/2026-10/nov26.pdf",
+      "https://www.nber.org/digest/aug13/manufacturing-decline-and-rise-non-employment",
+      "https://www.nber.org/digest/sep17/declining-work-hours-and-rise-young-mens-gaming",
+      "https://www.nber.org/digest/jul20/magnitude-and-distribution-job-losses-early-pandemic"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "ncr_ratings": {
+    "fixture": "ncr_ratings.html",
+    "fixture_url": "https://ratings.ru/analytics/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://ratings.ru/analytics/corps/developers-231026/",
+      "https://ratings.ru/analytics/corps/telecom-oct26/",
+      "https://ratings.ru/analytics/corps/platinum-research-290926/",
+      "https://ratings.ru/analytics/finance/DFA-research-030926/",
+      "https://ratings.ru/analytics/insurance/insurance-ranking-030826/",
+      "https://ratings.ru/analytics/finance/SME-130726/",
+      "https://ratings.ru/analytics/corps/development-090726/",
+      "https://ratings.ru/analytics/finance/mortgage-300626/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "nuveen_insights": {
+    "fixture": "nuveen_insights.xml",
+    "fixture_url": "https://www.nuveen.com/en-us/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.nuveen.com/en-us/insights/advisor-education/a-closer-look-at-clo",
+      "https://www.nuveen.com/en-us/insights/advisor-education/a-multiyear-portfolio-tax-strategy",
+      "https://www.nuveen.com/en-us/insights/advisor-education/become-the-transition-advisor-every-business-owner-needs",
+      "https://www.nuveen.com/en-us/insights/advisor-education/beyond-the-sale",
+      "https://www.nuveen.com/en-us/insights/advisor-education/busting-the-myth-of-social-security-insolvency",
+      "https://www.nuveen.com/en-us/insights/advisor-education/events-to-engage-the-next-generation",
+      "https://www.nuveen.com/en-us/insights/advisor-education/four-key-wealth-transfer-considerations"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.nuveen.com/en-us/insights/advisor-education/advisor-education-resources",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "oaktree_memos": {
+    "fixture": "oaktree_memos.html",
+    "fixture_url": "https://www.oaktreecapital.com/insights/memos",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.oaktreecapital.com/docs/default-source/memos/the-complete-collection.pdf?sfvrsn=58102966_5",
+      "https://www.oaktreecapital.com/docs/default-source/memos/the-best-of.pdf?sfvrsn=e40a2966_4"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "oilprice_energy": {
+    "fixture": "oilprice_energy.html",
+    "fixture_url": "https://oilprice.com/Energy/Energy-General/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://oilprice.com/Energy/Energy-General/Sanctioned-Iranian-Tanker-Slips-Past-US-Blockade-Delivers-Cargo-to-China.html",
+      "https://oilprice.com/Energy/Energy-General/China-Expands-Its-Central-Asian-Footprint-Through-Aviation-Energy-and-Trade.html",
+      "https://oilprice.com/Energy/Energy-General/Brent-Crude-Climbs-Back-Above-96-as-Iran-Tensions-Escalate.html",
+      "https://oilprice.com/Energy/Energy-General/Will-the-Senates-BAAJA-Bill-Let-AI-Giants-Outmuscle-Utilities.html",
+      "https://oilprice.com/Energy/Energy-General/Electrifying-Ambitions-Meet-Tough-Reality-in-Europe.html",
+      "https://oilprice.com/Energy/Energy-General/Iran-Braces-for-a-Budget-Without-Oil-Revenue.html",
+      "https://oilprice.com/Energy/Energy-General/Nvidia-Spy-Scandal-Threatens-the-Gulfs-AI-Ambitions.html",
+      "https://oilprice.com/Energy/Energy-General/Why-Falling-Oil-Prices-Wont-Save-America-From-Inflation.html"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "osw_publikacje": {
+    "fixture": "osw_publikacje.html",
+    "fixture_url": "https://www.osw.waw.pl/en/publikacje",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-10/first-exercises-ukrainian-support-force-contingent-day-1721-war",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-04/smoke-and-mirrors-third-russia-africa-summit",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-04/canada-eu-summit-alliance-constrained-ambitions",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-04/asian-plan-b-merz-indo-pacific",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-03/russias-devastating-strike-ukrainian-power-stations-day-1714-war",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-11-02/bulgarias-presidential-election-ruling-camp-consolidates-power",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-10-30/russian-gold-exports-asia-replaces-europe",
+      "https://www.osw.waw.pl/en/publikacje/analyses/2026-10-29/israels-election-netanyahu-set-to-remain-prime-minister"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "partners_group_insights": {
+    "fixture": "partners_group_insights.html",
+    "fixture_url": "https://www.partnersgroup.com/en/news-and-views/perspective",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.partnersgroup.com/en/news-and-views/perspective/data-center-outlook-november-2026",
+      "https://www.partnersgroup.com/en/news-and-views/perspective/midyear-outlook-2026",
+      "https://www.partnersgroup.com/en/news-and-views/perspective/macro-insights-privatecredit-2026",
+      "https://www.partnersgroup.com/en/news-and-views/perspective/market-update2-march2026",
+      "https://www.partnersgroup.com/en/news-and-views/perspective/apex-case-study",
+      "https://www.partnersgroup.com/en/news-and-views/perspective/market-update-march2026"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "pemberton_insights": {
+    "fixture": "pemberton_insights.html",
+    "fixture_url": "https://pembertonam.com/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://pembertonam.com/insights/european-mid-market-monitor-q3-2026/",
+      "https://pembertonam.com/insights/a-day-in-the-life-of-an-analyst/",
+      "https://pembertonam.com/insights/working-capital-solutions-back-to-fundamentals/",
+      "https://pembertonam.com/insights/pemberton-viewpoint-is-the-core-mid-market-the-structural-sweet-spot-in-european-private-credit/",
+      "https://pembertonam.com/insights/stewardship-in-private-credit-active-engagement/",
+      "https://pembertonam.com/insights/on-the-shoulders-of-giants/",
+      "https://pembertonam.com/insights/clos-and-monetary-policy-transmission/",
+      "https://pembertonam.com/insights/mid-year-review-2026/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "pimco_insights": {
+    "fixture": "pimco_insights.html",
+    "fixture_url": "https://www.pimco.com/us/en/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.pimco.com/us/en/insights/rupture-and-resilience",
+      "https://www.pimco.com/us/en/insights/growth-holds-risks-widen"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "pzena_insights": {
+    "fixture": "pzena_insights.html",
+    "fixture_url": "https://www.pzena.com/americas/institutional-investors/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.pzena.com/americas/institutional-investors/insights/pzenaperspectives-the-index-is-now-a-single-theme/",
+      "https://www.pzena.com/americas/institutional-investors/insights/tracking-error-is-not-diversification-how-many-stocks-does-your-index-really-own-3q-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/highlighted-holding-haier-smart-home-3q-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/active-ownership-how-we-engage-for-long-term-value-3q-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/global-value-quarterly-update-q3-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/mid-cap-value-quarterly-update-q3-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/international-value-quarterly-update-q3-2026/",
+      "https://www.pzena.com/americas/institutional-investors/insights/international-small-cap-quarterly-update-q3-2026/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "quintet_insights": {
+    "fixture": "quintet_insights.xml",
+    "fixture_url": "https://www.quintet.com/en-gb/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.quintet.com/en-gb/insights/german-election-a-driver-for-eurozone-growth",
+      "https://www.quintet.com/en-gb/insights/preparing-for-the-unpredictable",
+      "https://www.quintet.com/en-gb/insights/stimulus-and-sustainability-in-china-a-growing-tension",
+      "https://www.quintet.com/en-gb/insights/the-rise-of-generational-wealth",
+      "https://www.quintet.com/en-gb/insights/us-elections-a-pivotal-moment",
+      "https://www.quintet.com/en-gb/insights/2024-the-mother-of-all-election-years",
+      "https://www.quintet.com/en-gb/insights/counterpoint-october-2024",
+      "https://www.quintet.com/en-gb/insights/counterpoint-september-2024"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "rba_insights": {
+    "fixture": "rba_insights.html",
+    "fixture_url": "https://www.rbadvisors.com/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.rbadvisors.com/insights/taking-the-punchbowl-away-from-the-party/",
+      "https://www.rbadvisors.com/insights/charts-for-the-beach-2026/",
+      "https://www.rbadvisors.com/insights/theres-more-to-growth-than-ai/",
+      "https://www.rbadvisors.com/insights/diversifying-private-risks/",
+      "https://www.rbadvisors.com/insights/the-opposite-of-narrow-breadth-yield-is-everywhere",
+      "https://www.rbadvisors.com/insights/could-the-u-s-be-the-frog-in-the-pot",
+      "https://www.rbadvisors.com/insights/the-limits-of-carry",
+      "https://www.rbadvisors.com/insights/five-things-the-new-fed-chair-should-know-but-might-not"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "real_vision_blog": {
+    "fixture": "real_vision_blog.html",
+    "fixture_url": "https://www.realvision.com/blog",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.realvision.com/blog/the-game-of-investing-volume-38",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-37",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-36",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-35",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-34",
+      "https://www.realvision.com/blog/postcards-from-the-exponential-age",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-33",
+      "https://www.realvision.com/blog/the-game-of-investing-volume-32"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "robeco_insights": {
+    "fixture": "robeco_insights.html",
+    "fixture_url": "https://www.robeco.com/en-int/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.robeco.com/en-int/insights/2026/10/what-20-years-of-defensive-equities-can-teach-investors",
+      "https://www.robeco.com/en-int/insights/2026/11/are-consumer-stocks-about-to-make-a-comeback",
+      "https://www.robeco.com/en-int/insights/2026/11/us-stock-market-rotation-broadens-beyond-ai-after-democratic-sweep",
+      "https://www.robeco.com/en-int/insights/2026/11/portfolio-construction-beyond-risk-and-return",
+      "https://www.robeco.com/en-int/insights/2026/11/ai-investment-should-broaden-beyond-data-centers",
+      "https://www.robeco.com/en-int/insights/2026/11/si-debate-is-sovereign-engagement-knocking-on-the-right-door",
+      "https://www.robeco.com/en-int/insights/2026/11/market-flash-blue-sweep-sparks-tech-sell-off"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.robeco.com/en-int/insights/market-view-outlook",
+        "text": "Market view & outlook",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "ruffer_thinking": {
+    "fixture": "ruffer_thinking.html",
+    "fixture_url": "https://www.ruffer.co.uk/en/thinking",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.ruffer.co.uk/en/thinking/articles/the-green-line/2026-11-the-green-line"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/the-ruffer-review",
+        "text": "The Ruffer Review",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/investment-review",
+        "text": "Investment Review",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/the-green-line",
+        "text": "The Green Line",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/responsible-investment",
+        "text": "Responsible investment",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles",
+        "text": "All articles",
+        "reason": "Recorded All articles index; discovery navigation, not an individual publication"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/ruffer-radio",
+        "text": "Ruffer Radio",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      },
+      {
+        "url": "https://www.ruffer.co.uk/en/thinking/articles/market-views",
+        "text": "Market views",
+        "reason": "Undated immediate child of the recorded All articles index; recurring series/category navigation, not an individual issue"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded Read the article link identifies the dated November 2026 Green Line issue. All articles and all six undated series/category destinations are navigation. Synthetic leaf responses verify collection semantics only; publication body access was not probed."
+  },
+  "sarasin_thinking": {
+    "fixture": "sarasin_thinking.html",
+    "fixture_url": "https://sarasinandpartners.com/our-thinking/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://sarasinandpartners.com/our-thinking/six-minute-strategy-blue-wave-silver-linings-markets-and-the-midterms/",
+      "https://sarasinandpartners.com/our-thinking/after-the-ai-sell-off-who-will-capture-the-value/",
+      "https://sarasinandpartners.com/our-thinking/us-midterms-a-vote-against-trump-not-for-the-democrats/",
+      "https://sarasinandpartners.com/our-thinking/budget-2026-higher-inflation-narrower-margins/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "seafarer_commentary": {
+    "fixture": "seafarer_commentary.html",
+    "fixture_url": "https://www.seafarerfunds.com/commentary/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.seafarerfunds.com/commentary/five-signs-of-an-ai-bubble",
+      "https://www.seafarerfunds.com/commentary/understanding-chinese-competition",
+      "https://www.seafarerfunds.com/commentary/revisiting-the-seven-sources-of-value-in-emerging-markets",
+      "https://www.seafarerfunds.com/commentary/surge-in-dollar-convertible-bonds-from-chinese-companies",
+      "https://www.seafarerfunds.com/commentary/a-balance-sheet-approach-to-china",
+      "https://www.seafarerfunds.com/commentary/the-transparency-problem-in-chinas-credit-markets",
+      "https://www.seafarerfunds.com/commentary/brazils-fintech-revolution"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.seafarerfunds.com/commentary/emerging-markets-briefing",
+        "text": "More",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "sei_thought_leadership": {
+    "fixture": "sei_thought_leadership.html",
+    "fixture_url": "https://www.seic.com/about-sei/thought-leadership",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.seic.com/about-sei/thought-leadership/podcast-women-reshaping-wealth",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-why-advisors-matter-more",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-making-holistic-advice-real",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-building-tax-smart-portfolios",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-why-data-control-drives-growth",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-put-financial-protection-first",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-powering-total-wealth-advisors",
+      "https://www.seic.com/about-sei/thought-leadership/podcast-what-investors-want-now"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "sfed_economic_letter": {
+    "fixture": "sfed_economic_letter.html",
+    "fixture_url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/11/are-inflation-expectations-currently-well-anchored/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/11/impact-of-el-nino-on-us-economy/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/bank-regulation-affects-monetary-policy-transmission/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/pricing-inflation-swaps-in-japanese-bond-market/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/10/what-do-financial-officers-predict-for-labor-market/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/effects-of-oil-supply-disruptions-on-oil-exporters-importers/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/stablecoin-issuers-growing-appetite-for-treasury-securities/",
+      "https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/09/how-ai-adoption-might-affect-bank-lending/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "sinara_finance": {
+    "fixture": "sinara_finance.xml",
+    "fixture_url": "https://sinara-finance.ru/sitemap-iblock-5.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://sinara-finance.ru/research/ru/ezhednevnyy-obzor-rossiyskiy-fondovyy-rynok-makroekonomika-rostelekom-karshering-russiya-proizvodite",
+      "https://sinara-finance.ru/research/ru/gruppa-pozitiv-obzor-finansovykh-rezultatov-za-9m26-i-3k26-rost-pokazatelya-otgruzok-uskorilsya-pozi",
+      "https://sinara-finance.ru/research/ru/zarubezhnye-rynki-favority-s-p-500-alibaba-nvidia-hang-seng-micron-asml-i-potentsialnye-autsaydery-x",
+      "https://sinara-finance.ru/research/ru/dolgovoy-rynok-kommentariy-k-razmeshcheniyu-novye-tekhnologii",
+      "https://sinara-finance.ru/research/ru/tt-tekhnologii-otchetnost-za-3k26-po-msfo-okazalas-luchshe-ozhidaniy-pozitivno",
+      "https://sinara-finance.ru/research/ru/ezhednevnyy-obzor-rossiyskiy-fondovyy-rynok-strategiya-makroekonomika-neftyanoy-rynok-t-tekhnologii-",
+      "https://sinara-finance.ru/research/ru/sberbank-raskryl-pokazateli-za-oktyabr-po-rsbu-pokazav-pribyl-na-tom-zhe-urovne-chto-v-aprele-sentya",
+      "https://sinara-finance.ru/research/ru/vremennoe-prekrashchenie-analiza-mgkl-tekhnicheskie-defolty-trebuyut-poyasneniya"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "sipri_publications": {
+    "fixture": "sipri_publications.html",
+    "fixture_url": "https://www.sipri.org/publications/search",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.sipri.org/publications/2026/partner-publications/climate-peace-and-security-fact-sheet-somalia-2026",
+      "https://www.sipri.org/publications/2026/sipri-insights-peace-and-security/rising-military-spending-context-falling-development-assistance",
+      "https://www.sipri.org/publications/2026/other-publications/women-multilateral-peace-operations-2026-what-state-play",
+      "https://www.sipri.org/publications/2026/partner-publications/commitments-action-women-peace-and-security-defence-budgeting",
+      "https://www.sipri.org/publications/2026/eu-non-proliferation-and-disarmament-papers/countering-drone-proliferation-russias-war-against-ukraine-implications-arms-control-and-security",
+      "https://www.sipri.org/publications/2026/sipri-policy-briefs/partnering-social-cohesion-sahel-lessons-donors",
+      "https://www.sipri.org/publications/2026/partner-publications/beyond-blue-line-tackling-climate-peace-and-security-challenges-abyei",
+      "https://www.sipri.org/publications/2026/sipri-fact-sheets/humanitarian-funding-gap-chad-implications-vulnerable-populations"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "solid_invest": {
+    "fixture": "solid_invest.xml",
+    "fixture_url": "https://solidinvest.ru/sitemap_analytics.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://solidinvest.ru/blog/analytics/_o_provedenii_torgov_na_spb_birzhe_v_mayskie_prazdniki",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_1_iyulya_2021_goda",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_24_iyunya_2021_goda",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_25_iyunya_2021_goda",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_28_iyunya_2021_goda",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_29_iyunya_2021_goda",
+      "https://solidinvest.ru/blog/analytics/_utrenniy_kommentariy_za_2_iyulya_2021_goda"
+    ],
+    "excluded": [
+      {
+        "url": "https://solidinvest.ru/blog/analytics",
+        "text": null,
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "sprott_insights": {
+    "fixture": "sprott_insights.html",
+    "fixture_url": "https://sprott.com/insights/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://sprott.com/insights/gold-and-silver-weather-a-perfect-storm-as-demand-holds-firm/",
+      "https://sprott.com/insights/critical-materials-mining-monthly-october-2026/",
+      "https://sprott.com/insights/opportunities-in-precious-metals-and-critical-materials-in-todays-market/",
+      "https://sprott.com/insights/asset-tv-masterclass-commodities-energy/",
+      "https://sprott.com/insights/uranium-miners-a-liquidity-shock-not-a-broken-thesis/",
+      "https://sprott.com/insights/webcast-replay-the-miners-take-the-lead-whats-driving-gold-silver-equities/",
+      "https://sprott.com/insights/silver-s-next-rally-and-why-miners-could-outperform/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "swissre_sigma": {
+    "fixture": "swissre_sigma.html",
+    "fixture_url": "https://www.swissre.com/institute/research/sigma-research/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2026-04-life-insurance-distribution.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2026-03-time-to-build.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2026-07-world-insurance.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2026-01-natcat-2025-wildfire-storm-risk.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2025-05-global-economic-insurance-outlook-shifting-sands.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2025-04-life-span-insurance.html",
+      "https://www.swissre.com/institute/research/sigma-research/sigma-2025-03-property-casualty-growing-stronger-riskier-world.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.swissre.com/institute/research/sigma-research/sigma-global-trends-regional-outlooks.html",
+        "text": "Read More about: Regional Perspective",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "tax_foundation_research": {
+    "fixture": "tax_foundation_research.html",
+    "fixture_url": "https://taxfoundation.org/research/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://taxfoundation.org/research/all/state/remote-work-tax-reform-mobility-modernization/",
+      "https://taxfoundation.org/research/all/global/2026-international-tax-competitiveness-index/",
+      "https://taxfoundation.org/research/all/eu/digital-tax-revenue-economic-impact-uk-belgium/",
+      "https://taxfoundation.org/research/all/federal/big-beautiful-bill-senate-gop-tax-plan/",
+      "https://taxfoundation.org/research/all/state/2026-state-tax-competitiveness-index/"
+    ],
+    "excluded": [
+      {
+        "url": "https://taxfoundation.org/research/global-tax/eu-tax/",
+        "text": "EU Tax",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://taxfoundation.org/research/federal-tax/trump-tariffs-trade-war/",
+        "text": "Tariff Tracker",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://taxfoundation.org/research/state-tax/property-tax-relief/",
+        "text": "Property Taxes",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "td_global_investments": {
+    "fixture": "td_global_investments.html",
+    "fixture_url": "https://www.td.com/gl/en/global-investment-solutions/insights",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.td.com/gl/en/global-investment-solutions/insights/blog/us-midterms-what-changes-for-investors",
+      "https://www.td.com/gl/en/global-investment-solutions/insights/insight-thought-leadership-detail-page/changing-markets-risk-and-opportunity"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "the_insider_en": {
+    "fixture": "the_insider_en.html",
+    "fixture_url": "https://theins.press/en/news",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://theins.press/en/news/299601",
+      "https://theins.press/en/news/299582",
+      "https://theins.press/en/news/299580",
+      "https://theins.press/en/news/299576",
+      "https://theins.press/en/news/299529",
+      "https://theins.press/en/news/299527",
+      "https://theins.press/en/news/299530",
+      "https://theins.press/en/news/299526"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "tikehau_views": {
+    "fixture": "tikehau_views.xml",
+    "fixture_url": "https://www.tikehaucapital.com/sitemap.xml",
+    "fixture_content_type": "text/xml",
+    "publications": [
+      "https://www.tikehaucapital.com/en/views-and-insights/2025/european-sovereignty-a-strategic-imperative-gaining-momentum",
+      "https://www.tikehaucapital.com/en/views-and-insights/2023/cio-letter-europe-final-countdown-examining-issues-surrounding-european-sovereignty"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "trowe_insights": {
+    "fixture": "trowe_insights.html",
+    "fixture_url": "https://www.troweprice.com/institutional/us/en/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://www.troweprice.com/institutional/us/en/insights/articles/resources/global-asset-allocation-viewpoints.html",
+        "text": "Global Asset Allocation Viewpoints",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.troweprice.com/institutional/us/en/insights/articles/resources/capital-market-assumptions.html",
+        "text": "Capital Market Assumptions",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded insights page exposes two undated resources hubs (Global Asset Allocation Viewpoints and Capital Market Assumptions); no individual substantive publication destination was verified."
+  },
+  "ubs_cio_insights": {
+    "fixture": "ubs_cio_insights.html",
+    "fixture_url": "https://www.ubs.com/global/en/wealthmanagement/insights.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.ubs.com/global/en/wealthmanagement/insights/investing-in-female-health-report.html"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.ubs.com/global/en/wealthmanagement/insights/house-view.html",
+        "text": "More views from our CIO",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/market-insights/paul-donovan.html",
+        "text": "More from Paul Donovan",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.ubs.com/global/en/wealthmanagement/insights/wealth-reports.html",
+        "text": "Get our wealth reports",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/our-investment-philosophy.html",
+        "text": "Our investment philosophy Everyone has a unique set of preferences and behavioral characteristics, which can mean that even identical investment portfolios resu",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "unctad_tdr": {
+    "fixture": "unctad_tdr.html",
+    "fixture_url": "https://web.archive.org/web/20260629143708/https://unctad.org/publication/trade-and-development-report-2025",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://web.archive.org/web/20260629143708/https://unctad.org/system/files/official-document/tdr2025_en.pdf"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "vanguard_research": {
+    "fixture": "vanguard_research.html",
+    "fixture_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/what-we-think/investing-insights/research-library.html",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/the_ai_advice_frontier.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_capital_markets_model.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/investing_in_private_equity_a_decision_framework_for_drawdown_versus_semiliquid_funds.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/ISGWTAR_052022_Online_Final.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/quantifying-the-investors-view-on-the-value-of-human-and-robo-advice.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/Megatrends-The-deglobalization-myths-ISG052021%20(1).pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/saving_and_investing_in_529_plans.pdf",
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/a_novel_approach_to_financial_planning_using_vfam.pdf"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "veles_cap": {
+    "fixture": "veles_cap.html",
+    "fixture_url": "https://veles-capital.ru/analytics/",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://veles-capital.ru/analytics/article/prognoz_na_nedelyu_16_20_noyabrya_geopoliticheskiy_pozitiv_mozhet_vernut_indeks_mosbirzhi_k_oktyabrs/",
+      "https://veles-capital.ru/analytics/article/geopoliticheskiy_fon_i_tseny_na_neft_pomogayut_rossiyskomu_rynku_rasti/",
+      "https://veles-capital.ru/analytics/article/solidcore_operatsionnye_rezultaty_3k26_/",
+      "https://veles-capital.ru/analytics/article/tekhno_lizing_silnye_finansovye_rezultaty_v_3k2026/",
+      "https://veles-capital.ru/analytics/article/obzor_dku_kreditnaya_aktivnost_sokhranyaetsya/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "waverton_insights": {
+    "fixture": "waverton_insights.xml",
+    "fixture_url": "https://www.w1m.com/sitemap.xml",
+    "fixture_content_type": "application/xml",
+    "publications": [
+      "https://www.w1m.com/insights/do-i-need-a-family-office/",
+      "https://www.w1m.com/insights/w1m-adviser-service-and-investment-team-highlighted-in-defaqto-mps-survey/",
+      "https://www.w1m.com/insights/multi-generational-wealth-strategy/",
+      "https://www.w1m.com/insights/w1m-retirement-mps-receives-defaqto-risk-ratings/",
+      "https://www.w1m.com/insights/how-much-wealth-do-you-need-for-a-family-office/",
+      "https://www.w1m.com/insights/wealth-management-for-an-ultra-high-net-worth-family/",
+      "https://www.w1m.com/insights/building-for-the-next-generation-part-3/",
+      "https://www.w1m.com/insights/us-tax-year-end-what-americans-in-the-uk-should-consider/"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  },
+  "wellington_insights": {
+    "fixture": "wellington_insights.html",
+    "fixture_url": "https://www.wellington.com/en/insights",
+    "fixture_content_type": "text/html",
+    "publications": [],
+    "excluded": [
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/asset-class/private-investing",
+        "text": "Private Investing",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/washington-and-the-world",
+        "text": "Wellington on the World",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/markets-and-outlooks",
+        "text": "Markets and outlooks",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/series/investment-angles",
+        "text": "Investment Angles",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/topic/innovation/artificial-intelligence-ai",
+        "text": "Artificial intelligence (AI)",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/topic/macro-and-market/geopolitics",
+        "text": "Geopolitics",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/series/top-of-mind",
+        "text": "Top of Mind",
+        "reason": "Navigation, product/series hub or non-publication document"
+      },
+      {
+        "url": "https://www.wellington.com/en/insights/topics.category/display/asset-class/multi-asset",
+        "text": "Multi-asset",
+        "reason": "Navigation, product/series hub or non-publication document"
+      }
+    ],
+    "decision": "needs-owner",
+    "reason": "Recorded insights page exposes topic/category and series hubs only (Private Investing, Wellington on the World, Markets and outlooks); no substantive publication destination was verified."
+  },
+  "william_blair_insights": {
+    "fixture": "william_blair_insights.html",
+    "fixture_url": "https://www.williamblair.com/thinking",
+    "fixture_content_type": "text/html",
+    "publications": [
+      "https://www.williamblair.com/Insights/Digital-Printing-Is-Reshaping-Flexible-Packaging-M-and-A",
+      "https://www.williamblair.com/Insights/Economics-Weekly-Is-the-QRA-Becoming-the-Treasurys-Equivalent-of-an-FOMC-Meeting",
+      "https://www.williamblair.com/Insights/What-LPs-Think-About-Continuation-Vehicles",
+      "https://www.williamblair.com/Insights/The-Leveraged-Finance-Market-Navigates-the-Changing-Seasons",
+      "https://www.williamblair.com/Insights/AI-Infrastructure-Part-2-Powering-the-AI-Buildout",
+      "https://www.williamblair.com/Insights/AI-Infrastructure-What-to-Expect-as-Data-Centers-Head-to-the-Ballot-Box",
+      "https://www.williamblair.com/Insights/Economics-Weekly-The-Small-Cap-Rotation-Continues",
+      "https://www.williamblair.com/Insights/Monthly-Macro-Midterms-Markets-and-What-Comes-Next"
+    ],
+    "excluded": [],
+    "decision": "recovered",
+    "reason": "Recorded destinations identify individual publications; synthetic leaf responses test collection semantics, not publisher body availability."
+  }
+}

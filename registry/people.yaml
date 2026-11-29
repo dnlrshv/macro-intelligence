@@ -1,0 +1,188 @@
+- slug: jim-reid
+  name: Jim Reid
+  aliases:
+  - James Reid
+  affiliations:
+  - institution: deutsche-bank
+    role: Global Head of Fundamental Credit Strategy
+- slug: jeff-currie
+  name: Jeff Currie
+  aliases:
+  - Jeffrey Currie
+  affiliations:
+  - institution: goldman-sachs
+    role: Global Head of Commodities Research
+    valid_to: '2024-01-31'
+  - institution: carlyle-group
+    role: Chief Strategy Officer, Energy Pathways
+    valid_from: '2024-02-01'
+- slug: crimson-team
+  name: Crimson Analytics Editorial Team
+  aliases:
+  - Crimson Team
+  - Crimson Analytics
+  affiliations:
+  - institution: crimson-analytics
+    role: Research authors
+- slug: mohamed-el-erian
+  name: Mohamed El-Erian
+  aliases: []
+  affiliations:
+  - institution: allianz
+    role: Chief Economic Advisor
+- slug: ray-dalio
+  name: Ray Dalio
+  aliases: []
+  affiliations:
+  - institution: bridgewater
+    role: Founder
+- slug: liz-ann-sonders
+  name: Liz Ann Sonders
+  aliases: []
+  affiliations:
+  - institution: charles-schwab
+    role: Chief Investment Strategist
+- slug: michael-hartnett
+  name: Michael Hartnett
+  aliases: []
+  affiliations:
+  - institution: bofa
+    role: Chief Investment Strategist
+- slug: david-kostin
+  name: David Kostin
+  aliases: []
+  affiliations:
+  - institution: goldman-sachs
+    role: Chief US Equity Strategist
+- slug: mike-wilson
+  name: Mike Wilson
+  aliases: []
+  affiliations:
+  - institution: morgan-stanley
+    role: Chief US Equity Strategist
+- slug: matt-king
+  name: Matt King
+  aliases: []
+  affiliations:
+  - institution: citi
+    role: Global Markets Strategist
+- slug: marko-kolanovic
+  name: Marko Kolanovic
+  aliases: []
+  affiliations:
+  - institution: jpmorgan
+    role: Former Chief Global Markets Strategist
+- slug: jan-hatzius
+  name: Jan Hatzius
+  aliases: []
+  affiliations:
+  - institution: goldman-sachs
+    role: Chief Economist
+- slug: david-kelly
+  name: David Kelly
+  aliases: []
+  affiliations:
+  - institution: jpmorgan
+    role: Chief Global Strategist
+- slug: joseph-brusuelas
+  name: Joseph Brusuelas
+  aliases: []
+  affiliations:
+  - institution: rsm
+    role: Chief Economist
+- slug: stephen-roach
+  name: Stephen Roach
+  aliases: []
+  affiliations:
+  - institution: morgan-stanley
+    role: Former Chief Economist
+- slug: robert-shiller
+  name: Robert Shiller
+  aliases: []
+  affiliations:
+  - institution: yale
+    role: Professor of Economics
+- slug: paul-krugman
+  name: Paul Krugman
+  aliases: []
+  affiliations:
+  - institution: ny-times
+    role: Columnist and economist
+- slug: nouriel-roubini
+  name: Nouriel Roubini
+  aliases: []
+  affiliations:
+  - institution: roubini-macro
+    role: Founder and chairman
+- slug: claudia-sahm
+  name: Claudia Sahm
+  aliases: []
+  affiliations:
+  - institution: sahm-consulting
+    role: Founder and economist
+- slug: jason-furman
+  name: Jason Furman
+  aliases: []
+  affiliations:
+  - institution: harvard
+    role: Professor of the Practice
+- slug: olivier-blanchard
+  name: Olivier Blanchard
+  aliases: []
+  affiliations:
+  - institution: piie
+    role: Senior Fellow
+- slug: ken-rogoff
+  name: Kenneth Rogoff
+  aliases: []
+  affiliations:
+  - institution: harvard
+    role: Professor of Economics
+- slug: carmen-reinhart
+  name: Carmen Reinhart
+  aliases: []
+  affiliations:
+  - institution: harvard
+    role: Professor of the International Financial System
+- slug: lisa-shalett
+  name: Lisa Shalett
+  aliases: []
+  affiliations:
+  - institution: morgan-stanley
+    role: Chief Investment Officer, Wealth Management
+- slug: julius-baer-cio
+  name: Yves Bonzon
+  aliases: []
+  affiliations:
+  - institution: julius-baer
+    role: Group Chief Investment Officer
+- slug: ubs-cio
+  name: Mark Haefele
+  aliases: []
+  affiliations:
+  - institution: ubs
+    role: Chief Investment Officer, Global Wealth Management
+- slug: blackrock-cio
+  name: Rick Rieder
+  aliases: []
+  affiliations:
+  - institution: blackrock
+    role: Chief Investment Officer of Global Fixed Income
+- slug: pimco-cio
+  name: Daniel Ivascyn
+  aliases: []
+  affiliations:
+  - institution: pimco
+    role: Group Chief Investment Officer
+- slug: jpm-cio
+  name: Bob Michele
+  aliases: []
+  affiliations:
+  - institution: jpmorgan
+    role: Chief Investment Officer, Global Fixed Income
+- slug: vanguard-cio
+  name: Greg Davis
+  aliases: []
+  affiliations:
+  - institution: vanguard
+    role: Chief Investment Officer

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Rendered by `mi ops render` for ${host}. Run by hand at install time (December).
+# Publishes the loopback-only API and MCP server to the tailnet over HTTPS. `tailscale serve`
+# is tailnet-only and adds Tailscale identity headers; public exposure is never configured.
+set -euo pipefail
+ts=${tailscale_bin}
+
+"$$ts" serve --bg --https=443 http://127.0.0.1:${api_port}
+"$$ts" serve --bg --https=8443 http://127.0.0.1:${mcp_port}
+"$$ts" serve status

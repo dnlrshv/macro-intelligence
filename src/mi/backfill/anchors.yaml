@@ -1,0 +1,152 @@
+# Verified 2026-10-31 against the cited publisher pages/search index.
+# Catalogs are discovery references, NOT download roots or URL templates.
+# public describes access, not redistribution rights. No subscription access is inferred.
+anchors:
+  - id: imf-weo-2024-october
+    source: imf-weo
+    url: https://www.imf.org/en/Publications/WEO/weo-database/2024/October
+    published_at: 2024-10-22
+    license_class: public
+    status: verified
+    kind: catalog
+    publisher: International Monetary Fund
+    authors: [IMF staff]
+    doc_type: outlook
+    regions: [global]
+    evidence: https://www.imf.org/en/publications/weo/issues/2024/10/22/world-economic-outlook-october-2024
+    notes: >-
+      Exact October 2024 vintage landing page, not a guessed year/month template.
+      The report PDF has a November 4 erratum; verify revision availability before
+      treating any downloaded edition as contemporaneous data.
+  - id: oecd-economic-outlook
+    source: oecd-economic-outlook
+    url: https://www.oecd.org/en/publications/serials/oecd-economic-outlook_g1ghgh13.html
+    published_at: null
+    license_class: public
+    status: verified
+    kind: catalog
+    publisher: OECD
+    authors: [OECD]
+    doc_type: outlook
+    regions: [global]
+    evidence: https://www.oecd.org/en/publications/serials/oecd-economic-outlook_g1ghgh13.html
+    notes: >-
+      Publisher series catalog lists dated vintages including Volume 2024 Issue 2
+      (4 December 2024). Resolve each exact edition and publication date there;
+      no synthesized DOI or PDF paths.
+  - id: dbresearch-public
+    source: dbresearch
+    url: https://www.dbresearch.com/
+    published_at: null
+    license_class: unknown
+    status: unverified
+    kind: catalog
+    publisher: Deutsche Bank Research
+    authors: [Deutsche Bank Research]
+    doc_type: research
+    regions: [global]
+    tier: 1
+    my_pick: true
+    evidence: https://www.dbresearch.com/
+    notes: >-
+      Public DB Research / Jim Reid is a tier-1 anchor, but this verification attempt
+      returned 410. No dated report, authorship or acquisition rights were verified.
+      Opaque PDFVIEWER identifiers must never be synthesized. No HTTP import.
+  - id: fed-monetary-policy-reports
+    source: fed
+    url: https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm
+    published_at: null
+    license_class: public
+    status: verified
+    kind: catalog
+    publisher: Federal Reserve Board
+    authors: [Board of Governors of the Federal Reserve System]
+    doc_type: monetary-policy-report
+    regions: [US]
+    evidence: https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm
+    notes: Dated historical HTML and PDF links on the publisher archive; resolve exact links before adding documents.
+  - id: ecb-economic-bulletins
+    source: ecb
+    url: https://www.ecb.europa.eu/press/economic-bulletin/html/all_releases.en.html
+    published_at: null
+    license_class: public
+    status: verified
+    kind: catalog
+    publisher: European Central Bank
+    authors: [European Central Bank]
+    doc_type: economic-bulletin
+    regions: [euro-area]
+    evidence: https://www.ecb.europa.eu/press/economic-bulletin/html/all_releases.en.html
+    notes: Public bulletin archive. Verify each issue date and download link; do not expand issue-number patterns.
+  - id: snb-2024-q4
+    source: snb
+    url: https://www.snb.ch/public/publication/en/www-snb-ch/publications/quarterly-bulletin/2024/quartbul_2024_4_komplett/publications0_en/quartbul_2024_4_komplett.en.pdf
+    published_at: 2024-12-18
+    license_class: public
+    status: verified
+    kind: document
+    publisher: Swiss National Bank
+    authors: [Swiss National Bank]
+    doc_type: quarterly-bulletin
+    regions: [CH]
+    horizon: Q4
+    evidence: https://www.snb.ch/en/publications/quarterly-bulletin/2024/quartbul_2024_4_komplett
+    notes: Publisher landing page gives 18 December 2024 and the exact English full-report download.
+  - id: boe-2024-november
+    source: boe
+    url: https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/november/monetary-policy-report-november-2024.pdf
+    published_at: 2024-11-07
+    license_class: public
+    status: verified
+    kind: document
+    publisher: Bank of England
+    authors: [Monetary Policy Committee]
+    doc_type: monetary-policy-report
+    regions: [UK]
+    evidence: https://www.bankofengland.co.uk/monetary-policy-report/2024/november-2024
+    notes: Exact public November 2024 report, published 7 November; no extrapolation to other months.
+  - id: boj-2024-january-view
+    source: boj
+    url: https://www.boj.or.jp/en/mopo/outlook/gor2401b.pdf
+    published_at: 2024-01-23
+    license_class: public
+    status: verified
+    kind: document
+    publisher: Bank of Japan
+    authors: [Policy Board of the Bank of Japan]
+    doc_type: outlook
+    regions: [JP]
+    evidence: https://www.boj.or.jp/en/mopo/outlook
+    notes: Archive dates the January 2024 Bank's View to 23 January; full text has a different release date (24 January).
+  - id: cbr-monetary-policy-reports
+    source: cbr
+    url: https://www.cbr.ru/eng/about_br/publ/ddkp/
+    published_at: null
+    license_class: public
+    status: verified
+    kind: catalog
+    publisher: Bank of Russia
+    authors: [Bank of Russia]
+    doc_type: monetary-policy-report
+    regions: [RU]
+    evidence: https://www.cbr.ru/eng/about_br/publ/ddkp/
+    notes: Public historical archive. Publisher says this series ceased in February 2024; do not fabricate later vintages.
+  - id: crimson-existing-export
+    source: crimsonanalytics
+    url: null
+    published_at: null
+    license_class: premium
+    status: unverified
+    kind: export
+    publisher: Crimson Analytics
+    authors: [Crimson Analytics]
+    doc_type: research
+    regions: [RU, global]
+    tier: 1
+    my_pick: true
+    evidence: src/mi/importers/custom.py
+    notes: >-
+      Existing P1 JSONL importer supports the crimsonanalytics Sponsr export.
+      No local export path or individual publication dates were supplied/verified.
+      Use mi import jsonl PATH --source crimsonanalytics after verifying the local
+      export; this is not a public HTTP source or a claim of redistribution rights.

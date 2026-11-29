@@ -1,0 +1,107 @@
+# host1: the production host from December 2026 (docs/ops.md).
+#
+# `mi ops render --config ops/config/host1.toml --out <dir>` turns this file and
+# ops/templates/ into LaunchAgents, the service environment, the Postgres config and the
+# `tailscale serve` script. Rendering installs nothing.
+
+[host]
+name = "host1"
+uid = 501                          # LaunchAgents load into gui/501 (Aqua session)
+os_user = "mi"                 # Postgres role, peer-authenticated over the Unix socket
+label_prefix = "com.mi"
+
+# Owner decision, 2026-11-27. See docs/04-collector-access-modes.md.
+[redistribution]
+premium_bodies = "allow"
+
+[volumes]
+data = "/Volumes/mi-archive"     # ARCHIVE: blobs, exports, dumps, logs, caches
+pg = "/Volumes/mi-fast"        # mi-fast: PGDATA, checkout, second copy of dumps
+
+[paths]
+data_root = "/Volumes/mi-archive/market-intelligence"   # MI_DATA_ROOT
+pg_root = "/Volumes/mi-fast/market-intelligence"      # MI_PG_ROOT
+pgdata = "/Volumes/mi-fast/market-intelligence/pg"    # MI_PG_DATA
+repo = "/Volumes/mi-fast/market-intelligence/repo"    # the checkout (with .venv)
+
+[postgres]
+bin = "/opt/homebrew/opt/postgresql@17/bin"
+port = 5432
+database = "mi"
+shared_buffers = "512MB"
+work_mem = "16MB"
+max_connections = 30
+
+[network]
+# "serve": services listen on 127.0.0.1 and `tailscale serve` publishes them to the tailnet
+# (HTTPS, Tailscale identity headers). "bind": services listen on tailscale_ip directly.
+exposure = "serve"
+tailscale_ip = ""
+tailscale_bin = "/usr/local/bin/tailscale"
+api_port = 8710
+mcp_port = 8711
+
+# Fill in a local host config before installing Telegram/session-probes; no real IDs in git.
+# The bot token stays in MI_DATA_ROOT/secrets/telegram-token (private file), never this TOML.
+[telegram]
+owner_id = ""
+allowed_chat_ids = []
+
+[window]
+start = "00:30"
+end = "07:00"
+timezone = "Europe/Zurich"
+grace_seconds = 600
+
+[backup]
+hour = 3                           # nightly pg_dump + Parquet export, local time
+minute = 15
+
+[env]
+path = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+# `mi` sub-commands each LaunchAgent runs (placeholders: {bind_host} {api_port} {mcp_port}).
+[services.api]
+args = ["serve", "api", "--host", "{bind_host}", "--port", "{api_port}"]
+
+[services.mcp]
+args = ["serve", "mcp", "--transport", "streamable-http", "--host", "{bind_host}", "--port", "{mcp_port}"]
+
+[services.telegram]
+args = ["serve", "telegram"]
+
+[services.workers]
+args = ["collect", "work"]
+
+[services.scheduler]
+args = ["collect", "schedule"]
+
+# Heavy collectors start at the window start; light collectors poll at most hourly.
+# hour/minute are retained for older local configs; window controls heavy scheduling.
+# Kept disabled on host1 until December cutover; flip `enabled = true` per collector kind when ready to render and load its LaunchAgent.
+[collectors.web]
+enabled = false
+hour = 5
+minute = 0
+
+[collectors.rss]
+enabled = false
+daytime = "light"
+hour = 5
+minute = 30
+
+[collectors.telegram]
+enabled = false
+daytime = "light"
+hour = 6
+minute = 0
+
+[collectors.imap]
+enabled = false
+hour = 6
+minute = 30
+
+[collectors.disclosures]
+enabled = false
+hour = 7
+minute = 0

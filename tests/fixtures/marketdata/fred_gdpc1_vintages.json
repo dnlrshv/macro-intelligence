@@ -1,0 +1,5 @@
+{"realtime_start": "1776-07-04", "realtime_end": "9999-12-31", "observation_start": "1600-01-01", "observation_end": "9999-12-31", "units": "lin", "output_type": 2, "file_type": "json", "order_by": "observation_date", "sort_order": "asc", "count": 3, "offset": 0, "limit": 100000, "observations": [
+ {"date": "2024-01-01", "GDPC1_20240425": "22.1", "GDPC1_20240530": "22.2", "GDPC1_20240627": "22.4", "GDPC1_20240725": "22.4", "GDPC1_20240829": "22.4", "GDPC1_20241128": "22.4"},
+ {"date": "2024-04-01", "GDPC1_20240425": ".", "GDPC1_20240530": ".", "GDPC1_20240627": ".", "GDPC1_20240725": "22.5", "GDPC1_20240829": "22.6", "GDPC1_20241128": "22.6"},
+ {"date": "2024-07-01", "GDPC1_20240425": ".", "GDPC1_20240530": ".", "GDPC1_20240627": ".", "GDPC1_20240725": ".", "GDPC1_20240829": ".", "GDPC1_20241128": "22.9"}
+]}

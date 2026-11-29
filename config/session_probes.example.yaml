@@ -1,0 +1,21 @@
+# Premium session probe URLs for `mi collect probe-sessions`.
+#
+# Copy to `$MI_DATA_ROOT/config/session_probes.yaml` (under the guarded data root; never a
+# symlink) and replace every URL with a CURRENT subscriber-only article you have checked by hand
+# in a logged-in browser. The probe fetches exactly one article per stored session
+# (`$MI_DATA_ROOT/secrets/premium_<source>_state.json`) and passes only when the extracted body
+# is >= 800 characters and shows no paywall marker. A source without a URL here fails closed
+# and alerts ("no probe URL configured"); there are no built-in article URLs.
+#
+# Rules enforced when the file is read: keys are session keys (wsj, barrons, ft, sponsr); each
+# value is an http(s) URL on that session's own host (www.wsj.com, www.barrons.com,
+# www.ft.com, sponsr.ru) pointing at an article path, not the site root.
+#
+# These placeholders have the right shape but are NOT real articles. Never commit real URLs
+# that identify the account, and never put cookies or tokens in this file.
+
+wsj: https://www.wsj.com/finance/REPLACE-with-a-current-subscriber-article-00000000
+barrons: https://www.barrons.com/articles/REPLACE-with-a-current-subscriber-article-00000000
+# FT article URLs are https://www.ft.com/content/<uuid>; pick one marked for subscribers.
+ft: https://www.ft.com/content/00000000-0000-0000-0000-000000000000
+sponsr: https://sponsr.ru/REPLACE-project/00000/REPLACE-subscriber-post/

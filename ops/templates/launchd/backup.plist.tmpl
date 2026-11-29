@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Rendered by `mi ops render` for ${host}. Nightly pg_dump + Parquet export (scheduler). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${label}</string>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>${launcher}</string>
+    <string>${mi_service}</string>
+    <string>${service}</string>
+    <string>${env_file}</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+${environment}
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>${hour}</integer>
+    <key>Minute</key>
+    <integer>${minute}</integer>
+  </dict>
+  <!-- A calendar job is not kept alive; mi-service refuses to run unless both volumes are
+       mounted, and mi.core.guard checks them again before anything is written. -->
+${exit_timeout_xml}  <key>Nice</key>
+  <integer>${nice}</integer>
+  <key>ProcessType</key>
+  <string>${process_type}</string>
+  <key>StandardOutPath</key>
+  <string>/dev/null</string>
+  <key>StandardErrorPath</key>
+  <string>/dev/null</string>
+</dict>
+</plist>

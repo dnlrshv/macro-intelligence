@@ -1,0 +1,270 @@
+target_id,symbol,name,shortname,isin,type,primary_board,status,valid_from,valid_to,aliases
+EQ.MOEX.ABIO,ABIO,"ПАО ""Артген""",iАРТГЕН ао,RU000A0JNAB6,common_share,,active,,,iАРТГЕН ао
+EQ.MOEX.ABRD,ABRD,Абрау-Дюрсо ПАО ао,АбрауДюрсо,RU000A0JS5T7,common_share,,active,,,АбрауДюрсо
+EQ.MOEX.AFKS,AFKS,"АФК ""Система"" ПАО ао",Система ао,RU000A0DQZE3,common_share,,active,,,Система ао
+EQ.MOEX.AFLT,AFLT,Аэрофлот-росс.авиалин(ПАО)ао,Аэрофлот,RU0009062285,common_share,,active,,,Аэрофлот;Aeroflot
+EQ.MOEX.AKRN,AKRN,Акрон ПАО ао,Акрон,RU0009028674,common_share,,active,,,Акрон
+EQ.MOEX.ALRS,ALRS,АЛРОСА ПАО ао,АЛРОСА ао,RU0007252813,common_share,,active,,,Алроса;ALROSA;АЛРОСА ао
+EQ.MOEX.AMEZ,AMEZ,Ашинский метзавод ПАО ао,АшинскийМЗ,RU000A0B88G6,common_share,,not_traded,,,АшинскийМЗ
+EQ.MOEX.APRI,APRI,АПРИ,АПРИ,RU000A108LJ5,common_share,,active,,,АПРИ
+EQ.MOEX.APTK,APTK,"ПАО ""Аптечная сеть 36,6"" ао",Аптеки36и6,RU0008081765,common_share,,active,,,Аптеки36и6
+EQ.MOEX.AQUA,AQUA,ПАО ИНАРКТИКА,ИНАРКТИКА,RU000A0JQTS3,common_share,,active,,,ИНАРКТИКА
+EQ.MOEX.ARSA,ARSA,УК Арсагера ПАО-ао,Арсагера,RU000A0JP0Q7,common_share,,active,,,Арсагера
+EQ.MOEX.ASSB,ASSB,"""Астраханская ЭСК"" ПАО",АстрЭнСб,RU000A0D8MM8,common_share,,active,,,АстрЭнСб
+EQ.MOEX.ASTR,ASTR,Группа Астра ао,iАстра ао,RU000A106T36,common_share,,active,,,iАстра ао
+EQ.MOEX.AVAN,AVAN,"АКБ ""АВАНГАРД"" ПАО ао",Авангрд-ао,RU000A0DM7B3,common_share,,active,,,Авангрд-ао
+EQ.MOEX.BANE,BANE,Башнефть АНК ао,Башнефт ао,RU0007976957,common_share,,active,,,Башнефть;Bashneft;Башнефт ао
+EQ.MOEX.BANEP,BANEP,Башнефть АНК ап,Башнефт ап,RU0007976965,preferred_share,,active,,,Башнефть привилегированные;Bashneft preferred;Башнефт ап
+EQ.MOEX.BAZA,BAZA,ГК БАЗИС,iБАЗИС,RU000A10CTQ0,common_share,,active,,,iБАЗИС
+EQ.MOEX.BELU,BELU,НоваБев Групп ПАО ао,НоваБев ао,RU000A0HL5M1,common_share,,active,,,НоваБев ао
+EQ.MOEX.BISVP,BISVP,Башинформсвязь(ПАО) ап,БашИнСв ап,RU0009100176,preferred_share,,active,,,БашИнСв ап
+EQ.MOEX.BLNG,BLNG,Белон ОАО ао,Белон ао,RU000A0J2QG8,common_share,,active,,,Белон ао
+EQ.MOEX.BRZL,BRZL,Бурятзолото ПАО ао,БурЗолото,RU0009288658,common_share,,active,,,БурЗолото
+EQ.MOEX.BSPB,BSPB,"ПАО ""Банк ""Санкт-Петербург"" ао",БСП ао,RU0009100945,common_share,,active,,,БСП ао
+EQ.MOEX.BSPBP,BSPBP,Банк Санкт-Петербург ап,БСП ап,RU000A0JP0U9,preferred_share,,active,,,БСП ап
+EQ.MOEX.BTBR,BTBR,В2В-РТС,iВ2В-РТС,RU000A104U43,common_share,,active,,,iВ2В-РТС
+EQ.MOEX.CARM,CARM,СТГ ао,СТГ,RU000A105NV2,common_share,,active,,,СТГ
+EQ.MOEX.CBOM,CBOM,"""МКБ"" ПАО ао",МКБ ао,RU000A0JUG31,common_share,,active,,,МКБ ао
+EQ.MOEX.CHGZ,CHGZ,РН-Западная Сибирь ПАО ао,РН-ЗапСиб,RU0009082291,common_share,,active,,,РН-ЗапСиб
+EQ.MOEX.CHKZ,CHKZ,"""ЧКПЗ"" ПАО ао",ЧКПЗ ао,RU000A0JNST0,common_share,,active,,,ЧКПЗ ао
+EQ.MOEX.CHMF,CHMF,Северсталь (ПАО)ао,СевСт-ао,RU0009046510,common_share,,active,,,Северсталь;Severstal;СевСт-ао
+EQ.MOEX.CHMK,CHMK,"""ЧМК"" ПАО ао",ЧМК ао,RU0007665170,common_share,,active,,,ЧМК ао
+EQ.MOEX.CNRU,CNRU,"МКПАО ""Циан""",iЦиан,RU000A10ANA1,common_share,,active,,,iЦиан
+EQ.MOEX.CNTL,CNTL,"""Центральный Телеграф"" ПАО ао",Телеграф,RU0007665147,common_share,,active,,,Телеграф
+EQ.MOEX.CNTLP,CNTLP,"""Центральный Телеграф"" ПАО ап",Телеграф-п,RU0007665139,preferred_share,,active,,,Телеграф-п
+EQ.MOEX.DATA,DATA,Группа Аренадата,iАренадата,RU000A108ZR8,common_share,,active,,,iАренадата
+EQ.MOEX.DELI,DELI,Каршеринг Руссия ао,iКаршеринг,RU000A107J11,common_share,,active,,,Делимобиль;Delimobil;iКаршеринг
+EQ.MOEX.DIAS,DIAS,Диасофт ао,iДиасофт,RU000A107ER5,common_share,,active,,,iДиасофт
+EQ.MOEX.DIOD,DIOD,Завод ДИОД ПАО ао,ЗаводДИОД,RU000A0JQWC1,common_share,,active,,,ЗаводДИОД
+EQ.MOEX.DOMRF,DOMRF,ПАО ДОМ.РФ,ДОМ.РФ,RU000A0ZZFU5,common_share,,active,,,ДОМ.РФ
+EQ.MOEX.DSKY,DSKY,ПАО Детский мир ао,Детский мир,RU000A0JSQ90,common_share,TQBR,delisted,2017-02-10,2024-10-16,Детский мир;Detskiy Mir
+EQ.MOEX.DVEC,DVEC,"""ДЭК"" ПАО ао",ДЭК ао,RU000A0JP2W1,common_share,,active,,,ДЭК ао
+EQ.MOEX.DZRD,DZRD,Донской завод радиодеталей ао,ДонскЗР,RU000A0JQW11,common_share,,active,,,ДонскЗР
+EQ.MOEX.DZRDP,DZRDP,Донской завод радиодеталей ап,ДонскЗР п,RU000A0JQW29,preferred_share,,active,,,ДонскЗР п
+EQ.MOEX.EELT,EELT,"""ЕвропЭлектротехника"" ПАО ао",ЕвроЭлтех,RU000A0JWW54,common_share,,active,,,ЕвроЭлтех
+EQ.MOEX.ELFV,ELFV,"""ЭЛ5-Энерго"" ПАО",ЭЛ5Энер ао,RU000A0F5UN3,common_share,,active,,,ЭЛ5Энер ао
+EQ.MOEX.ELMT,ELMT,Элемент,iЭлемент,RU000A102093,common_share,,active,,,iЭлемент
+EQ.MOEX.ENPG,ENPG,МКПАО ЭН+ ГРУП ао,ЭН+ГРУП ао,RU000A100K72,common_share,,active,,,Эн+;EN Plus;ЭН+ГРУП ао
+EQ.MOEX.ETLN,ETLN,МКПАО Эталон Груп,ЭталонГруп,RU000A10C1L6,common_share,,active,,,ЭталонГруп
+EQ.MOEX.EUTR,EUTR,ЕвроТранс ао,ЕвроТранс,RU000A1002V2,common_share,,active,,,ЕвроТранс
+EQ.MOEX.EVRZ,EVRZ,ПАО ЕВРАЗ,ЕВРАЗ,RU0009084438,common_share,,active,,,ЕВРАЗ
+EQ.MOEX.FEES,FEES,"""ФСК - Россети"" ПАО",Россети,RU000A0JPNN9,common_share,,active,,,Россети
+EQ.MOEX.FESH,FESH,ДВ морское пароходство ПАО ао,ДВМП ао,RU0008992318,common_share,,active,,,ДВМП ао
+EQ.MOEX.X5,FIVE,X5 Group,X5 Group,US98387E2054,depositary_receipt,TQBR,delisted,2018-02-01,2024-04-04,Пятёрочка;Pyaterochka
+EQ.MOEX.FIXR,FIXR,ПАО Фикс Прайс,Фикс Прайс,RU000A10B5G8,common_share,,active,,,Фикс Прайс
+EQ.MOEX.FLOT,FLOT,Совкомфлот ао,Совкомфлот,RU000A0JXNU8,common_share,,active,,,Совкомфлот
+EQ.MOEX.GAZA,GAZA,ГАЗ ПАО ао,ГАЗ ао,RU0009034268,common_share,,active,,,ГАЗ ао
+EQ.MOEX.GAZAP,GAZAP,ГАЗ ПАО ап,ГАЗ ап,RU000A0ZYHF5,preferred_share,,active,,,ГАЗ ап
+EQ.MOEX.GAZC,GAZC,ГАЗКОН (ПАО) ао,ГАЗКОН-ао,RU000A0JQG86,common_share,,active,,,ГАЗКОН-ао
+EQ.MOEX.GAZP,GAZP,"""Газпром"" (ПАО) ао",ГАЗПРОМ ао,RU0007661625,common_share,,active,,,Газпром;Gazprom;ГАЗПРОМ ао
+EQ.MOEX.GAZS,GAZS,ГАЗ-сервис (ПАО) ао,ГАЗ-сервис,RU000A0JQG78,common_share,,active,,,ГАЗ-сервис
+EQ.MOEX.GAZT,GAZT,ГАЗ-Тек ПАО ао,ГАЗ-Тек ао,RU000A0JS199,common_share,,active,,,ГАЗ-Тек ао
+EQ.MOEX.GCHE,GCHE,Группа Черкизово ПАО-ао,ЧеркизГ-ао,RU000A0JL4R1,common_share,,active,,,ЧеркизГ-ао
+EQ.MOEX.GECO,GECO,ЦГРМ ГЕНЕТИКО ао,iГЕНЕТИКО,RU000A105BN4,common_share,,active,,,iГЕНЕТИКО
+EQ.MOEX.GEMA,GEMA,ПАО ММЦБ ао,iММЦБ ао,RU000A100GC7,common_share,,active,,,iММЦБ ао
+EQ.MOEX.GEMC,GEMC,Юнайтед Медикал Груп ПАО,МКПАО ЮМГ,RU000A107JE2,common_share,,active,,,МКПАО ЮМГ
+EQ.MOEX.GLRX,GLRX,ПАО ГЛОРАКС,ГЛОРАКС,RU000A10CRQ4,common_share,,active,,,ГЛОРАКС
+EQ.MOEX.GMKN,GMKN,"ГМК ""Нор.Никель"" ПАО ао",ГМКНорНик,RU0007288411,common_share,,active,,,Норникель;Норильский никель;Norilsk Nickel;ГМКНорНик
+EQ.MOEX.GTRK,GTRK,"ПАО ""ГТМ"" ао",ГТМ ао,RU000A0ZYD22,common_share,,active,,,ГТМ ао
+EQ.MOEX.HEAD,HEAD,МКПАО Хэдхантер,Хэдхантер,RU000A107662,common_share,,active,2024-09-26,,Хэдхантер;HeadHunter
+EQ.MOEX.HEAD,HHRU,HeadHunter Group PLC,HeadHunter,US42207L1061,depositary_receipt,TQBR,renamed,2020-09-25,2024-08-09,Хэдхантер;HeadHunter
+EQ.MOEX.HIMCP,HIMCP,Химпром ПАО ап,Химпром ап,RU0009099006,preferred_share,,active,,,Химпром ап
+EQ.MOEX.HNFG,HNFG,ХЭНДЕРСОН ао,ХЭНДЕРСОН,RU000A106XF2,common_share,,active,,,ХЭНДЕРСОН
+EQ.MOEX.HYDR,HYDR,"ПАО ""РусГидро""",РусГидро,RU000A0JPKH7,common_share,,active,,,РусГидро;RusHydro
+EQ.MOEX.IGST,IGST,Ижсталь ПАО ао 2в.,Ижсталь2ао,RU0002155292,common_share,,active,,,Ижсталь2ао
+EQ.MOEX.IGSTP,IGSTP,Ижсталь ПАО ап,Ижсталь ап,RU0002155300,preferred_share,,active,,,Ижсталь ап
+EQ.MOEX.INCB,INCB,Инкаб Холдинг,Инкаб,RU000A10CL72,common_share,,active,,,Инкаб
+EQ.MOEX.IRAO,IRAO,"""Интер РАО"" ПАО ао",ИнтерРАОао,RU000A0JPNM1,common_share,,active,,,Интер РАО;Inter RAO;ИнтерРАОао
+EQ.MOEX.IRKT,IRKT,"""Яковлев"" ПАО ак.об.-3",Яковлев-3,RU0006752979,common_share,,active,,,Яковлев-3
+EQ.MOEX.IVAT,IVAT,ПАО ИВА ао,iИВА,RU000A108GD8,common_share,,active,,,iИВА
+EQ.MOEX.JNOS,JNOS,Славнефть-ЯНОС (ПАО) ао,Славн-ЯНОС,RU0009100895,common_share,,active,,,Славн-ЯНОС
+EQ.MOEX.JNOSP,JNOSP,Славнефть-ЯНОС (ПАО) ап,Слав-ЯНОСп,RU0009101927,preferred_share,,active,,,Слав-ЯНОСп
+EQ.MOEX.KAZT,KAZT,Куйбышевазот ПАО ао,Куйбазот,RU000A0B9BV2,common_share,,active,,,Куйбазот
+EQ.MOEX.KAZTP,KAZTP,Куйбышевазот ПАО ап,Куйбазот-п,RU000A0B9BW0,preferred_share,,active,,,Куйбазот-п
+EQ.MOEX.KBSB,KBSB,ТНС энерго Кубань ПАО ао,ТНСэКубань,RU000A0JNJ11,common_share,,active,,,ТНСэКубань
+EQ.MOEX.KCHE,KCHE,Камчатскэнерго ПАО ао,КамчатЭ ао,RU0006753498,common_share,,active,,,КамчатЭ ао
+EQ.MOEX.KCHEP,KCHEP,Камчатскэнерго ПАО ап,КамчатЭ ап,RU0006753480,preferred_share,,active,,,КамчатЭ ап
+EQ.MOEX.KFBA,KFBA,ИНГРАД ПАО ао,ИНГРАД ао,RU000A0DJ9B4,common_share,,active,,,ИНГРАД ао
+EQ.MOEX.KGKC,KGKC,Курганская генер.комп.ПАО ао,КурганГКао,RU000A0JP120,common_share,,active,,,КурганГКао
+EQ.MOEX.KGKCP,KGKCP,Курганская генер. комп. ПАО ап,КурганГКап,RU000A0JP138,preferred_share,,active,,,КурганГКап
+EQ.MOEX.KLSB,KLSB,"ао""Калужская сбыт.комп.""ПАО",КалужскСК,RU000A0DKZK3,common_share,,active,,,КалужскСК
+EQ.MOEX.KLVZ,KLVZ,Алкогольная Группа Кристалл,Кристалл,RU000A107KX0,common_share,,active,,,Кристалл
+EQ.MOEX.KMAZ,KMAZ,КАМАЗ ПАО,КАМАЗ,RU0008959580,common_share,,active,,,КАМАЗ
+EQ.MOEX.KMEZ,KMEZ,Ковровский механический завод,КМЗ,RU0006753613,common_share,,active,,,КМЗ
+EQ.MOEX.KOGK,KOGK,Коршуновский ГОК ПАО ао,КоршГОК ао,RU0002155359,common_share,,active,,,КоршГОК ао
+EQ.MOEX.KRKN,KRKN,Саратовский НПЗ ПАО ао,СаратНПЗ,RU0009100408,common_share,,active,,,СаратНПЗ
+EQ.MOEX.KRKNP,KRKNP,Саратовский НПЗ ПАО ап,СаратНПЗ-п,RU0009100416,preferred_share,,active,,,СаратНПЗ-п
+EQ.MOEX.KRKOP,KRKOP,ТКЗ Красный котельщик ПАО ап,ТКЗКК ап,RU0009098131,preferred_share,,active,,,ТКЗКК ап
+EQ.MOEX.KROT,KROT,"""КрасныйОктябрь"" ПАО - ао",КрасОкт-ао,RU0008913850,common_share,,active,,,КрасОкт-ао
+EQ.MOEX.KROTP,KROTP,КрасныйОктябрь-1п,КрасОкт-1п,RU0008913868,preferred_share,,active,,,КрасОкт-1п
+EQ.MOEX.KRSB,KRSB,Красноярскэнергосбыт ао,Красэсб ао,RU000A0HMLY1,common_share,,active,,,Красэсб ао
+EQ.MOEX.KRSBP,KRSBP,Красноярскэнергосбыт ап,Красэсб ап,RU000A0HMLZ8,preferred_share,,active,,,Красэсб ап
+EQ.MOEX.KUZB,KUZB,"Банк ""Кузнецкий"" ПАО ао",КузнецкийБ,RU000A0JSQ66,common_share,,active,,,КузнецкийБ
+EQ.MOEX.KZOS,KZOS,"ПАО ""Органический синтез"" ао",ОргСинт ао,RU0009089825,common_share,,active,,,ОргСинт ао
+EQ.MOEX.KZOSP,KZOSP,"ПАО ""Органический синтез"" ап",ОргСинт ап,RU0006753456,preferred_share,,active,,,ОргСинт ап
+EQ.MOEX.LEAS,LEAS,ПАО «ЛК «Европлан»,Европлан,RU000A0ZZFS9,common_share,,active,,,Европлан
+EQ.MOEX.LENT,LENT,Лента МКПАО ао,Лента ао,RU000A102S15,common_share,,active,,,Лента ао
+EQ.MOEX.LIFE,LIFE,Фармсинтез ПАО ао,Фармсинтез,RU000A0JR514,common_share,,active,,,Фармсинтез
+EQ.MOEX.LKOH,LKOH,НК ЛУКОЙЛ (ПАО) - ао,ЛУКОЙЛ,RU0009024277,common_share,,active,,,Лукойл;Lukoil;ЛУКОЙЛ
+EQ.MOEX.LMBZ,LMBZ,Ламбумиз,Ламбумиз,RU000A108ZX6,common_share,,active,,,Ламбумиз
+EQ.MOEX.LPSB,LPSB,Липецкая энергосбыт.ком.ОАО ао,ЛЭСК ао,RU000A0D8MR7,common_share,,active,,,ЛЭСК ао
+EQ.MOEX.LSNG,LSNG,Россети Ленэнерго ПАО-ао,РСетиЛЭ,RU0009034490,common_share,,active,,,РСетиЛЭ
+EQ.MOEX.LSNGP,LSNGP,Россети Ленэнерго ПАО-ап,РСетиЛЭ-п,RU0009092134,preferred_share,,active,,,РСетиЛЭ-п
+EQ.MOEX.LSRG,LSRG,Группа ЛСР ПАО ао,ЛСР ао,RU000A0JPFP0,common_share,,active,,,ЛСР ао
+EQ.MOEX.LVHK,LVHK,Левенгук ПАО ао,Левенгук,RU000A0JT7Y2,common_share,,active,,,Левенгук
+EQ.MOEX.MAGE,MAGE,"""Магаданэнерго"" ПАО ао",МагадЭн ао,RU0006758919,common_share,,active,,,МагадЭн ао
+EQ.MOEX.MAGEP,MAGEP,"""Магаданэнерго"" ПАО ап",МагадЭн ап,RU0006758893,preferred_share,,active,,,МагадЭн ап
+EQ.MOEX.MAGN,MAGN,"""Магнитогорск.мет.комб"" ПАО ао",ММК,RU0009084396,common_share,,active,,,ММК;MMK
+EQ.MOEX.MBNK,MBNK,МТС-Банк ао,МТС Банк,RU000A0JRH43,common_share,,active,,,МТС Банк
+EQ.MOEX.MDMG,MDMG,МКПАО «МД Медикал Груп»,MDMG-ао,RU000A108KL3,common_share,,active,,,MDMG-ао
+EQ.MOEX.MFGS,MFGS,"ао ""Славнефть-Мегионнефтегаз""",Мегион-ао,RU0009011126,common_share,,active,,,Мегион-ао
+EQ.MOEX.MFGSP,MFGSP,ап Мегионнефтегаз,Мегион-ап,RU0009011134,preferred_share,,active,,,Мегион-ап
+EQ.MOEX.MGKL,MGKL,МГКЛ ао,МГКЛ,RU000A0JVJQ8,common_share,,active,,,МГКЛ
+EQ.MOEX.MGNT,MGNT,"""Магнит"" ПАО ао",Магнит ао,RU000A0JKQU8,common_share,,active,,,Магнит;Magnit;Магнит ао
+EQ.MOEX.MGNZ,MGNZ,Соликамский магн.завод(ОАО)ао,СМЗ-ао,RU0009100911,common_share,,active,,,СМЗ-ао
+EQ.MOEX.MGTS,MGTS,"ПАО ""МГТС"" ао (5 в)",МГТС-5ао,RU0009036461,common_share,,active,,,МГТС-5ао
+EQ.MOEX.MGTSP,MGTSP,"ПАО ""МГТС"" ап (4 в)",МГТС-4ап,RU0009036479,preferred_share,,active,,,МГТС-4ап
+EQ.MOEX.MISB,MISB,ТНС энерго Марий Эл ПАО ао,ТНСэнМарЭл,RU000A0D8K33,common_share,,active,,,ТНСэнМарЭл
+EQ.MOEX.MISBP,MISBP,ТНС энерго Марий Эл ПАО ап,ТНСэМаЭл-п,RU000A0D8K41,preferred_share,,active,,,ТНСэМаЭл-п
+EQ.MOEX.MOEX,MOEX,ПАО Московская Биржа,МосБиржа,RU000A0JR4A1,common_share,,active,,,Московская биржа;Мосбиржа;Moscow Exchange;МосБиржа
+EQ.MOEX.MRKC,MRKC,"ПАО ""Россети Центр"" ао",РоссЦентр,RU000A0JPPL8,common_share,,active,,,РоссЦентр
+EQ.MOEX.MRKK,MRKK,Россети Сев. Кавказ ао,Россети СК,RU000A0JPPQ7,common_share,,active,,,Россети СК
+EQ.MOEX.MRKP,MRKP,Россети Центр и Приволжье ао,РСетиЦП ао,RU000A0JPN96,common_share,,active,,,РСетиЦП ао
+EQ.MOEX.MRKS,MRKS,Россети Сибирь ао,РсетСиб ао,RU000A0JPPF0,common_share,,active,,,РсетСиб ао
+EQ.MOEX.MRKU,MRKU,Россети Урал (ПАО) ао,Россети Ур,RU000A0JPPT1,common_share,,active,,,Россети Ур
+EQ.MOEX.MRKV,MRKV,Россети Волга ао,РсетВол ао,RU000A0JPPN4,common_share,,active,,,РсетВол ао
+EQ.MOEX.MRKY,MRKY,Россети Юг  (ПАО) ао,РоссЮг ао,RU000A0JPPG8,common_share,,active,,,РоссЮг ао
+EQ.MOEX.MRKZ,MRKZ,ПАО Россети Северо-Запад ао,РСетиСЗ ао,RU000A0JPPB9,common_share,,active,,,РСетиСЗ ао
+EQ.MOEX.MRSB,MRSB,Мордовск.энергсбыт.комп.ПАО ао,МордЭнСб,RU000A0D9AJ7,common_share,,active,,,МордЭнСб
+EQ.MOEX.MSNG,MSNG,МосЭнерго акции обыкн.,+МосЭнерго,RU0008958863,common_share,,active,,,+МосЭнерго
+EQ.MOEX.MSRS,MSRS,ПАО Россети Моск.рег. ао,РСетиМР ао,RU000A0ET7Y7,common_share,,active,,,РСетиМР ао
+EQ.MOEX.MSTT,MSTT,"ПАО ""МОСТОТРЕСТ"" ао",Мостотрест,RU0009177331,common_share,,active,,,Мостотрест
+EQ.MOEX.MTLR,MTLR,Мечел ПАО ао,Мечел ао,RU000A0DKXV5,common_share,,active,,,Мечел;Mechel;Мечел ао
+EQ.MOEX.MTLRP,MTLRP,Мечел ПАО ап,Мечел ап,RU000A0JPV70,preferred_share,,active,,,Мечел привилегированные;Mechel preferred;Мечел ап;Мечел-п;префы Мечела;Мечел преф
+EQ.MOEX.MTSS,MTSS,Мобильные ТелеСистемы ПАО ао,МТС-ао,RU0007775219,common_share,,active,,,МТС-ао
+EQ.MOEX.MVID,MVID,"""М.видео"" ПАО ао",М.видео,RU000A0JPGA0,common_share,,active,,,М.видео
+EQ.MOEX.NAUK,NAUK,НПО Наука ао,iНПОНаука,RU000A0JRPX9,common_share,,active,,,iНПОНаука
+EQ.MOEX.NFAZ,NFAZ,НЕФАЗ ПАО ао,НЕФАЗ,RU0009115604,common_share,,active,,,НЕФАЗ
+EQ.MOEX.NKHP,NKHP,НКХП ПАО ао,НКХП ао,RU000A0BLWD7,common_share,,active,,,НКХП ао
+EQ.MOEX.NKNC,NKNC,"""Нижнекамскнефтехим"" ПАО ао",НКНХ ао,RU0009100507,common_share,,active,,,НКНХ ао
+EQ.MOEX.NKNCP,NKNCP,"""Нижнекамскнефтехим"" ПАО ап",НКНХ ап,RU0006765096,preferred_share,,active,,,НКНХ ап
+EQ.MOEX.NKSH,NKSH,Нижнекамскшина ПАО ао,Нижкамшина,RU0009100515,common_share,,active,,,Нижкамшина
+EQ.MOEX.NLMK,NLMK,"ПАО ""НЛМК"" ао",НЛМК ао,RU0009046452,common_share,,active,,,НЛМК ао
+EQ.MOEX.NMTP,NMTP,НМТП (ПАО) ао,НМТП ао,RU0009084446,common_share,,active,,,НМТП ао
+EQ.MOEX.NNSB,NNSB,ТНС энерго Нижний Новг.ПАО ао,ТНСэнНН ао,RU000A0ET5A1,common_share,,active,,,ТНСэнНН ао
+EQ.MOEX.NNSBP,NNSBP,ТНС энерго Нижний Новг.ПАО ап,ТНСэнНН ап,RU000A0ET5B9,preferred_share,,active,,,ТНСэнНН ап
+EQ.MOEX.NSVZ,NSVZ,Наука-Связь ПАО ао,iНаукаСвяз,RU000A0JQLB6,common_share,,active,,,iНаукаСвяз
+EQ.MOEX.NVTK,NVTK,"ПАО ""НОВАТЭК"" ао",Новатэк ао,RU000A0DKVS5,common_share,,active,,,Новатэк;Novatek;Новатэк ао
+EQ.MOEX.OGKB,OGKB,ОГК-2 ПАО ао,ОГК-2 ао,RU000A0JNG55,common_share,,active,,,ОГК-2 ао
+EQ.MOEX.OKEY,OKEY,ГДР OKEY Group S.A. ORD SHS,OKEY-гдр,US6708662019,depositary_receipt,,active,,,OKEY-гдр
+EQ.MOEX.OMZZP,OMZZP,"ап""Объединён.  маш. заводы""",ОМЗ-ап,RU0009090559,preferred_share,,active,,,ОМЗ-ап
+EQ.MOEX.OZON,OZON,МКПАО Озон,Озон,RU000A10CW95,common_share,,active,,,Озон
+EQ.MOEX.OZPH,OZPH,Озон Фармацевтика,iОзонФарм,RU000A109B25,common_share,,active,,,iОзонФарм
+EQ.MOEX.PAZA,PAZA,Павловский автобус ПАО ао,ПавлАвт ао,RU0009083240,common_share,,active,,,ПавлАвт ао
+EQ.MOEX.PHOR,PHOR,ФосАгро ПАО ао,ФосАгро ао,RU000A0JRKT8,common_share,,active,,,ФосАгро ао
+EQ.MOEX.PIKK,PIKK,ПИК СЗ (ПАО) ао,ПИК ао,RU000A0JP7J7,common_share,,not_traded,,,ПИК ао
+EQ.MOEX.PLZL,PLZL,Полюс ПАО ао,Полюс,RU000A0JNAA8,common_share,,active,,,Полюс
+EQ.MOEX.PMSB,PMSB,"""Пермэнергосбыт"" ПАО ао",ПермьЭнСб,RU000A0ET123,common_share,,active,,,ПермьЭнСб
+EQ.MOEX.PMSBP,PMSBP,"""Пермэнергосбыт"" ПАО ап",ПермьЭнС-п,RU000A0ET156,preferred_share,,active,,,ПермьЭнС-п
+EQ.MOEX.POLY,POLY,Solidcore Resources,Solidcore,JE00B6T5S470,common_share,TQBR,delisted,2013-12-19,2024-09-25,Полиметалл;Polymetal;Polymetal International;Solidcore;Solidcore Resources
+EQ.MOEX.POSI,POSI,Группа Позитив ао,iПозитив,RU000A103X66,common_share,,active,,,iПозитив
+EQ.MOEX.PRFN,PRFN,ТЕПЛАНТ восток (ПАО) ао,ТЕПЛАНТ ао,RU000A0JNXF9,common_share,,active,,,ТЕПЛАНТ ао
+EQ.MOEX.PRMB,PRMB,"АКБ ""Приморье"" ао",Приморье,RU000A0DPNQ5,common_share,,active,,,Приморье
+EQ.MOEX.PRMD,PRMD,ПРОМОМЕД,iПРОМОМЕД,RU000A108JF7,common_share,,active,,,iПРОМОМЕД
+EQ.MOEX.QIWI,QIWI,QIWI plc ADS,QIWI,US74735M1080,depositary_receipt,TQBR,delisted,2013-10-08,2025-11-20,КИВИ;Qiwi
+EQ.MOEX.RAGR,RAGR,Группа Русагро,Русагро,RU000A0JQUZ6,common_share,,active,,,Русагро
+EQ.MOEX.RASP,RASP,ПАО Распадская ао,Распадская,RU000A0B90N8,common_share,,active,,,Распадская
+EQ.MOEX.RBCM,RBCM,ГК РБК ПАО ао,ГК РБК ао,RU000A0JR6A6,common_share,,active,,,ГК РБК ао
+EQ.MOEX.RDRB,RDRB,РоссийскийДорож Банк ПАО ао,РДБанк ао,RU000A0JU6Q7,common_share,,active,,,РДБанк ао
+EQ.MOEX.RENI,RENI,Ренессанс Страхование ао,Ренессанс,RU000A0ZZM04,common_share,,active,,,Ренессанс
+EQ.MOEX.RGSS,RGSS,Росгосстрах СК ПАО ао,РГС СК ао,RU0008010855,common_share,,active,,,РГС СК ао
+EQ.MOEX.RKKE,RKKE,РКК Энергия им.С.П.Королева ао,ЭнергияРКК,RU0009095939,common_share,,active,,,ЭнергияРКК
+EQ.MOEX.RNFT,RNFT,РуссНефть НК ПАО ао,РуссНфт ао,RU000A0JSE60,common_share,,active,,,РуссНфт ао
+EQ.MOEX.ROLO,ROLO,"""Русолово"" ПАО ао",Русолово,RU000A0JU1B0,common_share,,active,,,Русолово
+EQ.MOEX.ROSN,ROSN,ПАО НК Роснефть,Роснефть,RU000A0J2Q06,common_share,,active,,,Роснефть;Rosneft
+EQ.MOEX.ROST,ROST,РОСИНТЕР РЕСТОРАНТС (ПАО),РОСИНТЕРао,RU000A0JP922,common_share,,active,,,РОСИНТЕРао
+EQ.MOEX.RTGZ,RTGZ,Газпром газорасп Р-н-Д ПАО ао,ГР Ростов,RU000A0JPG04,common_share,,active,,,ГР Ростов
+EQ.MOEX.RTKM,RTKM,Ростелеком (ПАО) ао.,Ростел -ао,RU0008943394,common_share,,active,,,Ростел -ао
+EQ.MOEX.RTKMP,RTKMP,Ростелеком (ПАО) ап.,Ростел -ап,RU0009046700,preferred_share,,active,,,Ростел -ап
+EQ.MOEX.RTSB,RTSB,ТНС энерго Ростов. ПАО ао,ТНСэнРст,RU000A0D8PB4,common_share,,active,,,ТНСэнРст
+EQ.MOEX.RTSBP,RTSBP,ТНС энерго Ростов. ПАО ап,ТНСэнРст-п,RU000A0D8PC2,preferred_share,,active,,,ТНСэнРст-п
+EQ.MOEX.RUAL,RUAL,РУСАЛ ОК МКПАО ао,РУСАЛ ао,RU000A1025V3,common_share,,active,,,РУСАЛ ао
+EQ.MOEX.RUSI,RUSI,РУСС-ИНВЕСТ ИК ПАО ао,ИКРУСС-ИНВ,RU000A0JQ9W5,common_share,,active,,,ИКРУСС-ИНВ
+EQ.MOEX.RZSB,RZSB,"""Рязанская энергосб.комп"" ПАО",РязЭнСб,RU000A0D9AF5,common_share,,active,,,РязЭнСб
+EQ.MOEX.SAGO,SAGO,Самараэнерго (ПАО) - ао,СамарЭн-ао,RU0009098255,common_share,,active,,,СамарЭн-ао
+EQ.MOEX.SAGOP,SAGOP,Самараэнерго (ПАО) - ап,СамарЭн-ап,RU0009084495,preferred_share,,active,,,СамарЭн-ап
+EQ.MOEX.SARE,SARE,Саратовэнерго(ПАО)-ао,СаратЭн-ао,RU0009100754,common_share,,active,,,СаратЭн-ао
+EQ.MOEX.SAREP,SAREP,Саратовэнерго(ПАО)-ап,СаратЭн-ап,RU0009100762,preferred_share,,active,,,СаратЭн-ап
+EQ.MOEX.SBER,SBER,Сбербанк России ПАО ао,Сбербанк,RU0009029540,common_share,,active,,,обыкновенные акции Сбербанка;Sberbank ordinary;Сбербанк
+EQ.MOEX.SBERP,SBERP,Сбербанк России ПАО ап,Сбербанк-п,RU0009029557,preferred_share,,active,,,привилегированные акции Сбербанка;Sberbank preferred;Сбербанк-п
+EQ.MOEX.SELG,SELG,"ПАО ""Селигдар""  ао",Селигдар,RU000A0JPR50,common_share,,active,,,Селигдар
+EQ.MOEX.SFIN,SFIN,ЭсЭфАй ПАО ао,ЭсЭфАй ао,RU000A0JVW89,common_share,,active,,,ЭсЭфАй ао
+EQ.MOEX.SGZH,SGZH,Сегежа ао,Сегежа,RU000A102XG9,common_share,,active,,,Сегежа
+EQ.MOEX.SIBN,SIBN,Газпром нефть ПАО ао,Газпрнефть,RU0009062467,common_share,,active,,,Газпрнефть
+EQ.MOEX.SLEN,SLEN,"ПАО ""Сахалинэнерго"" ао",Сахэнер ао,RU0009280465,common_share,,active,,,Сахэнер ао
+EQ.MOEX.SMLT,SMLT,ГК Самолет ао,Самолет ао,RU000A0ZZG02,common_share,,active,,,Самолет ао;ГК Самолет;Самолет
+EQ.MOEX.SNGS,SNGS,Сургутнефтегаз ПАО акции об.,Сургнфгз,RU0008926258,common_share,,active,,,Сургутнефтегаз;Surgutneftegas;Сургнфгз
+EQ.MOEX.SNGSP,SNGSP,Сургутнефтегаз ПАО ап,Сургнфгз-п,RU0009029524,preferred_share,,active,,,Сургутнефтегаз привилегированные;Surgutneftegas preferred;Сургнфгз-п
+EQ.MOEX.SOFL,SOFL,Софтлайн ао,iСофтлайн,RU000A0ZZBC2,common_share,,active,,,iСофтлайн
+EQ.MOEX.SPBE,SPBE,СПБ Биржа ао,СПБ Биржа,RU000A0JQ9P9,common_share,,active,,,СПБ Биржа
+EQ.MOEX.STSB,STSB,ЕГП ао,ЕГП,RU000A0ET1W4,common_share,,active,,,ЕГП
+EQ.MOEX.STSBP,STSBP,ЕГП ап,ЕГП ап,RU000A0ET1Z7,preferred_share,,active,,,ЕГП ап
+EQ.MOEX.SVAV,SVAV,"ПАО ""СОЛЛЕРС""",СОЛЛЕРС,RU0006914488,common_share,,active,,,СОЛЛЕРС
+EQ.MOEX.SVCB,SVCB,Совкомбанк ао,Совкомбанк,RU000A0ZZAC4,common_share,,active,,,Совкомбанк
+EQ.MOEX.SVET,SVET,Светофор Групп ао,Светофор,RU000A100592,common_share,,active,,,Светофор
+EQ.MOEX.SVETP,SVETP,Светофор Групп ап,Светофор п,RU000A1005A9,preferred_share,,active,,,Светофор п
+EQ.MOEX.T,T,Т-Технологии МКПАО ао,Т-Техно ао,RU000A107UL4,common_share,,active,2024-11-28,,Т-Технологии;Тинькофф;Tinkoff;TCSG;Т-Техно ао
+EQ.MOEX.TASB,TASB,"ао""Тамбов.энергсбыт.комп.""ПАО",ТамбЭнСб,RU000A0D8NG8,common_share,,active,,,ТамбЭнСб
+EQ.MOEX.TASBP,TASBP,"ап""Тамбов.энергсбыт.комп.""ПАО",ТамбЭнСб-п,RU000A0D8NH6,preferred_share,,active,,,ТамбЭнСб-п
+EQ.MOEX.TATN,TATN,"ПАО ""Татнефть"" ао",Татнфт 3ао,RU0009033591,common_share,,active,,,Татнефть;Tatneft;Татнфт 3ао
+EQ.MOEX.TATNP,TATNP,"ПАО ""Татнефть"" ап 3 вып.",Татнфт 3ап,RU0006944147,preferred_share,,active,,,Татнефть привилегированные;Tatneft preferred;Татнфт 3ап
+EQ.MOEX.T,TCSG,TCS Group,TCS Group,US87238U2033,depositary_receipt,TQBR,renamed,2019-10-28,2024-02-19,Тинькофф;Tinkoff
+EQ.MOEX.T,TCSG,МКПАО ТКС Холдинг,ТКС Холдинг,RU000A107UL4,common_share,TQBR,renamed,2024-03-18,2024-11-27,Тинькофф;Tinkoff
+EQ.MOEX.TGKA,TGKA,"ао ПАО ""ТГК-1""",ТГК-1,RU000A0JNUD0,common_share,,active,,,ТГК-1
+EQ.MOEX.TGKB,TGKB,"ао ПАО ""ТГК-2""",ТГК-2,RU000A0JNGS7,common_share,,active,,,ТГК-2
+EQ.MOEX.TGKBP,TGKBP,"ап ПАО ""ТГК-2""",ТГК-2 ап,RU000A0JNGT5,preferred_share,,active,,,ТГК-2 ап
+EQ.MOEX.TGKN,TGKN,"ао ПАО ""ТГК-14""",ТГК-14,RU000A0H1ES3,common_share,,active,,,ТГК-14
+EQ.MOEX.TNSE,TNSE,"ПАО ГК ""ТНС энерго"" ао",ТНСэнрг ао,RU000A0JUCQ5,common_share,,active,,,ТНСэнрг ао
+EQ.MOEX.TORS,TORS,"ао ПАО ""Россети Томск""",РСТомск ао,RU000A0ETZF2,common_share,,active,,,РСТомск ао
+EQ.MOEX.TORSP,TORSP,"ап ПАО ""Россети Томск""",РСТомск ап,RU000A0ETZM8,preferred_share,,active,,,РСТомск ап
+EQ.MOEX.TRMK,TRMK,ПАО ТМК,ТМК ао,RU000A0B6NK6,common_share,,active,,,ТМК ао
+EQ.MOEX.TRNFP,TRNFP,Транснефть ПАО акц.пр.,Транснф ап,RU0009091573,preferred_share,,active,,,Транснф ап
+EQ.MOEX.TTLK,TTLK,"""Таттелеком"" ПАО ао",Таттел. ао,RU000A0HM5C1,common_share,,active,,,Таттел. ао
+EQ.MOEX.TUZA,TUZA,Туймаз. завод автобетоновозов,ТЗА ао,RU000A0HL7A2,common_share,,active,,,ТЗА ао
+EQ.MOEX.UGLD,UGLD,ЮГК,ЮГК,RU000A0JPP37,common_share,,active,,,ЮГК
+EQ.MOEX.UKUZ,UKUZ,Южный Кузбасс ПАО ао,ЮжКузб. ао,RU0005294775,common_share,,active,,,ЮжКузб. ао
+EQ.MOEX.UNAC,UNAC,Об.авиастр.корп. ПАО ао,iАвиастКао,RU000A0JPLZ7,common_share,,active,,,iАвиастКао
+EQ.MOEX.UNKL,UNKL,Южно-Уральский никел. комб. ао,ЮУНК ао,RU0004887991,common_share,,active,,,ЮУНК ао
+EQ.MOEX.UPRO,UPRO,Юнипро ПАО ао,Юнипро ао,RU000A0JNGA5,common_share,,active,,,Юнипро ао
+EQ.MOEX.URKZ,URKZ,"ПАО ""Уральская кузница"" ао",УрКузница,RU000A0JPFY2,common_share,,active,,,УрКузница
+EQ.MOEX.USBN,USBN,БАНК УРАЛСИБ ПАО ао,УралСиб ао,RU0006929536,common_share,,active,,,УралСиб ао
+EQ.MOEX.UTAR,UTAR,"Авиакомпания ""ЮТэйр"" (ПАО) ао",ЮТэйр ао,RU0007661385,common_share,,active,,,ЮТэйр ао
+EQ.MOEX.UWGN,UWGN,ПАО НПК ОВК ао,ОВК ао,RU000A0JVBT9,common_share,,active,,,ОВК ао
+EQ.MOEX.VEON-RX,VEON-RX,VEON Ltd. ORD SHS,VEON,BMG9349W1038,common_share,,active,,,VEON
+EQ.MOEX.VGSB,VGSB,"""Волгоград.энергосбыткомп"" ПАО",ВолгЭнСб,RU000A0D8L73,common_share,,active,,,ВолгЭнСб
+EQ.MOEX.VGSBP,VGSBP,"""Волгоград.энергосбыткомп"" ПАО",ВолгЭнСб-п,RU000A0D8L57,preferred_share,,active,,,ВолгЭнСб-п
+EQ.MOEX.VJGZ,VJGZ,ННК-Варьеганнефтегаз ПАО ао,Варьеган,RU0009046460,common_share,,active,,,Варьеган
+EQ.MOEX.VJGZP,VJGZP,ННК-Варьеганнефтегаз ПАО ап,Варьеган-п,RU0007964789,preferred_share,,active,,,Варьеган-п
+EQ.MOEX.VKCO,VKCO,Международная компания ПАО ВК,iМКПАО ВК,RU000A106YF0,common_share,,active,,,iМКПАО ВК
+EQ.MOEX.VLHZ,VLHZ,Владимирский химич.з-д(ПАО) ао,ВХЗ-ао,RU0007984761,common_share,,active,,,ВХЗ-ао
+EQ.MOEX.VRSB,VRSB,ТНС энерго Воронеж ПАО ао,ТНСэнВорон,RU000A0DPG67,common_share,,active,,,ТНСэнВорон
+EQ.MOEX.VRSBP,VRSBP,ТНС энерго Воронеж ПАО ап,ТНСэнВор-п,RU000A0DPG75,preferred_share,,active,,,ТНСэнВор-п
+EQ.MOEX.VSEH,VSEH,ВИ.ру,ВИ.ру,RU000A108K09,common_share,,active,,,ВИ.ру;ВсеИнструменты.ру;ВсеИнструменты
+EQ.MOEX.VSMO,VSMO,Корп. ВСМПО-АВИСМА (ПАО) ао,ВСМПО-АВСМ,RU0009100291,common_share,,active,,,ВСМПО-АВСМ
+EQ.MOEX.VSYD,VSYD,Выборгский Суд.Завод ПАО ао,ВыбСудЗ ао,RU0006334372,common_share,,active,,,ВыбСудЗ ао
+EQ.MOEX.VSYDP,VSYDP,Выборгский Суд.Завод ПАО ап,ВыбСудЗ ап,RU0006334380,preferred_share,,active,,,ВыбСудЗ ап
+EQ.MOEX.VTBR,VTBR,ао ПАО Банк ВТБ,ВТБ ао,RU000A0JP5V6,common_share,,active,,,ВТБ ао
+EQ.MOEX.WTCM,WTCM,"""Центр междун. торговли""ПАО ао",ЦМТ ао,RU0008137070,common_share,,active,,,ЦМТ ао
+EQ.MOEX.WTCMP,WTCMP,"""Центр междун. торговли""ПАО ап",ЦМТ ап,RU0008137088,preferred_share,,active,,,ЦМТ ап
+EQ.MOEX.WUSH,WUSH,ВУШ Холдинг ао,iВУШХолднг,RU000A105EX7,common_share,,active,,,iВУШХолднг
+EQ.MOEX.X5,X5,Корпоративный центр ИКС 5,КЦ ИКС 5,RU000A108X38,common_share,,active,2025-01-09,,КЦ ИКС 5;X5 Group;Пятёрочка;Pyaterochka
+EQ.MOEX.YAKG,YAKG,Якутская топл.-энерг. комп. ао,ЯТЭК ао,RU0007796819,common_share,,active,,,ЯТЭК ао
+EQ.MOEX.YDEX,YDEX,МКПАО ЯНДЕКС,ЯНДЕКС,RU000A107T19,common_share,,active,2024-07-24,,Яндекс;Yandex;YNDX;ЯНДЕКС
+EQ.MOEX.YKEN,YKEN,"АК ""Якутскэнерго"" (ПАО) ао",Якутскэнрг,RU0009257075,common_share,,active,,,Якутскэнрг
+EQ.MOEX.YKENP,YKENP,"АК ""Якутскэнерго"" (ПАО) ап",Якутскэн-п,RU0007796827,preferred_share,,active,,,Якутскэн-п
+EQ.MOEX.YDEX,YNDX,Yandex NV,Yandex NV,NL0009805522,common_share,TQBR,renamed,2014-06-04,2024-07-09,Яндекс;Yandex
+EQ.MOEX.YRSB,YRSB,ТНС энерго Ярославль ПАО ао,ТНСэнЯр,RU000A0D8760,common_share,,active,,,ТНСэнЯр
+EQ.MOEX.YRSBP,YRSBP,ТНС энерго Ярославль ПАО ап,ТНСэнЯр-п,RU000A0D88B3,preferred_share,,active,,,ТНСэнЯр-п
+EQ.MOEX.ZAYM,ZAYM,Займер ао,Займер ао,RU000A107RM8,common_share,,active,,,Займер ао
+EQ.MOEX.ZILL,ZILL,Завод им. И.А.Лихачева ПАО ао,ЗИЛ ао,RU0009086193,common_share,,active,,,ЗИЛ ао
+EQ.MOEX.ZVEZ,ZVEZ,ЗВЕЗДА ПАО ао,ЗВЕЗДА ао,RU0009091300,common_share,,active,,,ЗВЕЗДА ао

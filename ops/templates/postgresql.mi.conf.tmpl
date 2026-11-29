@@ -1,0 +1,13 @@
+# Rendered by `mi ops render` for ${host}; included from $$PGDATA/postgresql.conf by
+# ops/bin/pg-init-cluster.
+listen_addresses = 'localhost'          # never the tailnet or a public interface
+port = ${pg_port}
+unix_socket_directories = ${socket_dir}
+unix_socket_permissions = 0700
+shared_buffers = ${pg_shared_buffers}
+work_mem = ${pg_work_mem}
+max_connections = ${pg_max_connections}
+logging_collector = off                 # stderr goes to the data-root log via mi-service
+log_line_prefix = '%m [%p] %q%u@%d '
+log_timezone = 'UTC'
+timezone = 'UTC'

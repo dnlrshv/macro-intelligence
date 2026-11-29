@@ -1,0 +1,212 @@
+# Owner RSS/Atom feed configuration template for Market Intelligence.
+#
+# Copy to `$MI_DATA_ROOT/etc/rss-feeds.yaml` (or point `MI_RSS_FEEDS_CONFIG` /
+# `mi collect sync-rss <path>` / `mi collect rss --feeds <path>` at your copy)
+# to customize feed URLs, per-host politeness intervals, jitter, or optional
+# full-text article fetching without editing code.
+#
+# Seeds the exact 14 Russian feeds from trading-bot (`config/feeds_ru.yaml`)
+# with tiers matching `config/source_tiers.yaml`, plus the 16 global feeds from
+# trading-bot's feeds_ru.yaml (WSJ, Bloomberg, FT, MarketWatch, SEC 8-K).
+#
+# `sync-rss` never converts an existing web/pdf source: when a feed slug collides with
+# one, the web source is kept untouched and counted as a protected collision. The
+# global feeds therefore use `_rss` suffixes (wsj_markets_rss, ft_companies_rss,
+# ft_markets_rss) where a web source of the same slug exists.
+
+defaults:
+  min_host_interval_seconds: 2.0
+  jitter_seconds: 1.0
+  timeout_seconds: 30.0
+  fetch_full_text: false
+  full_text_max_chars: 20000
+  verify_tls: true
+
+feeds:
+  # --- Tier 1: Financial precision wires ---
+  - slug: 1prime_news
+    name: 1Prime News
+    url: https://1prime.ru/export/rss2/index.xml
+    language: ru
+    tier: 1
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, wire]
+
+  - slug: interfax_general
+    name: Interfax General
+    url: https://www.interfax.ru/rss.asp
+    language: ru
+    tier: 1
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, wire]
+
+  # --- Tier 2: Quality business & financial press ---
+  - slug: kommersant_main
+    name: Kommersant Main
+    url: https://www.kommersant.ru/RSS/main.xml
+    language: ru
+    tier: 2
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, business]
+
+  - slug: kommersant_money
+    name: Kommersant Money
+    url: https://www.kommersant.ru/RSS/money.xml
+    language: ru
+    tier: 2
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    asset_tags: [fixed_income, equities, fx]
+    type_tags: [news, rss, business, finance]
+
+  - slug: vedomosti_news
+    name: Vedomosti News
+    url: https://www.vedomosti.ru/rss/news
+    language: ru
+    tier: 2
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, business]
+
+  - slug: finam_analytics
+    name: Finam Analytics
+    url: https://www.finam.ru/analysis/conews/rsspoint/
+    language: ru
+    tier: 2
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    asset_tags: [equities]
+    type_tags: [news, rss, equity_research]
+
+  # --- Tier 3: General news agencies & portals ---
+  - slug: ria_news_archive
+    name: RIA News Archive
+    url: https://ria.ru/export/rss2/archive/index.xml
+    language: ru
+    tier: 3
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, wire]
+
+  - slug: tass_all_news
+    name: TASS All News
+    url: https://tass.ru/rss/v2.xml
+    language: ru
+    tier: 3
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, wire]
+
+  - slug: tass_english
+    name: TASS English
+    url: https://tass.com/rss/v2.xml
+    language: en
+    tier: 3
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, wire]
+
+  - slug: lenta_news
+    name: Lenta News
+    url: https://lenta.ru/rss/news
+    language: ru
+    tier: 3
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss]
+
+  - slug: moscow_times
+    name: Moscow Times
+    url: https://www.themoscowtimes.com/rss/news
+    language: en
+    tier: 3
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss]
+
+  # --- Tier 4: State / international perspective media ---
+  - slug: rt_russian
+    name: RT Russian
+    url: https://russiatoday.ru/rss  # moved 2026-11 (301 from russian.rt.com)
+    language: ru
+    tier: 4
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, state_media]
+
+  - slug: rt_english
+    name: RT English
+    url: https://rt-english.com/rss/news/  # moved 2026-11 (301 from www.rt.com)
+    language: en
+    tier: 4
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, state_media]
+
+  - slug: sputnik_archive
+    name: Sputnik Archive
+    url: https://sputniknews.com/export/rss2/archive/index.xml
+    language: en
+    tier: 4
+    license_class: public
+    timezone: Europe/Moscow
+    region_tags: [russia, RU]
+    type_tags: [news, rss, state_media]
+
+  # --- Global feeds (tier 5), from trading-bot feeds_ru.yaml ---
+  - {slug: wsj_world, name: WSJ World, url: "https://feeds.content.dowjones.io/public/rss/RSSWorldNews", language: en, tier: 5, license_class: premium, region_tags: [global, us], type_tags: [news, rss]}
+  - {slug: wsj_us_business, name: WSJ US Business, url: "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", language: en, tier: 5, license_class: premium, region_tags: [us, US, global], type_tags: [news, rss, business]}
+  - {slug: wsj_tech, name: WSJ Tech, url: "https://feeds.content.dowjones.io/public/rss/RSSWSJD", language: en, tier: 5, license_class: premium, region_tags: [us, US, global], type_tags: [news, rss, technology]}
+  - {slug: wsj_us_news, name: WSJ US News, url: "https://feeds.content.dowjones.io/public/rss/RSSUSnews", language: en, tier: 5, license_class: premium, region_tags: [us, US], type_tags: [news, rss]}
+  - {slug: wsj_social_politics, name: WSJ Social Politics, url: "https://feeds.content.dowjones.io/public/rss/socialpoliticsfeed", language: en, tier: 5, license_class: premium, region_tags: [us, US, global], type_tags: [news, rss, politics]}
+  - {slug: wsj_social_economy, name: WSJ Social Economy, url: "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed", language: en, tier: 5, license_class: premium, region_tags: [us, US, global], type_tags: [news, rss, macro]}
+  - {slug: wsj_markets_rss, name: WSJ Markets RSS, url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", language: en, tier: 5, license_class: premium, region_tags: [us, US, global], type_tags: [news, rss, markets]}
+  - {slug: google_bloomberg_search, name: Google Bloomberg Search, url: "https://news.google.com/rss/search?q=when:24h+allinurl:bloomberg.com&hl=en-US&gl=US&ceid=US:en", language: en, tier: 5, license_class: premium, region_tags: [global, us], type_tags: [news, rss]}
+  - {slug: bloomberg_markets, name: Bloomberg Markets, url: "https://www.bloomberg.com/feeds/markets/news.rss", language: en, tier: 5, license_class: premium, region_tags: [global, us], type_tags: [news, rss, markets]}
+  - {slug: bloomberg_politics, name: Bloomberg Politics, url: "https://www.bloomberg.com/feeds/politics/news.rss", language: en, tier: 5, license_class: premium, region_tags: [global, us], type_tags: [news, rss, politics]}
+  - {slug: bloomberg_economics, name: Bloomberg Economics, url: "https://www.bloomberg.com/feeds/economics/news.rss", language: en, tier: 5, license_class: premium, region_tags: [global, us], type_tags: [news, rss, macro]}
+  - {slug: ft_world, name: FT World, url: "https://www.ft.com/world?format=rss", language: en, tier: 5, license_class: premium, region_tags: [global, uk, europe], type_tags: [news, rss]}
+  - {slug: ft_companies_rss, name: FT Companies RSS, url: "https://www.ft.com/companies?format=rss", language: en, tier: 5, license_class: premium, region_tags: [global, uk, europe], type_tags: [news, rss, business]}
+  - {slug: ft_markets_rss, name: FT Markets RSS, url: "https://www.ft.com/markets?format=rss", language: en, tier: 5, license_class: premium, region_tags: [global, uk, europe], type_tags: [news, rss, markets]}
+  - {slug: marketwatch, name: MarketWatch, url: "https://www.marketwatch.com/rss/topstories", language: en, tier: 5, license_class: public, region_tags: [us, US, global], type_tags: [news, rss, markets]}
+  - {slug: sec_8k_filings, name: SEC 8-K Filings, url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=exclude&count=100&output=atom", language: en, tier: 5, license_class: public, region_tags: [us, US], type_tags: [regulatory, rss, filings], min_host_interval_seconds: 10.0}
+
+  # --- Premium feeds with optional full text through the stored session ---
+  # `premium_full_text` is off unless `enabled: true`, requires `license_class: premium`,
+  # runs only in the night window, reads at most `max_articles` articles within `max_seconds`
+  # per run in one headed browser with `$MI_DATA_ROOT/secrets/premium_wsj_state.json`, and is
+  # skipped cleanly (summary kept, no browser) when that session is missing, expired, stale or
+  # expires within `min_session_days`. Bodies stay under the data root as license_class premium
+  # and are never redistributed. See docs/04-collector-access-modes.md ("Premium collection").
+  # To use it on a premium feed above, write that feed out with the block and delete its line
+  # (a slug appears once), e.g. wsj_markets_rss (its `_rss` slug keeps sync-rss off the
+  # wsj_markets web source, which sync-rss would leave untouched):
+  # - slug: wsj_markets_rss
+  #   name: WSJ Markets RSS
+  #   url: https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
+  #   language: en
+  #   tier: 5
+  #   license_class: premium
+  #   region_tags: [us, US, global]
+  #   type_tags: [news, rss, markets]
+  #   premium_full_text:
+  #     enabled: false
+  #     max_articles: 20
+  #     max_seconds: 900
+  #     min_session_days: 1

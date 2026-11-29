@@ -1,0 +1,66 @@
+#!/bin/bash
+# migrate-host2-interim ENV_FILE [MIGRATE_ARGS...] — run the host2-interim -> host1 cutover
+# migration (dry run by default; pass --apply to execute) and emit the row-count + blob sha256
+# parity report. Uses the same two-volume mount guard and cache containment as mi-ops.
+#
+# Examples (docs/ops.md):
+#   ops/bin/migrate-host2-interim "$MI_ETC/mi-ops.env"            # dry run
+#   ops/bin/migrate-host2-interim "$MI_ETC/mi-ops.env" --apply    # execute + parity report
+set -euo pipefail
+
+env_file=${1:-}
+here=$(cd "$(dirname "$0")" && pwd)
+if [[ -z $env_file || -L $env_file || ! -f $env_file ]]; then
+  echo "usage: migrate-host2-interim ENV_FILE [--apply] [MIGRATE_ARGS...]" >&2
+  exit 2
+fi
+shift
+# shellcheck source=/dev/null
+source "$env_file"
+# shellcheck source=SCRIPTDIR/../lib/volume-guard.sh
+source "$here/../lib/volume-guard.sh"
+if ! reason=$(mi_guard_both); then
+  echo "migrate-host2-interim: $reason" >&2
+  exit 78
+fi
+if ! reason=$(mi_contained_dir "$MI_DATA_ROOT" "$TMPDIR") || ! reason=$(mi_contained_caches); then
+  echo "migrate-host2-interim: $reason" >&2
+  exit 78
+fi
+
+apply=0
+has_stamp=0
+stamp=""
+source_data_root=/Volumes/mi-interim/data
+prev=""
+for arg in "$@"; do
+  if [[ $prev == "--stamp" ]]; then
+    has_stamp=1
+    stamp=$arg
+  fi
+  if [[ $prev == "--source-data-root" ]]; then
+    source_data_root=$arg
+  fi
+  case $arg in
+    --apply) apply=1 ;;
+    --stamp=*)
+      has_stamp=1
+      stamp=${arg#--stamp=}
+      ;;
+    --source-data-root=*) source_data_root=${arg#--source-data-root=} ;;
+  esac
+  prev=$arg
+done
+
+if ((!has_stamp)); then
+  stamp="$(date -u +%Y%m%dT%H%M%SZ)-migration"
+  set -- "--stamp" "$stamp" "$@"
+fi
+
+export MI_BIN
+"$MI_BIN" ops migrate "$@"
+if ((apply)); then
+  "$MI_BIN" ops parity-report --dump "$MI_DATA_ROOT/backups/pg/$stamp" --blob-dir "$MI_DATA_ROOT/blobs" --source-data-root "$source_data_root"
+else
+  echo "# parity check after cutover: $MI_BIN ops parity-report --dump $MI_DATA_ROOT/backups/pg/$stamp --blob-dir $MI_DATA_ROOT/blobs --source-data-root $source_data_root"
+fi

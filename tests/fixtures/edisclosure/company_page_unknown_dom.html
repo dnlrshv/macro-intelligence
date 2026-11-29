@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!--
+  SYNTHETIC fixture (#3716): a real company page whose filings table no longer matches
+  the scraper's selector (a genuine site redesign, not a bot interstitial). The scraper
+  must count this as a `no_table` error instead of logging it at debug level and
+  reporting "0 filings, 0 errors".
+-->
+<html lang="ru">
+<head><meta charset="UTF-8"><title>ПАО Сбербанк - Раскрытие информации</title></head>
+<body>
+<div id="app">
+  <h2>ПАО Сбербанк</h2>
+  <div class="events-list" data-loading="true">Загрузка сообщений...</div>
+</div>
+</body>
+</html>

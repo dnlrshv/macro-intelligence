@@ -1,0 +1,45 @@
+# Paid-API price table (Q9b). USD per 1,000,000 tokens, by provider account and model.
+# Owner-editable: copy to <MI_DATA_ROOT>/etc/llm_pricing.yaml to override (the data-root copy
+# replaces this file entirely). A model without an entry here has no price, and MI refuses to
+# call it (fail closed). `cache_read` prices prompt-cache hits; `cache_write` prices tokens
+# written to the cache (Anthropic: 1.25x input for 5-minute writes; OpenAI Responses: 1.25x
+# input for the default 30-minute lifetime; DeepSeek does not charge writes separately).
+# Reasoning/thinking tokens are billed as output. `long_context` rates replace the base rates for
+# a whole request whose input exceeds its threshold; `max_input_tokens` refuses (before sending)
+# any request whose upper-bound estimate exceeds it, for models without a known long-context
+# price. `batch_multiplier` (Q9d) applies to every token kind of a provider Batch API request
+# (OpenAI Batch API and Anthropic Message Batches: 50% of the synchronous rates); a provider
+# without one pays synchronous rates.
+version: 1
+effective_date: "2026-11-18"
+currency: USD
+unit: per_1m_tokens
+batch_multiplier:
+  openai: 0.5
+  anthropic: 0.5
+providers:
+  openai:
+    # Source: OpenAI API pricing as listed 2026-11 (openai.com/api, requesty.ai); verify before
+    # enabling. Long-context rates apply above 272K input tokens: Terra's are listed; Sol and Luna
+    # have no long-context price here, so requests that may exceed 272K are refused.
+    gpt-6.2-sol: {input: 2.00, cache_read: 0.10, cache_write: 2.50, output: 10.00, max_input_tokens: 272000}
+    gpt-6.1-terra:
+      {input: 1.00, cache_read: 0.05, cache_write: 1.25, output: 5.00,
+       long_context: {threshold_tokens: 272000, input: 2.00, cache_read: 0.10, cache_write: 2.50, output: 7.50}}
+    gpt-6-luna: {input: 0.10, cache_read: 0.01, cache_write: 0.125, output: 0.50, max_input_tokens: 272000}
+  anthropic:
+    # Source: Anthropic first-party API rates (2026-11). Opus/Sonnet 5.5: one rate up to the 1M
+    # context window. Haiku 5.5: higher rates above 100K input (input/output from Anthropic;
+    # cache rates derived with the standard 0.1x read / 1.25x write multipliers).
+    claude-opus-5-5: {input: 4.00, cache_read: 0.20, cache_write: 5.00, output: 20.00, max_input_tokens: 1000000}
+    claude-sonnet-5-5: {input: 2.00, cache_read: 0.10, cache_write: 2.50, output: 10.00, max_input_tokens: 1000000}
+    claude-haiku-5-5:
+      {input: 0.10, cache_read: 0.01, cache_write: 0.125, output: 0.50, max_input_tokens: 1000000,
+       long_context: {threshold_tokens: 100000, input: 0.50, cache_read: 0.05, cache_write: 0.625, output: 2.50}}
+  deepseek:
+    # Source: api-docs.deepseek.com/quick_start/pricing (2026-11). DeepSeek charges peak rates
+    # Mon-Fri 01:00-04:00 and 06:00-10:00 UTC and half that otherwise; MI prices every call at
+    # the PEAK rate (never under-reserves; settles conservatively). Cache writes are not
+    # charged separately. Legacy ids (deepseek-v4-flash) are served as deepseek-flash.
+    deepseek-flash: {input: 0.30, cache_read: 0.006, cache_write: 0.30, output: 1.20, max_input_tokens: 1000000}
+    deepseek-v4-pro: {input: 1.32, cache_read: 0.044, cache_write: 1.32, output: 3.96, max_input_tokens: 1000000}

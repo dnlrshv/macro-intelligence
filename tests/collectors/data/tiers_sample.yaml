@@ -1,0 +1,13 @@
+tiers:
+  - name: tier_1_wire
+    description: "wire"
+    sources:
+      - "Interfax General"
+    weight: 1.5
+  - name: tier_global
+    description: "global"
+    sources:
+      - "WSJ Markets"
+      - "MarketWatch"
+    weight: 0.15
+default_weight: 0.5

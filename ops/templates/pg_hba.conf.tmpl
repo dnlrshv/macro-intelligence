@@ -1,0 +1,5 @@
+# Rendered by `mi ops render` for ${host}. Only the OS user, only from this machine.
+# TYPE  DATABASE  USER        ADDRESS        METHOD
+local   all       ${os_user}                 peer
+host    all       ${os_user}  127.0.0.1/32   scram-sha-256
+host    all       ${os_user}  ::1/128        scram-sha-256

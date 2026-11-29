@@ -1,0 +1,31 @@
+name: ci
+# GitHub Actions budget is exhausted (2026-10-28): CI runs locally on host2 (local-ci status).
+# Re-enable push/pull_request triggers when hosted minutes are available again.
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: mi
+          POSTGRES_PASSWORD: mi
+          POSTGRES_DB: mi_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mi" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      MI_TEST_PG_DSN: postgresql+psycopg://mi:mi@localhost:5432/mi_test
+      MI_DATA_ROOT: ${{ github.workspace }}/.ci-data
+      MI_ALLOW_ANY_DATA_ROOT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync --all-extras --group dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -m "not network"

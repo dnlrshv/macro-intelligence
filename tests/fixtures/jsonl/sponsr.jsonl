@@ -1,0 +1,11 @@
+{"id": 1001, "date": "2025-03-04T09:30:00", "updated_at": "2025-03-05T10:00:00", "title": "  Рубль и ставка  ", "available": true, "html": "<p>Курс <b>рубля</b> &amp; ставка ЦБ.</p><script>alert(1)</script><p>Второй абзац</p>", "url": "https://sponsr.ru/crimsonanalytics/1001/rubl-i-stavka/", "level_id": 7, "tags": ["RUB", "CBR"], "views": 120, "content_type": "post"}
+{"id": "1002", "date": "2025-03-06T12:00:00+03:00", "updated_at": "2025-03-06T12:05:00+03:00", "title": "Нефть", "available": true, "html": "<h2>Нефть</h2><p>Brent выше 80.</p>", "url": "https://sponsr.ru/crimsonanalytics/1002/"}
+
+{"id": 1003, "date": "2025-03-07T08:00:00", "title": "Закрытый пост", "available": false, "html": "<p>teaser</p>", "url": "https://sponsr.ru/crimsonanalytics/1003/"}
+{"id": 1004, "date": "2025-03-08T08:00:00", "title": "Пустой пост", "available": true, "html": "   \n ", "url": "https://sponsr.ru/crimsonanalytics/1004/"}
+{"id": 1005, "date": "2025-03-09T08:00:00", "title": "Без URL", "available": true, "html": "<p>no url</p>"}
+{"id": 1006, "date": "not-a-date", "title": "Плохая дата", "available": true, "html": "<p>bad date</p>", "url": "https://sponsr.ru/crimsonanalytics/1006/"}
+{"id": 1007, "date": "2025-03-10T08:00:00", "title": "Чужой хост", "available": true, "html": "<p>evil</p>", "url": "https://evil.example.com/crimsonanalytics/1007/", "source": "tg_profitking", "source_id": "tg_profitking"}
+this line is not json
+[1, 2, 3]
+{"id": 1008, "date": "2025-03-11T21:00:00-05:00", "title": "Aware to UTC", "available": true, "html": "<p>late</p>", "url": "https://sponsr.ru/crimsonanalytics/1008/x/", "source": "tg_profitking"}

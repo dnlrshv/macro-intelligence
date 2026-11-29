@@ -1,0 +1,13 @@
+# Sender allowlist for `mi collect email` (MI_IMAP_ALLOWLIST or --allowlist).
+# Only mail From a listed sender is collected. Keys: an exact address, or "@domain" /
+# "*@domain" for every address at exactly that domain (subdomains do not match).
+senders:
+  research@db.com:
+    source: db-research                  # sources.slug; created (source_type=email) if missing
+    source_name: Deutsche Bank Research  # used only when the source is created
+    institution: deutsche-bank           # institutions slug or name (optional)
+    author: Jim Reid                     # or `authors: [..]` (optional)
+    license_class: premium               # public|free_registration|premium|private|unknown
+  "@crimsonanalytics.com":
+    source: crimson-analytics
+    license_class: premium

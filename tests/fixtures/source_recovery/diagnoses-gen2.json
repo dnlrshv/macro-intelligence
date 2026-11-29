@@ -1,0 +1,2990 @@
+{
+  "current_generation_summary": {
+    "active_generation": 2,
+    "generation_2_requests": 127,
+    "max_requests_per_source": 9,
+    "outcomes_changed": 0,
+    "refreshed_generation_2_sources": 34,
+    "retained_generation_1_sources": 231,
+    "sub_5s_intervals": 0,
+    "total_active_requests": 792,
+    "total_active_sources": 265
+  },
+  "excluded_shared_host_compliant_sources": {
+    "atlantic_council_indeepth_research": {
+      "hosts": [
+        "www.atlanticcouncil.org"
+      ],
+      "min_gap_from_previous_seconds": 5.000367,
+      "min_gap_to_next_seconds": 5.001913,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 4
+    },
+    "atlantic_council_new_atlanticist": {
+      "hosts": [
+        "www.atlanticcouncil.org"
+      ],
+      "min_gap_from_previous_seconds": 5.005086,
+      "min_gap_to_next_seconds": 5.004716,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 4
+    },
+    "cfr_reports": {
+      "hosts": [
+        "www.cfr.org"
+      ],
+      "min_gap_from_previous_seconds": 5.005697,
+      "min_gap_to_next_seconds": 5.005697,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 3
+    },
+    "ft_companies": {
+      "hosts": [
+        "www.ft.com"
+      ],
+      "min_gap_from_previous_seconds": 5.002687,
+      "min_gap_to_next_seconds": 5.002687,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 2
+    },
+    "ft_markets": {
+      "hosts": [
+        "www.ft.com"
+      ],
+      "min_gap_from_previous_seconds": 5.004932,
+      "min_gap_to_next_seconds": 5.001823,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 2
+    },
+    "ft_the_big_read": {
+      "hosts": [
+        "www.ft.com"
+      ],
+      "min_gap_from_previous_seconds": 5.001823,
+      "min_gap_to_next_seconds": 5.012387,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 2
+    },
+    "hermes_eos_insights": {
+      "hosts": [
+        "www.federatedhermes.com"
+      ],
+      "min_gap_from_previous_seconds": 5.008342,
+      "min_gap_to_next_seconds": 5.008342,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 2
+    },
+    "liberty_street_economics": {
+      "hosts": [
+        "libertystreeteconomics.newyorkfed.org"
+      ],
+      "min_gap_from_previous_seconds": 5.003192,
+      "min_gap_to_next_seconds": 5.003192,
+      "reason": "All internal and cross-source host intervals in generation 1 were >= 5.0s; excluded from re-probing to avoid unrelated publisher requests.",
+      "requests": 3
+    }
+  },
+  "generated_at": "2026-11-15T21:23:42.058429+00:00",
+  "generation": 2,
+  "previous_generation": {
+    "affected_hosts": 32,
+    "affected_sources": 34,
+    "generation": 1,
+    "path": "diagnoses.json",
+    "retained_compliant_requests": 665,
+    "retained_compliant_sources": 231,
+    "sha256": "fc83bc56d6ea6b1fdc934c34de27eed447c7d8b49299ff751f681bd4f998e17a",
+    "sub_5s_intervals": 36,
+    "superseded_requests": 138,
+    "total_requests": 803,
+    "total_sources": 265
+  },
+  "receipts": {
+    "aew_research": {
+      "checked_at": "2026-11-15T21:14:49.228615+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 7.602399960975163,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=161"
+      ],
+      "reason": "public catalog; 161 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:14:49.250127+00:00",
+          "bytes_received": 78,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "d61f1669bfbd65e5956a65f3ed4a885d6cea99f77e41eff8487bab3fcb062bb4",
+          "status": 200,
+          "url": "https://www.aew.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:14:54.749888+00:00",
+          "bytes_received": 100330,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "f83f5a549d2c656528ede8c819488490daa035cdfd6028f22e25f9fa442bd8ff",
+          "status": 200,
+          "url": "https://www.aew.com/research"
+        }
+      ],
+      "route": null,
+      "source": "aew_research",
+      "url": "https://www.aew.com/research"
+    },
+    "aqr_research": {
+      "checked_at": "2026-11-15T21:14:56.831231+00:00",
+      "classification": "dead",
+      "elapsed_seconds": 7.404146493063308,
+      "evidence": [],
+      "reason": "robots.txt HTTP 200 or non-policy body; no content requested",
+      "requests": [
+        {
+          "at": "2026-11-15T21:14:57.555542+00:00",
+          "bytes_received": 0,
+          "content_type": "",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 302,
+          "url": "https://www.aqr.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:15:03.213744+00:00",
+          "bytes_received": 56996,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "robots",
+          "sha256": "37a4c24badca1c2fe65fc049e64982c760c47217fa85263aaf0f393f6a7806e9",
+          "status": 200,
+          "url": "https://www.aqr.com/"
+        }
+      ],
+      "route": null,
+      "source": "aqr_research",
+      "url": "https://www.aqr.com/Insights/Research"
+    },
+    "aspi_strategist": {
+      "checked_at": "2026-11-15T21:15:38.150530+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 41.777396028046496,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=79",
+        "bounded follow-up; prior requests included",
+        "catalog HTTP 200; text/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:15:04.256220+00:00",
+          "bytes_received": 425,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "1c86ad3adfeda7d6e7b0671ed2f226ccc50c627e76923bdc73fdc059d366fc25",
+          "status": 200,
+          "url": "https://www.aspistrategist.org.au/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:15:10.496914+00:00",
+          "bytes_received": 131399,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "4817aa55e53d89bacbfd62a6123c564a19e060c101f5c3127753c8ed29000aac",
+          "status": 200,
+          "url": "https://www.aspistrategist.org.au/"
+        },
+        {
+          "at": "2026-11-15T21:15:16.938656+00:00",
+          "bytes_received": 167,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "robots",
+          "sha256": "446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f",
+          "status": 301,
+          "url": "http://www.aspistrategist.org.au/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:15:21.988631+00:00",
+          "bytes_received": 425,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "robots",
+          "sha256": "1c86ad3adfeda7d6e7b0671ed2f226ccc50c627e76923bdc73fdc059d366fc25",
+          "status": 200,
+          "url": "https://www.aspistrategist.org.au/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:15:27.027664+00:00",
+          "bytes_received": 167,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "discovery",
+          "sha256": "446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f",
+          "status": 301,
+          "url": "http://www.aspistrategist.org.au/sitemap.xml"
+        },
+        {
+          "at": "2026-11-15T21:15:32.063521+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.aspistrategist.org.au/sitemap.xml"
+        },
+        {
+          "at": "2026-11-15T21:15:37.677364+00:00",
+          "bytes_received": 3418,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "07.txt",
+          "purpose": "discovery",
+          "sha256": "0aeef8fa26271aae0512d0dd61203e78f0408c64b22db6929f6644406efff887",
+          "status": 200,
+          "url": "https://www.aspistrategist.org.au/sitemap_index.xml"
+        },
+        {
+          "at": "2026-11-15T21:15:43.142508+00:00",
+          "bytes_received": 403220,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "08.txt",
+          "purpose": "catalog",
+          "sha256": "b81f517148a23c057d113e6f6f47f83515712a2672bee19657baf47b6717a467",
+          "status": 200,
+          "url": "https://www.aspistrategist.org.au/post-sitemap.xml"
+        }
+      ],
+      "route": "https://www.aspistrategist.org.au/post-sitemap.xml",
+      "source": "aspi_strategist",
+      "url": "https://www.aspistrategist.org.au/post-sitemap.xml"
+    },
+    "atlantic_council_energysource": {
+      "checked_at": "2026-11-15T21:15:46.013240+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 27.852451505023055,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:15:46.039282+00:00",
+          "bytes_received": 472,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "afb57eacab89393c697bb97b4e546cdb0194ff2349f07b8e7db2bbdfbe26e1be",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:15:51.105717+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.atlanticcouncil.org/blogs/energysource/"
+        },
+        {
+          "at": "2026-11-15T21:15:56.290724+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.atlanticcouncil.org/energysource/"
+        },
+        {
+          "at": "2026-11-15T21:16:01.382629+00:00",
+          "bytes_received": 343227,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "catalog",
+          "sha256": "a1f9a89f5e67a78c7e5fbd26ee770272d4d39d9c673812b5f9059947897da056",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/category/blogs/energysource/"
+        },
+        {
+          "at": "2026-11-15T21:16:06.557568+00:00",
+          "bytes_received": 770,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "discovery",
+          "sha256": "0e8a73b05befbe8c1d5b4938fdfec7fb16f3a49aefde8a9280055808efd312c7",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/comments/feed/"
+        },
+        {
+          "at": "2026-11-15T21:16:11.764867+00:00",
+          "bytes_received": 2845569,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "dd4d7a4bb8fec9a408591bdd49229b77b0bd7ab0b79964bb2bae53c1054e2c83",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/category/blogs/energysource/feed/"
+        }
+      ],
+      "route": "https://www.atlanticcouncil.org/category/blogs/energysource/feed/",
+      "source": "atlantic_council_energysource",
+      "url": "https://www.atlanticcouncil.org/blogs/energysource/"
+    },
+    "atlantic_council_ukrainealert": {
+      "checked_at": "2026-11-15T21:16:13.866186+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 21.161998115014285,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=245"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:16:17.126869+00:00",
+          "bytes_received": 472,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "afb57eacab89393c697bb97b4e546cdb0194ff2349f07b8e7db2bbdfbe26e1be",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:16:22.275413+00:00",
+          "bytes_received": 404359,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "f56e4499e069404634db60f5cdf7914751e05ef139cfebf3b7c91fbf9cd3b474",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/category/blogs/ukrainealert/"
+        },
+        {
+          "at": "2026-11-15T21:16:27.538388+00:00",
+          "bytes_received": 770,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "0e8a73b05befbe8c1d5b4938fdfec7fb16f3a49aefde8a9280055808efd312c7",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/comments/feed/"
+        },
+        {
+          "at": "2026-11-15T21:16:32.732655+00:00",
+          "bytes_received": 2824396,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "discovery",
+          "sha256": "eb3b14d40d29ccf4e89b2ebfac4ed1681dfdc5c6d52198cbf8e561e73f4703d1",
+          "status": 200,
+          "url": "https://www.atlanticcouncil.org/category/blogs/ukrainealert/feed/"
+        }
+      ],
+      "route": "https://www.atlanticcouncil.org/category/blogs/ukrainealert/feed/",
+      "source": "atlantic_council_ukrainealert",
+      "url": "https://www.atlanticcouncil.org/category/blogs/ukrainealert/"
+    },
+    "bank_underground": {
+      "checked_at": "2026-11-15T21:16:35.028666+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 10.553552561090328,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=141"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:16:35.106466+00:00",
+          "bytes_received": 173,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "989318d18a3794d4aa0c18a070c13b091592485f1d61a50ded29743884ae1a3c",
+          "status": 200,
+          "url": "https://bankunderground.co.uk/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:16:40.151023+00:00",
+          "bytes_received": 238819,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "2c50582679a11dd58527c4a733cb1a8083809638fd6504032213d9547b3eee31",
+          "status": 200,
+          "url": "https://bankunderground.co.uk/"
+        },
+        {
+          "at": "2026-11-15T21:16:45.317872+00:00",
+          "bytes_received": 226292,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "a1a186592c0ce3676e940be4c90ff99801663c2cdaab0d004235e0ccc6ffd1e8",
+          "status": 200,
+          "url": "https://bankunderground.co.uk/feed/"
+        }
+      ],
+      "route": "https://bankunderground.co.uk/feed/",
+      "source": "bank_underground",
+      "url": "https://bankunderground.co.uk/"
+    },
+    "banque_de_france_wp": {
+      "checked_at": "2026-11-15T21:16:45.582439+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 6.342293275985867,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=224"
+      ],
+      "reason": "public catalog; 224 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:16:45.630271+00:00",
+          "bytes_received": 196,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880",
+          "status": 404,
+          "url": "https://publications.banque-france.fr/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:16:51.088264+00:00",
+          "bytes_received": 133827,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "8e5f2a204b9c686e1bf838b552d06c4cef7cde1b60210e4d9441f80b49772da3",
+          "status": 200,
+          "url": "https://publications.banque-france.fr/en/liste-chronologique/working-papers"
+        }
+      ],
+      "route": null,
+      "source": "banque_de_france_wp",
+      "url": "https://publications.banque-france.fr/en/liste-chronologique/working-papers"
+    },
+    "bellingcat": {
+      "checked_at": "2026-11-15T21:16:51.924958+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 10.681738493032753,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=85"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:16:51.942177+00:00",
+          "bytes_received": 176,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "04a335df23a98c9d67943c8d832375f94f1f72e72d0d343022e2b9ee457eacae",
+          "status": 200,
+          "url": "https://www.bellingcat.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:16:57.371683+00:00",
+          "bytes_received": 86824,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "c69bba9ba1887d57185bafe75bbe1844e2d62e2876edd217cd36ab39fba7c86f",
+          "status": 200,
+          "url": "https://www.bellingcat.com/news/"
+        },
+        {
+          "at": "2026-11-15T21:17:02.497386+00:00",
+          "bytes_received": 3746,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "df42e70386941f472360ab023e1a8d9b31ff65ee00ca580dc0f926cc51f48c55",
+          "status": 200,
+          "url": "https://www.bellingcat.com/sitemap_index.xml"
+        }
+      ],
+      "route": "https://www.bellingcat.com/sitemap_index.xml",
+      "source": "bellingcat",
+      "url": "https://www.bellingcat.com/news/"
+    },
+    "bernstein_pw_insights": {
+      "checked_at": "2026-11-15T21:17:02.606831+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 14.308138545020483,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=66"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:17:03.379464+00:00",
+          "bytes_received": 96,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "0c3e8a65235df24ebe6a186fc34326425561e3b135ba95ce163966913fa8f255",
+          "status": 200,
+          "url": "https://www.bernstein.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:17:08.816442+00:00",
+          "bytes_received": 49157,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "03f6e11133630902978522b958bd542d08cb6c55654f8a7796262539e8203a52",
+          "status": 200,
+          "url": "https://www.bernstein.com/our-insights/wealth-management-advice.html"
+        },
+        {
+          "at": "2026-11-15T21:17:14.546291+00:00",
+          "bytes_received": 286859,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "93e5b6e5949037141a167b1c25bc5124429c8245e76b67965b43e0ee4aa7be1e",
+          "status": 200,
+          "url": "https://www.bernstein.com/sitemap.xml"
+        }
+      ],
+      "route": "https://www.bernstein.com/sitemap.xml",
+      "source": "bernstein_pw_insights",
+      "url": "https://www.bernstein.com/our-insights/wealth-management-advice.html"
+    },
+    "bis_quarterly_review": {
+      "checked_at": "2026-11-15T21:17:16.915159+00:00",
+      "classification": "url_moved",
+      "elapsed_seconds": 12.002989619970322,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "catalog redirects to a public page",
+      "requests": [
+        {
+          "at": "2026-11-15T21:17:17.014985+00:00",
+          "bytes_received": 2486,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "1b8d27c888985118a03b777cee6d51f16badb011bd4523514e01e09fcc7b98f4",
+          "status": 200,
+          "url": "https://www.bis.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:17:23.094803+00:00",
+          "bytes_received": 283,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "83e28e5f865a14f2166822374f7f24a40c48157a6132967fcc15887e44e5278a",
+          "status": 301,
+          "url": "https://www.bis.org/quarterlyreviews/index.htm"
+        },
+        {
+          "at": "2026-11-15T21:17:28.201895+00:00",
+          "bytes_received": 171259,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "80d11e77ad29f0eff709a489b6b9aef6a118b272441839148dad66de5aa6d330",
+          "status": 200,
+          "url": "https://www.bis.org/publications/qr"
+        }
+      ],
+      "route": "https://www.bis.org/publications/qr",
+      "source": "bis_quarterly_review",
+      "url": "https://www.bis.org/quarterlyreviews/index.htm"
+    },
+    "brookings_articles": {
+      "checked_at": "2026-11-15T21:17:28.918264+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 42.0063982399879,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:17:28.947336+00:00",
+          "bytes_received": 17520,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "977b027eb5d38d8782c6e41c8de546cdb946eac1e9c3370469d55f7ae8314369",
+          "status": 200,
+          "url": "https://www.brookings.edu/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:17:34.072441+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.brookings.edu/topic/global-economy/"
+        },
+        {
+          "at": "2026-11-15T21:17:39.583154+00:00",
+          "bytes_received": 778541,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "faea4866b26f362dd03ba905849318713b1bbc94cc158f8ba913d349bb8c9077",
+          "status": 200,
+          "url": "https://www.brookings.edu/topics/global-inequality/"
+        },
+        {
+          "at": "2026-11-15T21:17:44.699685+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "discovery",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 302,
+          "url": "https://www.brookings.edu/feed/"
+        },
+        {
+          "at": "2026-11-15T21:17:49.837992+00:00",
+          "bytes_received": 175150,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "discovery",
+          "sha256": "332a4881215a667896cb522c8f11c06f961c947bc737850365dc514c8f742b99",
+          "status": 200,
+          "url": "https://www.brookings.edu/"
+        },
+        {
+          "at": "2026-11-15T21:17:54.887973+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 302,
+          "url": "https://www.brookings.edu/comments/feed/"
+        },
+        {
+          "at": "2026-11-15T21:18:00.304207+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "07.txt",
+          "purpose": "discovery",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.brookings.edu/comments"
+        },
+        {
+          "at": "2026-11-15T21:18:05.702988+00:00",
+          "bytes_received": 164531,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "08.txt",
+          "purpose": "discovery",
+          "sha256": "7bd57ea89c6db8d160f87856aa9d8f6c5bb752f6bd64e4db1262ef5d39518010",
+          "status": 200,
+          "url": "https://www.brookings.edu/articles/comments-and-discussion/"
+        },
+        {
+          "at": "2026-11-15T21:18:10.841621+00:00",
+          "bytes_received": 14302,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "09.txt",
+          "purpose": "discovery",
+          "sha256": "c962c40ef5120f02939c4171d7f99dd3f1cc2f1b8bec5cc2e5c59921a3b301cc",
+          "status": 200,
+          "url": "https://www.brookings.edu/sitemap_index.xml"
+        }
+      ],
+      "route": "https://www.brookings.edu/sitemap_index.xml",
+      "source": "brookings_articles",
+      "url": "https://www.brookings.edu/topic/global-economy/"
+    },
+    "ceps_publications": {
+      "checked_at": "2026-11-15T21:18:10.925653+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 6.162351061939262,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=104"
+      ],
+      "reason": "public catalog; 104 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:18:11.025465+00:00",
+          "bytes_received": 660,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "cbccea422745cc0439c6704efd5856a5ec8e87aa8b096038abbcf242809398ef",
+          "status": 200,
+          "url": "https://www.ceps.eu/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:18:16.081292+00:00",
+          "bytes_received": 377541,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "3e192971b504fa33c64d9845292071ebf5d7397b1b701de4b1948f0e4b67a834",
+          "status": 200,
+          "url": "https://www.ceps.eu/ceps-publications/"
+        }
+      ],
+      "route": null,
+      "source": "ceps_publications",
+      "url": "https://www.ceps.eu/ceps-publications/"
+    },
+    "cfa_research_foundation": {
+      "checked_at": "2026-11-15T21:18:17.088231+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 20.661451396066695,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:18:17.110837+00:00",
+          "bytes_received": 210,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "04bc6ed47ae9c78ac0405b0c084b6664e5946ec930cc299e80bb574a91fabddd",
+          "status": 200,
+          "url": "https://www.cfainstitute.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:18:22.189807+00:00",
+          "bytes_received": 167,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f",
+          "status": 301,
+          "url": "https://www.cfainstitute.org/research/foundation"
+        },
+        {
+          "at": "2026-11-15T21:18:22.269904+00:00",
+          "bytes_received": 210,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "robots",
+          "sha256": "17db9ae2b15306393ba7feadba6511ec5cd050af1565f70c0a432d83238271fa",
+          "status": 200,
+          "url": "https://rpc.cfainstitute.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:18:27.362862+00:00",
+          "bytes_received": 567,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "catalog",
+          "sha256": "2ff466ce60dd4eb53dc32cfa26fa58903d340cb9ebd684277f2619daa86c768c",
+          "status": 301,
+          "url": "https://rpc.cfainstitute.org/research/foundation"
+        },
+        {
+          "at": "2026-11-15T21:18:32.448190+00:00",
+          "bytes_received": 93168,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "catalog",
+          "sha256": "490bdb4cf17a5cbf774ec8a4c88c504259c26bb74c3e258b23e90274d9949bf5",
+          "status": 200,
+          "url": "https://rpc.cfainstitute.org/research-foundation"
+        },
+        {
+          "at": "2026-11-15T21:18:37.574184+00:00",
+          "bytes_received": 1140,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "c5f94123152f62bc060b0fd6a40013ffa3bdb62c456e69a770d81c809fd8d70a",
+          "status": 200,
+          "url": "https://rpc.cfainstitute.org/sitemap.xml"
+        }
+      ],
+      "route": "https://rpc.cfainstitute.org/sitemap.xml",
+      "source": "cfa_research_foundation",
+      "url": "https://www.cfainstitute.org/research/foundation"
+    },
+    "cfr_economics": {
+      "checked_at": "2026-11-15T21:18:55.895250+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 21.162119967048056,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "bounded follow-up; prior requests included",
+        "catalog HTTP 200; application/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:18:37.773444+00:00",
+          "bytes_received": 2693,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "1f767dad9ec1eeca737df08ec2af44c2f9b3fd677be4889d346cc9c9bf7614f9",
+          "status": 200,
+          "url": "https://www.cfr.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:18:43.004984+00:00",
+          "bytes_received": 17,
+          "content_type": "",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "39a7e95bc5f45e64ff8c052887c52e48f40df13a8c51d8f97f913a390559e128",
+          "status": 308,
+          "url": "https://www.cfr.org/topic/economics"
+        },
+        {
+          "at": "2026-11-15T21:18:48.268323+00:00",
+          "bytes_received": 510473,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "1f36431b99880f6891dde22459a7650da97cea6b1de98d57225a290332079803",
+          "status": 200,
+          "url": "https://www.cfr.org/topics/economics"
+        },
+        {
+          "at": "2026-11-15T21:18:53.492103+00:00",
+          "bytes_received": 881047,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "discovery",
+          "sha256": "24fdc7aaac436e0f4c74e1e2041f28d7d5819c79c347f6bea68a946b9d8b4669",
+          "status": 200,
+          "url": "https://www.cfr.org/sitemap.xml"
+        },
+        {
+          "at": "2026-11-15T21:18:58.719311+00:00",
+          "bytes_received": 1427,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "catalog",
+          "sha256": "6407848796b39cde10063adfa99f8c5d1401d9d08eff0d51066d6985f1d43233",
+          "status": 200,
+          "url": "https://www.cfr.org/sitemap.xml?yyyy=2026&mm=11&dd=13"
+        }
+      ],
+      "route": "https://www.cfr.org/sitemap.xml?yyyy=2026&mm=11&dd=13",
+      "source": "cfr_economics",
+      "url": "https://www.cfr.org/sitemap.xml?yyyy=2026&mm=11&dd=13"
+    },
+    "danske_research": {
+      "checked_at": "2026-11-15T21:18:58.921411+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 35.591974900104105,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:18:58.949314+00:00",
+          "bytes_received": 142,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "f42fd01260e5e558e23db39fdc0ad2f11688fadc11baf2c73616466c21a3426e",
+          "status": 302,
+          "url": "https://research.danskebank.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:19:04.069281+00:00",
+          "bytes_received": 217,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "robots",
+          "sha256": "134123605ad951e9a324ffdd8e527943550771588cee7dfeea47d056614012d0",
+          "status": 200,
+          "url": "https://research.danskebank.com/research/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:19:09.187679+00:00",
+          "bytes_received": 132,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "9dcc779afea050ee9a5f7317a1f19b91157af75ed01e5014de411a1b9a09cdf6",
+          "status": 302,
+          "url": "https://research.danskebank.com/"
+        },
+        {
+          "at": "2026-11-15T21:19:14.287672+00:00",
+          "bytes_received": 4120,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "catalog",
+          "sha256": "40bcce99aac2828079dd7afd44c005b24cee5a13976bf1d500165053291c4dff",
+          "status": 200,
+          "url": "https://research.danskebank.com/research/"
+        },
+        {
+          "at": "2026-11-15T21:19:19.448269+00:00",
+          "bytes_received": 7980992,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "discovery",
+          "sha256": "4c487fb8e52cf8a77554aa4c172a08ad51ee6787dfcea2f08f3e0e8ed216b43f",
+          "status": 200,
+          "url": "https://research.danskebank.com/link/sitemap.xml"
+        }
+      ],
+      "route": "https://research.danskebank.com/link/sitemap.xml",
+      "source": "danske_research",
+      "url": "https://research.danskebank.com/"
+    },
+    "defense_news_europe": {
+      "checked_at": "2026-11-15T21:19:34.514659+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 10.242900455952622,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=97"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:19:34.535379+00:00",
+          "bytes_received": 177,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "78d01e27f0016f2dcaae2fc9fa3fd729da3f7e22461837de32e0ef4ce2ed8b19",
+          "status": 200,
+          "url": "https://www.defensenews.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:19:39.599757+00:00",
+          "bytes_received": 206488,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "832963006e492fb053482b75f06937e55d5076f2fed27eabc5e8dcc50ef1eb63",
+          "status": 200,
+          "url": "https://www.defensenews.com/global/europe/"
+        },
+        {
+          "at": "2026-11-15T21:19:44.660800+00:00",
+          "bytes_received": 5476,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "26cf73d360ff81906d70848d5b12ecbe495a1d1555440616e2d465e45e924570",
+          "status": 200,
+          "url": "https://www.defensenews.com/sitemap_index.xml"
+        }
+      ],
+      "route": "https://www.defensenews.com/sitemap_index.xml",
+      "source": "defense_news_europe",
+      "url": "https://www.defensenews.com/global/europe/"
+    },
+    "ebrd_chief_economist": {
+      "checked_at": "2026-11-15T21:19:44.757920+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 14.897863734979182,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=231"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:19:44.854772+00:00",
+          "bytes_received": 68,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "6ce671bf697a1fef59d2ab59c431532e38d85a40426ea7cd01eb3c35654d2ea1",
+          "status": 200,
+          "url": "https://www.ebrd.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:19:49.909245+00:00",
+          "bytes_received": 366291,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "20b84ac69e309f261aee4a1cd9385d4821e7c88a96e60f494f76fd9185dcffa4",
+          "status": 200,
+          "url": "https://www.ebrd.com/home/what-we-do/office-of-the-chief-economist.html"
+        },
+        {
+          "at": "2026-11-15T21:19:55.180428+00:00",
+          "bytes_received": 2553112,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "e5f12f4b2c322648ea854aa62d91f31d8abfb6f414ee8f83260b9cc6e8171b4c",
+          "status": 200,
+          "url": "https://www.ebrd.com/sitemap.xml"
+        }
+      ],
+      "route": "https://www.ebrd.com/sitemap.xml",
+      "source": "ebrd_chief_economist",
+      "url": "https://www.ebrd.com/home/what-we-do/office-of-the-chief-economist.html"
+    },
+    "epc_publications": {
+      "checked_at": "2026-11-15T21:19:59.657621+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 10.363041465054266,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=77"
+      ],
+      "reason": "public catalog; 77 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:19:59.689342+00:00",
+          "bytes_received": 111,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "3f159e864db868c5ee954dc56f631e3e1ce53dcd4cdcf9444f7f547a8b0e477e",
+          "status": 200,
+          "url": "https://www.epc.eu/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:20:04.765132+00:00",
+          "bytes_received": 201101,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "bd1e268a5c8506f0e5d86aadc67609d38c0245a64f15ddd625b1cd5c8e995cbc",
+          "status": 200,
+          "url": "https://www.epc.eu/publications/"
+        },
+        {
+          "at": "2026-11-15T21:20:09.853301+00:00",
+          "bytes_received": 1259,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "527edff9396234c2138e187fe035f05021a4074712905d3f926a4d21e323d377",
+          "status": 500,
+          "url": "https://www.epc.eu/sitemap.xml"
+        }
+      ],
+      "route": null,
+      "source": "epc_publications",
+      "url": "https://www.epc.eu/publications/"
+    },
+    "esma_news": {
+      "checked_at": "2026-11-15T21:20:10.020848+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 6.108628129935823,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=126"
+      ],
+      "reason": "public catalog; 126 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:20:10.067703+00:00",
+          "bytes_received": 2141,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e",
+          "status": 200,
+          "url": "https://www.esma.europa.eu/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:20:15.137357+00:00",
+          "bytes_received": 96649,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "5e9ce3bc4aa10fe113d164571734d78edca7d3189fea9ade0465205fad6db53d",
+          "status": 200,
+          "url": "https://www.esma.europa.eu/press-news/esma-news"
+        }
+      ],
+      "route": null,
+      "source": "esma_news",
+      "url": "https://www.esma.europa.eu/press-news/esma-news"
+    },
+    "federated_hermes_insights": {
+      "checked_at": "2026-11-15T21:20:16.129924+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 12.409058624994941,
+      "evidence": [
+        "catalog HTTP 200; text/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:20:16.208429+00:00",
+          "bytes_received": 125,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "ef51ace824263aa1cac67ffac5cd2d61f6a6c2d5faa5246897d1e5cc58998fb5",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:20:21.487634+00:00",
+          "bytes_received": 7329739,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "7f6fdf7876931944cda611b281bb5a2b8c34225d6f68d5f9123b9c94ef0bb1b8",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/sitemap.xml"
+        }
+      ],
+      "route": "https://www.federatedhermes.com/sitemap.xml",
+      "source": "federated_hermes_insights",
+      "url": "https://www.federatedhermes.com/sitemap.xml"
+    },
+    "fedny_liberty_street": {
+      "checked_at": "2026-11-15T21:20:28.539878+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 12.03311657300219,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=456"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:20:28.585781+00:00",
+          "bytes_received": 371,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "02fc496ae429958c1a988ae4bf3635c8b0f6b242dfdb869c35b2f66418f6e834",
+          "status": 200,
+          "url": "https://libertystreeteconomics.newyorkfed.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:20:33.637122+00:00",
+          "bytes_received": 167082,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "2e4b161eb0e3e51b62b58b46c09949ab900edb77e9a2e68cb6fcb7b89fd3485c",
+          "status": 200,
+          "url": "https://libertystreeteconomics.newyorkfed.org/"
+        },
+        {
+          "at": "2026-11-15T21:20:38.697337+00:00",
+          "bytes_received": 2947737,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "259d05aafacd76425adb8923465f8078147496bc2b02aa4a1473a8523652e498",
+          "status": 200,
+          "url": "https://libertystreeteconomics.newyorkfed.org/feed/"
+        }
+      ],
+      "route": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "source": "fedny_liberty_street",
+      "url": "https://libertystreeteconomics.newyorkfed.org/"
+    },
+    "fidelity_institutional_insights": {
+      "checked_at": "2026-11-15T21:20:40.573612+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 14.496813850011677,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=117"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:20:40.615709+00:00",
+          "bytes_received": 596,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "d3946feaa90b1325d2163a0ebcab8f09ccb3a8fa5920ba347ec5e95bbae540fe",
+          "status": 200,
+          "url": "https://institutional.fidelity.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:20:46.070438+00:00",
+          "bytes_received": 150132,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "45c4302096ae9c0880c16f089ceaf3c7164f1ad0ac9e2b9dbd0c5fbf61d82398",
+          "status": 200,
+          "url": "https://institutional.fidelity.com/advisors/insights"
+        },
+        {
+          "at": "2026-11-15T21:20:51.546755+00:00",
+          "bytes_received": 1787664,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "9c9a09d3ac5b95bac090e52923ef4e70fa74546872f50138b20743c79078be41",
+          "status": 200,
+          "url": "https://institutional.fidelity.com/app/contentSitemap.xml"
+        }
+      ],
+      "route": "https://institutional.fidelity.com/app/contentSitemap.xml",
+      "source": "fidelity_institutional_insights",
+      "url": "https://institutional.fidelity.com/advisors/insights"
+    },
+    "fpri_articles": {
+      "checked_at": "2026-11-15T21:20:55.127598+00:00",
+      "classification": "layout_changed",
+      "elapsed_seconds": 5.860449178959243,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=195"
+      ],
+      "reason": "public catalog; 195 eligible links; fixture review required",
+      "requests": [
+        {
+          "at": "2026-11-15T21:20:55.173340+00:00",
+          "bytes_received": 23,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "1a64ba72fb329dda8e1b4cada84d07776d28b86e3a4fc4df7e4d6688195b77bf",
+          "status": 200,
+          "url": "https://www.fpri.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:00.392217+00:00",
+          "bytes_received": 125789,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "4e4ca0f0de0c39d15089d07b6b6559a971c536f0339f73fcd3ced3de7e5afc31",
+          "status": 200,
+          "url": "https://www.fpri.org/article/"
+        }
+      ],
+      "route": null,
+      "source": "fpri_articles",
+      "url": "https://www.fpri.org/article/"
+    },
+    "freedom_broker_research": {
+      "checked_at": "2026-11-15T21:21:00.988280+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 12.039489691029303,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=96"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:21:01.004797+00:00",
+          "bytes_received": 104,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "1f01eb5dded931380b4b2407be518627af00f8e7dbca28d17b5e4659057f69bc",
+          "status": 200,
+          "url": "https://fbroker.kz/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:06.071584+00:00",
+          "bytes_received": 96694,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "bc0db459b9cbfb1a84f35b53f16a4f5975c4b3c4910a2440abda84b85d251aa1",
+          "status": 200,
+          "url": "https://fbroker.kz/analytics"
+        },
+        {
+          "at": "2026-11-15T21:21:11.886869+00:00",
+          "bytes_received": 437,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "b57f6f1084f627060f257af1e9252de9e6344d6bc43e1396b1c8c6544f28347a",
+          "status": 200,
+          "url": "https://fbroker.kz/sitemap.xml"
+        }
+      ],
+      "route": "https://fbroker.kz/sitemap.xml",
+      "source": "freedom_broker_research",
+      "url": "https://fbroker.kz/analytics"
+    },
+    "ft_lex": {
+      "checked_at": "2026-11-15T21:21:13.027925+00:00",
+      "classification": "bot_wall",
+      "elapsed_seconds": 5.234135978040285,
+      "evidence": [
+        "challenge=cloudflare; HTTP 403"
+      ],
+      "reason": "cloudflare challenge; stopped at first challenge",
+      "requests": [
+        {
+          "at": "2026-11-15T21:21:13.046620+00:00",
+          "bytes_received": 1597,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "86fc2abeb6ec5f26ff92352e7cec2ffa330c910ca295b4d524b5e007b690a31d",
+          "status": 200,
+          "url": "https://www.ft.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:18.100514+00:00",
+          "bytes_received": 270258,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": null,
+          "purpose": "catalog",
+          "sha256": "0c5f5e93bbe15e7fe744c1e66f54306310560967116c0797473309413a2006e8",
+          "status": 403,
+          "url": "https://www.ft.com/lex"
+        }
+      ],
+      "route": null,
+      "source": "ft_lex",
+      "url": "https://www.ft.com/lex"
+    },
+    "ft_opinion": {
+      "checked_at": "2026-11-15T21:21:18.262238+00:00",
+      "classification": "bot_wall",
+      "elapsed_seconds": 10.468685097061098,
+      "evidence": [
+        "challenge=cloudflare; HTTP 403"
+      ],
+      "reason": "cloudflare challenge; stopped at first challenge",
+      "requests": [
+        {
+          "at": "2026-11-15T21:21:23.263999+00:00",
+          "bytes_received": 1597,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "86fc2abeb6ec5f26ff92352e7cec2ffa330c910ca295b4d524b5e007b690a31d",
+          "status": 200,
+          "url": "https://www.ft.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:28.500439+00:00",
+          "bytes_received": 270291,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": null,
+          "purpose": "catalog",
+          "sha256": "6ef1bd819950c8cb7bd7da3dcc563f787b9ec5474055561729e8a6f9b12374f7",
+          "status": 403,
+          "url": "https://www.ft.com/opinion"
+        }
+      ],
+      "route": null,
+      "source": "ft_opinion",
+      "url": "https://www.ft.com/opinion"
+    },
+    "heisenberg_report": {
+      "checked_at": "2026-11-15T21:21:28.731077+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 12.162452825927176,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=109"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:21:28.747424+00:00",
+          "bytes_received": 1248,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b",
+          "status": 200,
+          "url": "https://heisenbergreport.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:34.142117+00:00",
+          "bytes_received": 235434,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "92eee3114ea54a640492f69739aff79ce393810b1174cd7ca5560fedb23ad850",
+          "status": 200,
+          "url": "https://heisenbergreport.com/"
+        },
+        {
+          "at": "2026-11-15T21:21:40.301877+00:00",
+          "bytes_received": 12100,
+          "content_type": "application/rss+xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "74df62e27a32a9c0f104071124f934d09442b766e5001d034a7c3bd995b3f112",
+          "status": 200,
+          "url": "https://heisenbergreport.com/feed/"
+        }
+      ],
+      "route": "https://heisenbergreport.com/feed/",
+      "source": "heisenberg_report",
+      "url": "https://heisenbergreport.com/"
+    },
+    "hermes_investment_insights": {
+      "checked_at": "2026-11-15T21:22:07.157487+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 31.90986852394417,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "bounded follow-up; prior requests included",
+        "catalog HTTP 200; text/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:21:40.934899+00:00",
+          "bytes_received": 125,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "ef51ace824263aa1cac67ffac5cd2d61f6a6c2d5faa5246897d1e5cc58998fb5",
+          "status": 200,
+          "url": "https://www.hermes-investment.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:46.031190+00:00",
+          "bytes_received": 0,
+          "content_type": "",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.hermes-investment.com/uk/en/intermediary/insights/"
+        },
+        {
+          "at": "2026-11-15T21:21:51.242079+00:00",
+          "bytes_received": 0,
+          "content_type": "",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.hermes-investment.com/uk/en/intermediary/insights"
+        },
+        {
+          "at": "2026-11-15T21:21:51.428599+00:00",
+          "bytes_received": 125,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "robots",
+          "sha256": "ef51ace824263aa1cac67ffac5cd2d61f6a6c2d5faa5246897d1e5cc58998fb5",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:21:56.481652+00:00",
+          "bytes_received": 0,
+          "content_type": "",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.federatedhermes.com/uk/en/intermediary/insights"
+        },
+        {
+          "at": "2026-11-15T21:22:01.671562+00:00",
+          "bytes_received": 109617,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "catalog",
+          "sha256": "5ea9770aaf4e64eca92b78374e4fdd76e83388a379965c05d2ac2534b438e606",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/en-gb/insights"
+        },
+        {
+          "at": "2026-11-15T21:22:06.915085+00:00",
+          "bytes_received": 3216,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "07.txt",
+          "purpose": "discovery",
+          "sha256": "1344cf5dce30549fa6c13a7477bd189eb898d09c26756722bcbddb6369b67e0e",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/sitemapindex.xml"
+        },
+        {
+          "at": "2026-11-15T21:22:12.150587+00:00",
+          "bytes_received": 388624,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "08.txt",
+          "purpose": "catalog",
+          "sha256": "168dbf6c7b73798b693249db3dceb391596f4da6b409ebd16ce04f9302714b8a",
+          "status": 200,
+          "url": "https://www.federatedhermes.com/en-gb/sitemap.xml"
+        }
+      ],
+      "route": "https://www.federatedhermes.com/en-gb/sitemap.xml",
+      "source": "hermes_investment_insights",
+      "url": "https://www.federatedhermes.com/en-gb/sitemap.xml"
+    },
+    "imf_publications": {
+      "checked_at": "2026-11-15T21:22:12.803879+00:00",
+      "classification": "bot_wall",
+      "elapsed_seconds": 5.364438446005806,
+      "evidence": [
+        "challenge=akamai; HTTP 403"
+      ],
+      "reason": "akamai challenge; stopped at first challenge",
+      "requests": [
+        {
+          "at": "2026-11-15T21:22:12.846976+00:00",
+          "bytes_received": 450,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "c58f6dd5fdc0471b883844e048cb91cd3f9d9aa200861d8a883f9d3e2c164bbe",
+          "status": 200,
+          "url": "https://www.imf.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:22:18.066885+00:00",
+          "bytes_received": 534,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": null,
+          "purpose": "catalog",
+          "sha256": "321a81c0c1549f1bfed2973eb1a54800a06362ccb509f3b510c2ef66edb65724",
+          "status": 403,
+          "url": "https://www.imf.org/en/Publications"
+        }
+      ],
+      "route": null,
+      "source": "imf_publications",
+      "url": "https://www.imf.org/en/Publications"
+    },
+    "impax_insights": {
+      "checked_at": "2026-11-15T21:22:40.321391+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 27.671249120030552,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "bounded follow-up; prior requests included",
+        "catalog HTTP 200; text/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:22:18.205432+00:00",
+          "bytes_received": 458,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "f74b7d5a9ac4ca7b499ff8d93b93aba246b41dd0774fd097c3df88704b255005",
+          "status": 200,
+          "url": "https://www.impaxam.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:22:23.525384+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.impaxam.com/insights/"
+        },
+        {
+          "at": "2026-11-15T21:22:28.791877+00:00",
+          "bytes_received": 0,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 301,
+          "url": "https://www.impaxam.com/impax-funds-us/insights-news/insights"
+        },
+        {
+          "at": "2026-11-15T21:22:29.111818+00:00",
+          "bytes_received": 458,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "robots",
+          "sha256": "f74b7d5a9ac4ca7b499ff8d93b93aba246b41dd0774fd097c3df88704b255005",
+          "status": 200,
+          "url": "https://impaxam.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:22:34.396600+00:00",
+          "bytes_received": 103802,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "catalog",
+          "sha256": "bf0dfe0d7a42f29c207be25c634e66090fbea8b91ff0f2b8e91ba35d3d6a5de2",
+          "status": 200,
+          "url": "https://impaxam.com/impax-funds-us/insights-news/insights/"
+        },
+        {
+          "at": "2026-11-15T21:22:39.933829+00:00",
+          "bytes_received": 1776,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "1322842d3d5473df4a97c3ca695b717c44c3f73feef4c7a3113b370fe45728e2",
+          "status": 200,
+          "url": "https://impaxam.com/sitemap_index.xml"
+        },
+        {
+          "at": "2026-11-15T21:22:45.321780+00:00",
+          "bytes_received": 2809,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "07.txt",
+          "purpose": "catalog",
+          "sha256": "1c71bb18115e054628855fb5104c76dd19a96ec83dc6dc6aab837f11891a21c3",
+          "status": 200,
+          "url": "https://impaxam.com/thought_leadership-sitemap.xml"
+        }
+      ],
+      "route": "https://impaxam.com/thought_leadership-sitemap.xml",
+      "source": "impax_insights",
+      "url": "https://impaxam.com/thought_leadership-sitemap.xml"
+    },
+    "invesco_emea": {
+      "checked_at": "2026-11-15T21:22:45.839985+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 10.446481494000182,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=104"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:22:45.871914+00:00",
+          "bytes_received": 4665,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "d06a22a8f887a5495db71f7b31429942493f8d46f044f471bb4c3e79ec76907a",
+          "status": 200,
+          "url": "https://www.invesco.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:22:50.933094+00:00",
+          "bytes_received": 486634,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "939a9fb80fd467a983245aa2806b8c2dd7b4ca7e69d96902a462a65513c8f069",
+          "status": 200,
+          "url": "https://www.invesco.com/emea/en/insights.html"
+        },
+        {
+          "at": "2026-11-15T21:22:56.116695+00:00",
+          "bytes_received": 356851,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "6027c08cbc5cb1ff502d05d1e507edc4cefb134c1f77f344e9cddf09c2fd5244",
+          "status": 200,
+          "url": "https://www.invesco.com/ae/en/sitemap.xml"
+        }
+      ],
+      "route": "https://www.invesco.com/ae/en/sitemap.xml",
+      "source": "invesco_emea",
+      "url": "https://www.invesco.com/emea/en/insights.html"
+    },
+    "isw_research": {
+      "checked_at": "2026-11-15T21:23:06.765144+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 16.790773283923045,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=82",
+        "bounded follow-up; prior requests included",
+        "catalog HTTP 200; text/xml"
+      ],
+      "reason": "verified public discovery representation",
+      "requests": [
+        {
+          "at": "2026-11-15T21:22:56.302463+00:00",
+          "bytes_received": 1071,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "7cbaefbb6b1f8f1ef8ad14ebb92a38269e49224953acd7e7970d817a1e9c7ed0",
+          "status": 200,
+          "url": "https://understandingwar.org/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:23:01.375675+00:00",
+          "bytes_received": 374032,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "246a68f40035b5d704d507eb9dbeb851e7d91fa91e7fe8f9415f2a3047c7a143",
+          "status": 200,
+          "url": "https://understandingwar.org/research/"
+        },
+        {
+          "at": "2026-11-15T21:23:06.570608+00:00",
+          "bytes_received": 4565,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "16e3c494ba1b86da9d206c448920be04956d07d972334e5a5e5d1ba589f75e9f",
+          "status": 200,
+          "url": "https://understandingwar.org/sitemap_index.xml"
+        },
+        {
+          "at": "2026-11-15T21:23:11.766388+00:00",
+          "bytes_received": 1244963,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "catalog",
+          "sha256": "a8050276aa09e11b01afbaf2eb9e61bdb10a4ecb38918b844543997791d4bacf",
+          "status": 200,
+          "url": "https://understandingwar.org/post-sitemap.xml"
+        }
+      ],
+      "route": "https://understandingwar.org/post-sitemap.xml",
+      "source": "isw_research",
+      "url": "https://understandingwar.org/post-sitemap.xml"
+    },
+    "kiel_publications": {
+      "checked_at": "2026-11-15T21:23:13.077755+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 16.463913533021696,
+      "evidence": [
+        "catalog HTTP 200; text/html"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:23:13.107193+00:00",
+          "bytes_received": 286,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "9780f5853072cb03768276e91b3f8e970e5b5f41c0edd6c99d014e6390f91937",
+          "status": 301,
+          "url": "https://www.ifw-kiel.de/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:23:13.215801+00:00",
+          "bytes_received": 221,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "robots",
+          "sha256": "ed944521a323674dbd60900a2e12ff46adca29c6bfd20f167e56ce6347b5d2f6",
+          "status": 200,
+          "url": "https://www.kielinstitut.de/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:23:18.195988+00:00",
+          "bytes_received": 276,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "catalog",
+          "sha256": "422b982253ec545c068171f6bb0dd85ce749a17a4ac09aead6f4f6cb5a71f826",
+          "status": 301,
+          "url": "https://www.ifw-kiel.de/"
+        },
+        {
+          "at": "2026-11-15T21:23:18.441639+00:00",
+          "bytes_received": 221,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "04.txt",
+          "purpose": "robots",
+          "sha256": "ed944521a323674dbd60900a2e12ff46adca29c6bfd20f167e56ce6347b5d2f6",
+          "status": 200,
+          "url": "https://www.kielinstitut.de/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:23:23.678157+00:00",
+          "bytes_received": 229258,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "05.txt",
+          "purpose": "catalog",
+          "sha256": "ac439edbf5090eb16e35542ba5dac9f7fbb0e178f3e16261bfb3519d6ec8bc15",
+          "status": 200,
+          "url": "https://www.kielinstitut.de/"
+        },
+        {
+          "at": "2026-11-15T21:23:28.961744+00:00",
+          "bytes_received": 366763,
+          "content_type": "application/xml",
+          "error": null,
+          "fixture": "06.txt",
+          "purpose": "discovery",
+          "sha256": "63f32a8d1b90ae388bffb6f0364d7a8539f6e1b140049f7912d3672e5ee243b0",
+          "status": 200,
+          "url": "https://www.kielinstitut.de/sitemap.xml"
+        }
+      ],
+      "route": "https://www.kielinstitut.de/sitemap.xml",
+      "source": "kiel_publications",
+      "url": "https://www.ifw-kiel.de/"
+    },
+    "nuveen_insights": {
+      "checked_at": "2026-11-15T21:23:29.541856+00:00",
+      "classification": "feed_or_sitemap_available",
+      "elapsed_seconds": 12.516152499010786,
+      "evidence": [
+        "catalog HTTP 200; text/html",
+        "eligible_links=154"
+      ],
+      "reason": "verified public discovery representation; review scope before applying",
+      "requests": [
+        {
+          "at": "2026-11-15T21:23:29.588879+00:00",
+          "bytes_received": 895,
+          "content_type": "text/plain",
+          "error": null,
+          "fixture": "01.txt",
+          "purpose": "robots",
+          "sha256": "5c98c661d713f058da68cf6178d0fe4a2fb7f273080b2bc2780f02e8bac1df51",
+          "status": 200,
+          "url": "https://www.nuveen.com/robots.txt"
+        },
+        {
+          "at": "2026-11-15T21:23:34.825215+00:00",
+          "bytes_received": 542056,
+          "content_type": "text/html",
+          "error": null,
+          "fixture": "02.txt",
+          "purpose": "catalog",
+          "sha256": "0ee8e127b6e8e372931fb7f5461d6a9f570bb9576a5eb5f8045efda32a7ca1ac",
+          "status": 200,
+          "url": "https://www.nuveen.com/en-us/insights"
+        },
+        {
+          "at": "2026-11-15T21:23:41.207933+00:00",
+          "bytes_received": 308196,
+          "content_type": "text/xml",
+          "error": null,
+          "fixture": "03.txt",
+          "purpose": "discovery",
+          "sha256": "5aa91d730efed92d1887c54668cfb962236f2c840a906b202816281e01b09daf",
+          "status": 200,
+          "url": "https://www.nuveen.com/en-us/sitemap.xml"
+        }
+      ],
+      "route": "https://www.nuveen.com/en-us/sitemap.xml",
+      "source": "nuveen_insights",
+      "url": "https://www.nuveen.com/en-us/insights"
+    }
+  },
+  "ruling": "Owner ruling 2026-11-15 (~21:00Z): historical pacing not waived; re-probe only the 34 sources across 32 hosts whose generation-1 receipts contain the 36 sub-5s intervals, using repaired PoliteClient spacing (>=5s from response completion), robots.txt, <=10 requests per source per generation, and stop-at-first-challenge.",
+  "superseded_receipts": {
+    "aew_research": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:14:49.228615+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:25:11.654936+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.aew.com",
+          "next_at": "2026-11-15T10:25:16.739626+00:00",
+          "next_request_index": 1,
+          "next_source": "aew_research",
+          "previous_at": "2026-11-15T10:25:11.739685+00:00",
+          "previous_request_index": 0,
+          "previous_source": "aew_research",
+          "seconds": 4.999941
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:14:49.228615+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "aqr_research": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "disabled",
+      "new_generation_checked_at": "2026-11-15T21:14:56.831231+00:00",
+      "new_generation_classification": "dead",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:26:11.289103+00:00",
+      "original_classification": "dead",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.aqr.com",
+          "next_at": "2026-11-15T10:26:17.224821+00:00",
+          "next_request_index": 1,
+          "next_source": "aqr_research",
+          "previous_at": "2026-11-15T10:26:12.224836+00:00",
+          "previous_request_index": 0,
+          "previous_source": "aqr_research",
+          "seconds": 4.999985
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:14:56.831231+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "aspi_strategist": {
+      "budget_justification": "8 requests <= 10 budget (robots.txt + catalogue/redirect hops + sitemap discovery + 1 bounded child-sitemap follow-up reusing recorded robots policy).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:15:38.150530+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 8,
+      "original_checked_at": "2026-11-15T11:17:29.460863+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 8,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.aspistrategist.org.au",
+          "next_at": "2026-11-15T10:26:45.739749+00:00",
+          "next_request_index": 4,
+          "next_source": "aspi_strategist",
+          "previous_at": "2026-11-15T10:26:40.739863+00:00",
+          "previous_request_index": 3,
+          "previous_source": "aspi_strategist",
+          "seconds": 4.999886
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:15:38.150530+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "atlantic_council_energysource": {
+      "budget_justification": "6 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:15:46.013240+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 6,
+      "original_checked_at": "2026-11-15T10:26:57.683355+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 6,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.atlanticcouncil.org",
+          "next_at": "2026-11-15T10:27:22.755698+00:00",
+          "next_request_index": 5,
+          "next_source": "atlantic_council_energysource",
+          "previous_at": "2026-11-15T10:27:17.755837+00:00",
+          "previous_request_index": 4,
+          "previous_source": "atlantic_council_energysource",
+          "seconds": 4.999861
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:15:46.013240+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "atlantic_council_ukrainealert": {
+      "budget_justification": "4 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:16:13.866186+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 4,
+      "original_checked_at": "2026-11-15T10:28:07.347411+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 4,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.atlanticcouncil.org",
+          "next_at": "2026-11-15T10:28:18.786568+00:00",
+          "next_request_index": 2,
+          "next_source": "atlantic_council_ukrainealert",
+          "previous_at": "2026-11-15T10:28:13.786581+00:00",
+          "previous_request_index": 1,
+          "previous_source": "atlantic_council_ukrainealert",
+          "seconds": 4.999987
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:16:13.866186+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "bank_underground": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:16:35.028666+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:29:17.482160+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "bankunderground.co.uk",
+          "next_at": "2026-11-15T10:29:27.603564+00:00",
+          "next_request_index": 2,
+          "next_source": "bank_underground",
+          "previous_at": "2026-11-15T10:29:22.603602+00:00",
+          "previous_request_index": 1,
+          "previous_source": "bank_underground",
+          "seconds": 4.999962
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:16:35.028666+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "banque_de_france_wp": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:16:45.582439+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:29:28.291861+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "publications.banque-france.fr",
+          "next_at": "2026-11-15T10:29:33.325016+00:00",
+          "next_request_index": 1,
+          "next_source": "banque_de_france_wp",
+          "previous_at": "2026-11-15T10:29:28.325040+00:00",
+          "previous_request_index": 0,
+          "previous_source": "banque_de_france_wp",
+          "seconds": 4.999976
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:16:45.582439+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "bellingcat": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:16:51.924958+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:30:08.370707+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.bellingcat.com",
+          "next_at": "2026-11-15T10:30:18.465808+00:00",
+          "next_request_index": 2,
+          "next_source": "bellingcat",
+          "previous_at": "2026-11-15T10:30:13.465870+00:00",
+          "previous_request_index": 1,
+          "previous_source": "bellingcat",
+          "seconds": 4.999938
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:16:51.924958+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "bernstein_pw_insights": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:17:02.606831+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:30:30.460696+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.bernstein.com",
+          "next_at": "2026-11-15T10:30:38.091777+00:00",
+          "next_request_index": 1,
+          "next_source": "bernstein_pw_insights",
+          "previous_at": "2026-11-15T10:30:33.091914+00:00",
+          "previous_request_index": 0,
+          "previous_source": "bernstein_pw_insights",
+          "seconds": 4.999863
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:17:02.606831+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "bis_quarterly_review": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:17:16.915159+00:00",
+      "new_generation_classification": "url_moved",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:31:01.423591+00:00",
+      "original_classification": "url_moved",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.bis.org",
+          "next_at": "2026-11-15T10:31:11.434695+00:00",
+          "next_request_index": 2,
+          "next_source": "bis_quarterly_review",
+          "previous_at": "2026-11-15T10:31:06.434827+00:00",
+          "previous_request_index": 1,
+          "previous_source": "bis_quarterly_review",
+          "seconds": 4.999868
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:17:16.915159+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "brookings_articles": {
+      "budget_justification": "9 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:17:28.918264+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 9,
+      "original_checked_at": "2026-11-15T10:32:49.848007+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 9,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.brookings.edu",
+          "next_at": "2026-11-15T10:32:59.854747+00:00",
+          "next_request_index": 2,
+          "next_source": "brookings_articles",
+          "previous_at": "2026-11-15T10:32:54.943152+00:00",
+          "previous_request_index": 1,
+          "previous_source": "brookings_articles",
+          "seconds": 4.911595
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:17:28.918264+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "ceps_publications": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:18:10.925653+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:35:12.937718+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.ceps.eu",
+          "next_at": "2026-11-15T10:35:17.954597+00:00",
+          "next_request_index": 1,
+          "next_source": "ceps_publications",
+          "previous_at": "2026-11-15T10:35:12.954684+00:00",
+          "previous_request_index": 0,
+          "previous_source": "ceps_publications",
+          "seconds": 4.999913
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:18:10.925653+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "cfa_research_foundation": {
+      "budget_justification": "6 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:18:17.088231+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 6,
+      "original_checked_at": "2026-11-15T10:35:21.020002+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 6,
+      "original_sub_5s_findings": [
+        {
+          "host": "rpc.cfainstitute.org",
+          "next_at": "2026-11-15T10:35:31.103838+00:00",
+          "next_request_index": 3,
+          "next_source": "cfa_research_foundation",
+          "previous_at": "2026-11-15T10:35:26.104044+00:00",
+          "previous_request_index": 2,
+          "previous_source": "cfa_research_foundation",
+          "seconds": 4.999794
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:18:17.088231+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "cfr_economics": {
+      "budget_justification": "5 requests <= 10 budget (robots.txt + catalogue/redirect hops + sitemap discovery + 1 bounded child-sitemap follow-up reusing recorded robots policy).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:18:55.895250+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 5,
+      "original_checked_at": "2026-11-15T11:17:36.427041+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 5,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.cfr.org",
+          "next_at": "2026-11-15T10:35:48.287622+00:00",
+          "next_request_index": 2,
+          "next_source": "cfr_economics",
+          "previous_at": "2026-11-15T10:35:43.287824+00:00",
+          "previous_request_index": 1,
+          "previous_source": "cfr_economics",
+          "seconds": 4.999798
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:18:55.895250+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "danske_research": {
+      "budget_justification": "5 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:18:58.921411+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 5,
+      "original_checked_at": "2026-11-15T10:37:30.484577+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 5,
+      "original_sub_5s_findings": [
+        {
+          "host": "research.danskebank.com",
+          "next_at": "2026-11-15T10:37:35.508427+00:00",
+          "next_request_index": 1,
+          "next_source": "danske_research",
+          "previous_at": "2026-11-15T10:37:30.508646+00:00",
+          "previous_request_index": 0,
+          "previous_source": "danske_research",
+          "seconds": 4.999781
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:18:58.921411+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "defense_news_europe": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:19:34.514659+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:38:12.691224+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.defensenews.com",
+          "next_at": "2026-11-15T10:38:22.795062+00:00",
+          "next_request_index": 2,
+          "next_source": "defense_news_europe",
+          "previous_at": "2026-11-15T10:38:17.795077+00:00",
+          "previous_request_index": 1,
+          "previous_source": "defense_news_europe",
+          "seconds": 4.999985
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:19:34.514659+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "ebrd_chief_economist": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:19:44.757920+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:39:10.766375+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.ebrd.com",
+          "next_at": "2026-11-15T10:39:20.832184+00:00",
+          "next_request_index": 2,
+          "next_source": "ebrd_chief_economist",
+          "previous_at": "2026-11-15T10:39:15.832189+00:00",
+          "previous_request_index": 1,
+          "previous_source": "ebrd_chief_economist",
+          "seconds": 4.999995
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:19:44.757920+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "epc_publications": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:19:59.657621+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:40:41.680688+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.epc.eu",
+          "next_at": "2026-11-15T10:40:46.702411+00:00",
+          "next_request_index": 1,
+          "next_source": "epc_publications",
+          "previous_at": "2026-11-15T10:40:41.702441+00:00",
+          "previous_request_index": 0,
+          "previous_source": "epc_publications",
+          "seconds": 4.99997
+        },
+        {
+          "host": "www.epc.eu",
+          "next_at": "2026-11-15T10:40:51.702232+00:00",
+          "next_request_index": 2,
+          "next_source": "epc_publications",
+          "previous_at": "2026-11-15T10:40:46.702411+00:00",
+          "previous_request_index": 1,
+          "previous_source": "epc_publications",
+          "seconds": 4.999821
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:19:59.657621+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "esma_news": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:20:10.020848+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:40:52.204082+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.esma.europa.eu",
+          "next_at": "2026-11-15T10:40:57.219606+00:00",
+          "next_request_index": 1,
+          "next_source": "esma_news",
+          "previous_at": "2026-11-15T10:40:52.219713+00:00",
+          "previous_request_index": 0,
+          "previous_source": "esma_news",
+          "seconds": 4.999893
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:20:10.020848+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "federated_hermes_insights": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:20:16.129924+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:41:06.633261+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.federatedhermes.com",
+          "next_at": "2026-11-15T10:41:11.689616+00:00",
+          "next_request_index": 1,
+          "next_source": "federated_hermes_insights",
+          "previous_at": "2026-11-15T10:41:06.689877+00:00",
+          "previous_request_index": 0,
+          "previous_source": "federated_hermes_insights",
+          "seconds": 4.999739
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:20:16.129924+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "fedny_liberty_street": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:20:28.539878+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:41:22.782903+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "libertystreeteconomics.newyorkfed.org",
+          "next_at": "2026-11-15T10:41:32.916280+00:00",
+          "next_request_index": 2,
+          "next_source": "fedny_liberty_street",
+          "previous_at": "2026-11-15T10:41:27.916518+00:00",
+          "previous_request_index": 1,
+          "previous_source": "fedny_liberty_street",
+          "seconds": 4.999762
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:20:28.539878+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "fidelity_institutional_insights": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:20:40.573612+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:41:36.269008+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "institutional.fidelity.com",
+          "next_at": "2026-11-15T10:41:41.561398+00:00",
+          "next_request_index": 1,
+          "next_source": "fidelity_institutional_insights",
+          "previous_at": "2026-11-15T10:41:36.561524+00:00",
+          "previous_request_index": 0,
+          "previous_source": "fidelity_institutional_insights",
+          "seconds": 4.999874
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:20:40.573612+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "fpri_articles": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:20:55.127598+00:00",
+      "new_generation_classification": "layout_changed",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:42:19.942123+00:00",
+      "original_classification": "layout_changed",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.fpri.org",
+          "next_at": "2026-11-15T10:42:25.088310+00:00",
+          "next_request_index": 1,
+          "next_source": "fpri_articles",
+          "previous_at": "2026-11-15T10:42:20.088423+00:00",
+          "previous_request_index": 0,
+          "previous_source": "fpri_articles",
+          "seconds": 4.999887
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:20:55.127598+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "freedom_broker_research": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:21:00.988280+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:42:47.843452+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "fbroker.kz",
+          "next_at": "2026-11-15T10:42:57.875872+00:00",
+          "next_request_index": 2,
+          "next_source": "freedom_broker_research",
+          "previous_at": "2026-11-15T10:42:52.876132+00:00",
+          "previous_request_index": 1,
+          "previous_source": "freedom_broker_research",
+          "seconds": 4.99974
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:21:00.988280+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "ft_lex": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "disabled",
+      "new_generation_checked_at": "2026-11-15T21:21:13.027925+00:00",
+      "new_generation_classification": "bot_wall",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:43:15.605909+00:00",
+      "original_classification": "bot_wall",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.ft.com",
+          "next_at": "2026-11-15T10:43:25.024229+00:00",
+          "next_request_index": 1,
+          "next_source": "ft_lex",
+          "previous_at": "2026-11-15T10:43:20.024507+00:00",
+          "previous_request_index": 0,
+          "previous_source": "ft_lex",
+          "seconds": 4.999722
+        },
+        {
+          "host": "www.ft.com",
+          "next_at": "2026-11-15T10:43:30.023978+00:00",
+          "next_request_index": 0,
+          "next_source": "ft_opinion",
+          "previous_at": "2026-11-15T10:43:25.024229+00:00",
+          "previous_request_index": 1,
+          "previous_source": "ft_lex",
+          "seconds": 4.999749
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:21:13.027925+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "ft_opinion": {
+      "budget_justification": "2 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "disabled",
+      "new_generation_checked_at": "2026-11-15T21:21:18.262238+00:00",
+      "new_generation_classification": "bot_wall",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:43:25.532221+00:00",
+      "original_classification": "bot_wall",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.ft.com",
+          "next_at": "2026-11-15T10:43:30.023978+00:00",
+          "next_request_index": 0,
+          "next_source": "ft_opinion",
+          "previous_at": "2026-11-15T10:43:25.024229+00:00",
+          "previous_request_index": 1,
+          "previous_source": "ft_lex",
+          "seconds": 4.999749
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:21:18.262238+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "heisenberg_report": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:21:28.731077+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:44:24.903293+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "heisenbergreport.com",
+          "next_at": "2026-11-15T10:44:34.974291+00:00",
+          "next_request_index": 2,
+          "next_source": "heisenberg_report",
+          "previous_at": "2026-11-15T10:44:29.974414+00:00",
+          "previous_request_index": 1,
+          "previous_source": "heisenberg_report",
+          "seconds": 4.999877
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:21:28.731077+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "hermes_investment_insights": {
+      "budget_justification": "8 requests <= 10 budget (robots.txt + catalogue/redirect hops + sitemap discovery + 1 bounded child-sitemap follow-up reusing recorded robots policy).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:22:07.157487+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 8,
+      "original_checked_at": "2026-11-15T10:51:42.865758+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 10,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.hermes-investment.com",
+          "next_at": "2026-11-15T10:20:57.691434+00:00",
+          "next_request_index": 2,
+          "next_source": "hermes_investment_insights",
+          "previous_at": "2026-11-15T10:20:52.691486+00:00",
+          "previous_request_index": 1,
+          "previous_source": "hermes_investment_insights",
+          "seconds": 4.999948
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:22:07.157487+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "imf_publications": {
+      "budget_justification": "2 requests (robots.txt + initial public IMF Publications catalogue on www.imf.org, stopping at first Akamai HTTP 403 challenge; registered elibrary.imf.org URL remains unprobed).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:22:12.803879+00:00",
+      "new_generation_classification": "bot_wall",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 2,
+      "original_checked_at": "2026-11-15T10:21:14.104289+00:00",
+      "original_classification": "bot_wall",
+      "original_requests": 2,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.imf.org",
+          "next_at": "2026-11-15T10:21:19.144474+00:00",
+          "next_request_index": 1,
+          "next_source": "imf_publications",
+          "previous_at": "2026-11-15T10:21:14.144490+00:00",
+          "previous_request_index": 0,
+          "previous_source": "imf_publications",
+          "seconds": 4.999984
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:22:12.803879+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "impax_insights": {
+      "budget_justification": "7 requests <= 10 budget (robots.txt + catalogue/redirect hops + sitemap discovery + 1 bounded child-sitemap follow-up reusing recorded robots policy).",
+      "catalogue_status": "needs-owner",
+      "new_generation_checked_at": "2026-11-15T21:22:40.321391+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 7,
+      "original_checked_at": "2026-11-15T11:17:37.304283+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 8,
+      "original_sub_5s_findings": [
+        {
+          "host": "impaxam.com",
+          "next_at": "2026-11-15T10:45:46.520045+00:00",
+          "next_request_index": 4,
+          "next_source": "impax_insights",
+          "previous_at": "2026-11-15T10:45:41.520307+00:00",
+          "previous_request_index": 3,
+          "previous_source": "impax_insights",
+          "seconds": 4.999738
+        },
+        {
+          "host": "impaxam.com",
+          "next_at": "2026-11-15T10:45:56.525826+00:00",
+          "next_request_index": 6,
+          "next_source": "impax_insights",
+          "previous_at": "2026-11-15T10:45:51.525994+00:00",
+          "previous_request_index": 5,
+          "previous_source": "impax_insights",
+          "seconds": 4.999832
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:22:40.321391+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "invesco_emea": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:22:45.839985+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:46:24.041049+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 3,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.invesco.com",
+          "next_at": "2026-11-15T10:46:34.079758+00:00",
+          "next_request_index": 2,
+          "next_source": "invesco_emea",
+          "previous_at": "2026-11-15T10:46:29.079771+00:00",
+          "previous_request_index": 1,
+          "previous_source": "invesco_emea",
+          "seconds": 4.999987
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:22:45.839985+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "isw_research": {
+      "budget_justification": "4 requests <= 10 budget (robots.txt + catalogue/redirect hops + sitemap discovery + 1 bounded child-sitemap follow-up reusing recorded robots policy).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:23:06.765144+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 4,
+      "original_checked_at": "2026-11-15T10:33:22.047145+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 10,
+      "original_sub_5s_findings": [
+        {
+          "host": "understandingwar.org",
+          "next_at": "2026-11-15T10:19:22.969766+00:00",
+          "next_request_index": 4,
+          "next_source": "isw_research",
+          "previous_at": "2026-11-15T10:19:17.969865+00:00",
+          "previous_request_index": 3,
+          "previous_source": "isw_research",
+          "seconds": 4.999901
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:23:06.765144+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "kiel_publications": {
+      "budget_justification": "6 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:23:13.077755+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 6,
+      "original_checked_at": "2026-11-15T10:47:40.399248+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 6,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.kielinstitut.de",
+          "next_at": "2026-11-15T10:47:45.619471+00:00",
+          "next_request_index": 3,
+          "next_source": "kiel_publications",
+          "previous_at": "2026-11-15T10:47:40.619716+00:00",
+          "previous_request_index": 1,
+          "previous_source": "kiel_publications",
+          "seconds": 4.999755
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:23:13.077755+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    },
+    "nuveen_insights": {
+      "budget_justification": "3 requests <= 10 budget (robots.txt + catalogue/redirect hops + automatic feed/sitemap discovery where applicable; stop at first challenge/refusal).",
+      "catalogue_status": "recovered",
+      "new_generation_checked_at": "2026-11-15T21:23:29.541856+00:00",
+      "new_generation_classification": "feed_or_sitemap_available",
+      "new_generation_request_budget": 10,
+      "new_generation_requests_used": 3,
+      "original_checked_at": "2026-11-15T10:30:23.727077+00:00",
+      "original_classification": "feed_or_sitemap_available",
+      "original_requests": 5,
+      "original_sub_5s_findings": [
+        {
+          "host": "www.nuveen.com",
+          "next_at": "2026-11-15T10:30:28.750031+00:00",
+          "next_request_index": 4,
+          "next_source": "nuveen_insights",
+          "previous_at": "2026-11-15T10:30:23.750087+00:00",
+          "previous_request_index": 3,
+          "previous_source": "nuveen_insights",
+          "seconds": 4.999944
+        }
+      ],
+      "outcome_changed": false,
+      "status": "superseded",
+      "superseded_at": "2026-11-15T21:23:29.541856+00:00",
+      "superseded_by_generation": 2,
+      "superseded_generation": 1
+    }
+  }
+}

@@ -1,0 +1,150 @@
+# Unified Research Document Archive — public source registry.
+#
+# SAFE BY DEFAULT: every source is `enabled: false`. The collection runner only
+# (trimmed fixture: real entries copied verbatim from trading-bot config/research_document_sources.yaml)
+
+defaults:
+  enabled: false
+  refresh_interval_hours: 24
+  max_documents_per_run: 50
+  user_agent: trading-bot-research-archive/1.0
+  request_timeout_seconds: 30
+
+sources:
+  # ---- Russian official / macro (official, public, no ToS gray area) ----
+  - source_id: cbr_analytics
+    provider: CBR
+    display_name: Bank of Russia analytics and reports
+    source_type: web
+    access_mode: public_http
+    enabled: true
+    # /analytics/ catalog links to category sub-pages (dkp/, bank_sector/, fin_stab/,
+    # etc.) which in turn link to PDFs — a 2-hop structure. A PDF-only link_allow
+    # blocks hop-1 category pages and yields 0 documents (issue #2196). The sub-page
+    # pattern (hop-1) accepts both www.cbr.ru and cbr.ru redirects while rejecting
+    # look-alike non-CBR origins.
+    base_url: https://www.cbr.ru/analytics/
+    country: RU
+    language: en
+    extract:
+      link_allow:
+        # Hop-1: intermediate analytics category pages (PDFs live on these sub-pages)
+        - 'https?://(?:www\.)?cbr\.ru/analytics(/[^/?#]+)+/?([?#].*)?'
+        # Hop-2: actual PDF downloads anywhere on cbr.ru
+        - '.*\.pdf([?#].*)?'
+    tags: [macro, russia, central_bank]
+
+  - source_id: aton
+    provider: ATON
+    display_name: ATON — Russian equity & macro research
+    source_type: web
+    access_mode: public_http
+    enabled: true
+    # #3113: site redesign moved the catalog from /research/ (now a 301 redirect) to
+    # /expertise/, and PDFs are no longer direct catalog links — /expertise/ links to
+    # /ideas/<slug>/ article pages (hop-1), which embed the PDF under
+    # /upload/iblock/<hash-path>/<file>.pdf (hop-2). Without link_allow the crawler
+    # followed every catalog link, including auth-walled /cc/ and career.aton.ru,
+    # which starved the 180s probe budget before reaching any article. Two-pattern
+    # link_allow: article slugs at hop-1, upload PDFs at hop-2 (same shape as
+    # mts_invest below). Probed 2026-08-10: found=10 (limited by the SSR-rendered
+    # /expertise/ hub — older items load client-side; no discover_xhr since this
+    # stays public_http, not public_browser).
+    base_url: https://www.aton.ru/expertise/
+    country: RU
+    language: ru
+    tags: [russia, broker, equity]
+    extract:
+      link_allow:
+        - '.*aton\.ru/ideas/[^/?#]+/?$'
+        - '.*\.pdf([?#].*)?'
+
+  - source_id: ncr_ratings
+    provider: National Credit Ratings (NCR)
+    display_name: National Credit Ratings (NCR) — Russian issuer credit rating reports
+    source_type: web
+    access_mode: public_http
+    enabled: true
+    # ratings.ru/analytics/ catalog links to issuer credit rating reports (PDFs at
+    # ratings.ru/upload/iblock/{hash}/*.pdf). public_http with no link_allow lets
+    # the crawler follow both catalog links and any article sub-pages to find all PDFs.
+    # Verified host1 2026-05-23: 50 found (issuer CRs — MTS bonds, SoglasieVita,
+    # Areal, Business Land, and more; active MOEX issuers well covered).
+    base_url: https://ratings.ru/analytics/
+    country: RU
+    language: ru
+    tags: [russia, ratings, credit]
+
+  - source_id: nra_ratings
+    provider: NRA (National Rating Agency Russia)
+    display_name: NRA — Russian rating agency macro & sector analytics
+    source_type: web
+    access_mode: public_http
+    enabled: true
+    # ra-national.ru/analytics/ catalog links to /analitika/ article pages.
+    # Articles are HTML (key rate, banking, insurance, debt market, SME analysis).
+    # Verified host1 2026-05-23: 15 HTML articles (CBR rate decisions, banking sector,
+    # CIS debt, insurance, inflation). capture_articles stores each page.
+    base_url: https://ra-national.ru/analytics/
+    country: RU
+    language: ru
+    extract:
+      link_allow:
+        - '.*ra-national\.ru/analitika/[^/?#]+/?$'
+      capture_articles: true
+    tags: [russia, ratings, macro, banking]
+  # enabled: false — playwright chromium launch failed on host1 (healthcheck 2026-06-28, #2327).
+  # Re-enable after verifying Playwright + the WSJ session state on the collecting host.
+  - source_id: wsj_markets
+    provider: The Wall Street Journal
+    display_name: WSJ Markets
+    source_type: web
+    access_mode: authenticated_manual
+    enabled: false
+    base_url: https://www.wsj.com/news/markets
+    country: US
+    language: en
+    max_documents_per_run: 12
+    user_agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+    tags: [wsj, markets, paywall, us]
+    extract:
+      link_allow:
+        - https://www\.wsj\.com/[^?#]*-[0-9a-f]{8}(?:[?#].*)?
+      link_deny:
+        - https://www\.wsj\.com/.*(?:video|podcasts?|livecoverage|live|buyside)(?:[/?#-].*)?
+      capture_articles: true
+
+
+  # ---- Synthetic entries covering the other shapes ----
+  - source_id: tg_macro_channel
+    provider: Example
+    display_name: Example macro channel
+    source_type: telegram
+    access_mode: telegram_mtproto
+    enabled: false
+    channel: example_macro
+    language: ru
+    tags: [telegram, public_channels, macro]
+
+  # Newsletter inbox (#4242): dedicated mailbox.
+  - source_id: example_newsletters
+    provider: Example
+    display_name: Example newsletters
+    source_type: email
+    access_mode: imap
+    enabled: true
+    mailbox: INBOX
+    tags: [email, fixed-income, bonds]
+
+  - source_id: inline_comment_src
+    provider: Example
+    display_name: Inline comment source
+    source_type: web
+    access_mode: public_http
+    enabled: true   # re-enabled after #5150 was fixed
+    base_url: https://example.org/research/
+    country: GB
+    extract:
+      link_allow: ['https?://example\.org/research/[^?#]*(?:#frag)?']   # keeps the '#' inside the quotes
+      capture_articles: true
+    tags: [uk, gold, think_tank, equity]

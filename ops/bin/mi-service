@@ -1,0 +1,275 @@
+#!/bin/bash
+# mi-service SERVICE ENV_FILE — entry point of every MI LaunchAgent (bash 3.2 compatible).
+#
+# 1. sources the rendered environment (ops/templates/mi-ops.env.tmpl),
+# 2. refuses (exit 78, EX_CONFIG) unless the data volume is mounted (lib/volume-guard.sh) and
+#    opens the log file: it checks the log file's path, that the file opens for appending, and
+#    redirects output to $MI_LOG_DIR/SERVICE.log on the data root. From here on every refusal is
+#    written there as well as to syslog; before it (data volume missing, log path unsafe, log not
+#    writable) there is no safe file to write: nothing is ever written under an unmounted mount
+#    point, the refusal goes to syslog and stderr only,
+# 3. checks the Postgres volume, then creates TMPDIR and every cache directory (MI_CACHE_VARS);
+#    each of these directories, the log file and the Postgres directories are checked by their
+#    physical path (symlinks resolved) to lie inside their root, and so is every symlink below a
+#    cache directory, however deep, so a symlink below a guarded root cannot redirect a write
+#    off the volume. Browser scratch is not among them: it lives in its own root,
+#    MI_DATA_ROOT/browser-tmp, where a live Chromium profile holds symlinks that dangle by
+#    design; and the scan of TMPDIR leaves out its old location, TMPDIR/browser (a real
+#    directory), where a browser of the version before Q10d may still have its profile, open or
+#    just killed, while the fleet is upgraded: no service reads it, nothing writes there any
+#    more. Only the services that can launch a browser (collect-web, collect-rss,
+#    collect-telegram, collect-disclosures, session-probes, workers) look at browser scratch:
+#    they remove its stale temp directories (lib/browser-tmp.sh, and those of the old location,
+#    a tidy-up) and check browser-tmp as a containment root of its own (lib/volume-guard.sh,
+#    mi_contained_browser_tmp): every link inside must stay inside it, only Chromium's own
+#    singleton links may dangle, exactly as Chromium makes them in a browser run's directory.
+#    The other services neither scan nor touch any browser scratch,
+# 4. runs the service as a child of this script and logs, per invocation (every line carries the
+#    invocation id, mi-service[SERVICE:ID]), that it started and how it ended: "exited with
+#    status N" (N > 0, a failure), "exited cleanly", or "stopped by a signal (status N)". Each of
+#    these records starts a line of its own, also after output the service left unterminated.
+#    SIGTERM/SIGINT/SIGHUP (launchd stop) are forwarded to the service as SIGTERM. postgres gets
+#    a fast shutdown on SIGTERM so open client sessions cannot stall it into a SIGKILL.
+#
+# Every refusal is also sent to syslog as the whole record (time, invocation id, reason), which
+# is where health-watch recovers the refusals that could not be written to a service log (data
+# volume missing, unsafe log path, log not writable, missing environment; see docs/ops.md,
+# "exit 78").
+#
+# health-watch is the one service that alerts on the others, so a guard refusal after the data
+# volume guard does not stop it (a shared failure such as a dangling cache link or a log
+# directory that leaves the data root would otherwise silence the very alert about it): the
+# reason is logged ("degraded start"), exported as MI_HEALTH_WATCH_DEGRADED for the alert, and
+# the watcher runs with TMPDIR and every cache variable pointed at fresh directories of its own
+# (MI_DATA_ROOT/health-watch-safe/NAME), so it writes nothing through the unsafe path; if its
+# own log is the one refused (an unsafe path, or a file that does not open for appending), it
+# logs to MI_DATA_ROOT/health-watch-safe/health-watch.log.
+# Without the data volume it cannot run at all (no log, no Telegram token, no alert state).
+set -euo pipefail
+
+svc=${1:-}
+env_file=${2:-}
+here=$(cd "$(dirname "$0")" && pwd)
+
+inv="$(date +%s)-$$" # this invocation: every log line below carries it
+stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+log_file="" # the service log, once output has been redirected to it
+# emit LINE: write LINE on a line of its own. The service shares the log, and its last line may
+# be unterminated (a crash mid-line); a record appended to it would not be found by its start.
+emit() {
+  if [[ -n $log_file && -n $(tail -c 1 -- "$log_file" 2>/dev/null) ]]; then
+    printf '\n%s\n' "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+# say MESSAGE...: one line of this invocation's record in the service log.
+say() { emit "$(stamp) mi-service[$svc:$inv]: $*"; }
+
+# A refusal goes to syslog (the whole record), to the service log (MI_LOG_DIR/SERVICE.log, once
+# the redirect below is in place) and to the caller's own stderr (kept open as fd 3 for it).
+# Before the redirect (data volume not mounted, log path unsafe, log not writable) there is no
+# safe file: syslog and stderr are all there is.
+err_saved=0
+outcome_logged=0 # a refusal was logged: the exit trap must not log the status again
+started=0        # "starting" was logged: the exit trap records how this invocation ended
+stopping=0       # a stop signal was forwarded: the service's exit status is not a failure
+refuse() {
+  local line
+  line="$(stamp) mi-service[$svc:$inv]: exit 78: $*"
+  logger -t "mi-service[$svc]" -- "$line" 2>/dev/null || true
+  emit "$line" >&2
+  if [[ $err_saved == 1 ]]; then echo "$line" >&3 2>/dev/null || true; fi
+  outcome_logged=1
+  exit 78
+}
+
+case $svc in
+  postgres | api | mcp | telegram | workers | scheduler | backup | session-probes | annotation-panel | \
+    collect-web | collect-rss | collect-telegram | collect-imap | collect-disclosures | health-watch) ;;
+  *) refuse "unknown service '${svc}'" ;;
+esac
+if [[ -z $env_file || -L $env_file || ! -f $env_file ]]; then
+  refuse "environment file '${env_file}' is missing"
+fi
+# shellcheck source=/dev/null
+source "$env_file"
+# shellcheck source=SCRIPTDIR/../lib/volume-guard.sh
+source "$here/../lib/volume-guard.sh"
+# shellcheck source=SCRIPTDIR/../lib/browser-tmp.sh
+source "$here/../lib/browser-tmp.sh"
+
+# log_ok FILE: FILE can be the service log: its path is safe (mi_contained_file) and it opens for
+# appending (it is created if absent). A safe path can still refuse the append (a log that a
+# `sudo` start left owned by root, one made read-only, any log on a data volume remounted
+# read-only), and the redirect into it would fail with bash's error on stderr, which launchd
+# discards, before anything recorded this invocation. Prints the reason, with the system's
+# error, and fails otherwise.
+log_ok() {
+  local err
+  mi_contained_file "$MI_DATA_ROOT" "$1" || return 1
+  if ! err=$({ : >>"$1"; } 2>&1); then
+    err=${err##*: } # bash's "SCRIPT: line N: FILE: ERROR"
+    echo "refused: cannot open $1 for appending (${err:-no error message})"
+    return 1
+  fi
+}
+
+# Nothing can be logged without the data volume; with it, every later refusal is in a log.
+reason=$(mi_guard_volume "${MI_DATA_VOLUME:?}" "${MI_DATA_ROOT:?}") || refuse "$reason"
+log_target="$MI_LOG_DIR/$svc.log"
+degraded=""
+if ! reason=$(log_ok "$log_target"); then
+  # Shared by every service: health-watch writes its own log elsewhere and reports it.
+  [[ $svc == health-watch ]] || refuse "$reason"
+  degraded=$reason
+  log_target="$MI_DATA_ROOT/health-watch-safe/$svc.log"
+  if ! reason=$(log_ok "$log_target"); then
+    refuse "$degraded; its fallback log: $reason"
+  fi
+fi
+exec 3>&2 # the caller's stderr, for refusals; closed again before the service runs
+# It opened a moment ago; should it no longer, that is a refusal like the ones above.
+if ! exec >>"$log_target" 2>&1; then
+  exec 3>&-
+  refuse "refused: cannot open $log_target for appending"
+fi
+err_saved=1
+log_file=$log_target
+# How this invocation ended, unless a refusal said so: a non-zero exit of this wrapper (a failing
+# step before the service, the service itself, postgres) with its status, a stop signal, or the
+# clean end of a service that started.
+trap 'rc=$?
+if [[ $outcome_logged -ne 1 ]]; then
+  if [[ $stopping -eq 1 ]]; then say "stopped by a signal (status $rc)"
+  elif [[ $rc -ne 0 ]]; then say "exited with status $rc"
+  elif [[ $started -eq 1 ]]; then say "exited cleanly"
+  fi
+fi' EXIT
+if [[ -n $degraded ]]; then
+  say "degraded start (alerting only, writes nothing through the refused path): $degraded"
+fi
+
+# tolerate REASON: a guard refused. Every service refuses, except health-watch (see above).
+tolerate() {
+  [[ $svc == health-watch ]] || refuse "$*"
+  degraded="${degraded:+$degraded; }$*"
+  say "degraded start (alerting only, writes nothing through the refused path): $*"
+}
+reason=$(mi_guard_volume "${MI_PG_VOLUME:?}" "${MI_PG_ROOT:?}") || tolerate "$reason"
+reason=$(mi_contained_dir "$MI_DATA_ROOT" "$TMPDIR") || tolerate "$reason"
+# Only a service that can launch a browser looks at the browser scratch root (sweeps it, checks
+# it); the rest neither scan nor touch it (nor the old location, which the TMPDIR scan leaves out
+# for every service), so a collector's open Chromium profile cannot stop them
+# starting. `workers` (collect work for every enabled kind) leases web visits, and collect-rss
+# opens a session browser for premium full text, so both are browser services as much as
+# collect-web.
+browser_service=0
+case $svc in
+  collect-web | collect-rss | collect-telegram | collect-disclosures | session-probes | workers)
+    browser_service=1
+    ;;
+esac
+if ((browser_service)); then
+  mi_sweep_browser_tmp "$MI_DATA_ROOT" "$(mi_browser_tmp)"
+  # Before Q10d the browser scratch was TMPDIR/browser: its stale leftovers go too. A tidy-up
+  # only: the TMPDIR scan below leaves that directory out, so nothing an old browser has there,
+  # open or killed, stops any service.
+  mi_sweep_browser_tmp "$MI_DATA_ROOT" "$TMPDIR/browser"
+fi
+reason=$(mi_contained_caches) || tolerate "$reason"
+if ((browser_service)); then
+  reason=$(mi_contained_browser_tmp) || tolerate "$reason"
+fi
+if [[ -n $degraded ]]; then
+  # Fresh directories of its own: nothing the refused paths could redirect.
+  for name in TMPDIR ${MI_CACHE_VARS[@]+"${MI_CACHE_VARS[@]}"}; do
+    case $name in
+      "" | [0-9]* | *[!A-Za-z0-9_]*) refuse "invalid cache variable name '$name'" ;;
+    esac
+    safe="$MI_DATA_ROOT/health-watch-safe/$name"
+    reason=$(mi_contained_dir "$MI_DATA_ROOT" "$safe") || refuse "$reason"
+    export "$name=$safe"
+  done
+  export MI_HEALTH_WATCH_DEGRADED="$degraded"
+fi
+err_saved=0
+exec 3>&-
+say "starting $svc"
+started=1
+
+run_postgres() {
+  if [[ ! -f $MI_PG_DATA/PG_VERSION ]]; then
+    refuse "$MI_PG_DATA is not an initialised cluster (run ops/bin/pg-init-cluster)"
+  fi
+  reason=$(mi_contained_dir "$MI_PG_ROOT" "$MI_PG_DATA") || refuse "$reason"
+  reason=$(mi_contained_dir "$MI_PG_ROOT" "$MI_PG_SOCKET_DIR") || refuse "$reason"
+  chmod 700 "$MI_PG_SOCKET_DIR"
+  "$MI_PG_BIN/postgres" -D "$MI_PG_DATA" &
+  local pid=$! rc=0
+  trap 'stopping=1; kill -INT "$pid" 2>/dev/null || true' TERM INT
+  # `wait` returns early when a trapped signal arrives; keep waiting until postgres exits.
+  while :; do
+    rc=0
+    wait "$pid" || rc=$?
+    kill -0 "$pid" 2>/dev/null || break
+  done
+  say "postgres exited with $rc"
+  exit "$rc"
+}
+
+# run_service COMMAND...: run the service as a child, so that this invocation's outcome can be
+# logged (the exit trap above), and exit with its status. A stop signal reaches it as SIGTERM,
+# the signal launchd sends; this script then waits for it to exit.
+service_pid=""
+stop_service() {
+  stopping=1
+  if [[ -n $service_pid ]]; then kill -TERM "$service_pid" 2>/dev/null || true; fi
+}
+run_service() {
+  local rc
+  trap stop_service TERM INT HUP
+  "$@" &
+  service_pid=$!
+  if [[ $stopping -eq 1 ]]; then stop_service; fi # a signal that came before the child existed
+  # `wait` returns early when a trapped signal arrives; keep waiting until the service exits.
+  while :; do
+    rc=0
+    wait "$service_pid" || rc=$?
+    kill -0 "$service_pid" 2>/dev/null || break
+  done
+  exit "$rc"
+}
+
+run_collector() {
+  local kind=$1 enabled=0
+  case $kind in
+    web) enabled=${MI_COLLECT_ENABLE_WEB:-0} ;;
+    rss) enabled=${MI_COLLECT_ENABLE_RSS:-0} ;;
+    telegram) enabled=${MI_COLLECT_ENABLE_TELEGRAM:-0} ;;
+    imap) enabled=${MI_COLLECT_ENABLE_IMAP:-0} ;;
+    disclosures) enabled=${MI_COLLECT_ENABLE_DISCLOSURES:-0} ;;
+    *) refuse "unknown collector kind '${kind}'" ;;
+  esac
+  if [[ $enabled != "1" && $enabled != "true" ]]; then
+    say "collector $kind is disabled; skipping"
+    exit 0
+  fi
+  "$MI_BIN" collect schedule --kind "$kind"
+  run_service "$MI_BIN" collect work --kind "$kind"
+}
+
+cd "$MI_REPO"
+case $svc in
+  postgres) run_postgres ;;
+  api) run_service "$MI_BIN" "${MI_SVC_API[@]}" ;;
+  mcp) run_service "$MI_BIN" "${MI_SVC_MCP[@]}" ;;
+  telegram) run_service "$MI_BIN" "${MI_SVC_TELEGRAM[@]}" ;;
+  workers) run_service "$MI_BIN" "${MI_SVC_WORKERS[@]}" ;;
+  scheduler) run_service "$MI_BIN" "${MI_SVC_SCHEDULER[@]}" ;;
+  backup) run_service "$MI_BIN" ops backup ;;
+  session-probes) run_service "$MI_BIN" collect probe-sessions ;;
+  health-watch) run_service "$MI_BIN" health-watch ;;
+  annotation-panel) run_service "$MI_BIN" annotate run ;;
+  collect-*) run_collector "${svc#collect-}" ;;
+esac

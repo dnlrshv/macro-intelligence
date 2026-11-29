@@ -1,0 +1,30 @@
+#!/bin/bash
+# mi-ops ENV_FILE ARGS... — run `mi ops ARGS...` with the rendered environment, after the
+# same two-volume mount guard and TMPDIR/cache containment the LaunchAgents use (every cache
+# directory and every symlink below it must resolve inside MI_DATA_ROOT). Examples
+# (docs/ops.md):
+#   ops/bin/mi-ops "$MI_ETC/mi-ops.env" restore-drill
+#   ops/bin/mi-ops "$MI_ETC/mi-ops.env" migrate --source-env ... (dry run; --apply to execute)
+set -euo pipefail
+
+env_file=${1:-}
+here=$(cd "$(dirname "$0")" && pwd)
+if [[ -z $env_file || -L $env_file || ! -f $env_file ]]; then
+  echo "usage: mi-ops ENV_FILE ARGS..." >&2
+  exit 2
+fi
+shift
+# shellcheck source=/dev/null
+source "$env_file"
+# shellcheck source=SCRIPTDIR/../lib/volume-guard.sh
+source "$here/../lib/volume-guard.sh"
+if ! reason=$(mi_guard_both); then
+  echo "mi-ops: $reason" >&2
+  exit 78
+fi
+if ! reason=$(mi_contained_dir "$MI_DATA_ROOT" "$TMPDIR") || ! reason=$(mi_contained_caches); then
+  echo "mi-ops: $reason" >&2
+  exit 78
+fi
+export MI_BIN
+exec "$MI_BIN" ops "$@"

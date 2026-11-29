@@ -1,0 +1,13 @@
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:cb="http://www.cbwiki.net/wiki/index.php/Specification_1.2/" xmlns:georss="http://www.georss.org/georss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<channel>
+    <title>Speeches - Bank of Canada</title><link>https://www.bankofcanada.ca/rss-feeds/</link><description>Bank of Canada RSS Feeds</description><items>
+        <rdf:Seq>
+                        <rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/><rdf:li/></rdf:Seq></items><dc:language>en</dc:language><dc:date>2026-11-14T18:31:56+00:00</dc:date></channel><item>
+    <title>Speech: Edmonton Chamber of Commerce</title><link>https://www.bankofcanada.ca/multimedia/speech-edmonton-chamber-of-commerce-2026-11-18/</link><description>Scenario analysis and risk-management approach to monetary policy — Deputy Governor Toni Gravelle speaks before the Edmonton Chamber of Commerce (12:45 (ET) approx.).</description><dc:date>2026-11-18T12:45:14+00:00</dc:date><dc:language>en</dc:language><cb:news>
+            <rdf:type/><cb:simpleTitle>Speech: Edmonton Chamber of Commerce</cb:simpleTitle><cb:occurrenceDate>2026-11-18</cb:occurrenceDate></cb:news></item><item>
+    <title>Opening Statement to the Standing Senate Committee on Banking, Commerce and the Economy</title><link>https://www.bankofcanada.ca/2026/11/opening-statement-standing-senate-committee-banking-commerce-and-economy-2026-11-05/</link><description/><dc:date>2026-11-05T10:30:59+00:00</dc:date><cb:speech>
+            <rdf:type/><cb:simpleTitle>Opening Statement to the Standing Senate Committee on Banking, Commerce and the Economy</cb:simpleTitle><cb:occurrenceDate>2026-11-05</cb:occurrenceDate><cb:person>
+                    <rdf:type/><cb:nameAsWritten>Tiff Macklem</cb:nameAsWritten></cb:person></cb:speech></item><item>
+    <title>Opening Statement before the House of Commons Standing Committee on Finance</title><link>https://www.bankofcanada.ca/2026/11/opening-statement-house-commons-standing-committee-finance-2026-11-03/</link><description/><dc:date>2026-11-03T11:00:54+00:00</dc:date><cb:speech>
+            <rdf:type/><cb:simpleTitle>Opening Statement before the House of Commons Standing Committee on Finance</cb:simpleTitle><cb:occurrenceDate>2026-11-03</cb:occurrenceDate><cb:person>
+                    <rdf:type/><cb:nameAsWritten>Tiff Macklem</cb:nameAsWritten></cb:person></cb:speech></item></rdf:RDF>

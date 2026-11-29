@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Rendered by `mi ops render` for ${host}. Long-running service: ${service}. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${label}</string>
+  <!-- User-session agent (gui/${uid}): keychain/OAuth access, never a system daemon. -->
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>${launcher}</string>
+    <string>${mi_service}</string>
+    <string>${service}</string>
+    <string>${env_file}</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+${environment}
+  </dict>
+  <!-- Start only while both volumes are mounted (their marker files exist). mi-service checks
+       both mounts again before the service starts, so a missing volume is never written through. -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>PathState</key>
+    <dict>
+      <key>${data_marker}</key>
+      <true/>
+      <key>${pg_marker}</key>
+      <true/>
+    </dict>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+  <key>ExitTimeOut</key>
+  <integer>${exit_timeout}</integer>
+${nice_xml}  <key>ProcessType</key>
+  <string>${process_type}</string>
+  <!-- Output goes to the data-root log after the mount check, never via launchd. -->
+  <key>StandardOutPath</key>
+  <string>/dev/null</string>
+  <key>StandardErrorPath</key>
+  <string>/dev/null</string>
+</dict>
+</plist>

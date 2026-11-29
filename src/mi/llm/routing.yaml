@@ -1,0 +1,38 @@
+# Per-task routing: task -> ordered [provider, model, mode]. The router tries entries in order
+# and fails over on quota/auth errors or an unconfigured provider. `default` covers tasks
+# without their own entry. Entries may also be mappings with extra keys (timeout_s,
+# max_repairs, executable, effort; API entries: key_file, base_url, account, max_output_tokens,
+# structured_output). API entries spend money: they need a price, a budget and the cost ledger.
+# A first-party provider (openai, anthropic, deepseek) bills to its own account at its own
+# endpoint, with its own key file (secrets/<provider>-api-key), only; openai_compat names its
+# base_url, key_file and an account of its own (mi.llm.billing).
+# Override the file with MI_LLM_ROUTING=/path/to/routing.yaml.
+# CLI providers use the current user's HOME and existing OAuth/keychain login. Log in with
+# each provider's normal CLI before running `mi llm preflight`.
+version: 1
+defaults:
+  timeout_s: 1800
+  max_repairs: 2
+tasks:
+  # Cheap triage covers the whole corpus; extraction uses a stronger reasoning model.
+  triage:
+    - [codex, gpt-6-luna, cli]
+  extraction:
+    - [codex, gpt-6.1-sol, cli]
+  # Independent eval labels are drafted once per model family; owner adjudication follows.
+  eval_draft:
+    - [claude, sonnet, cli]
+    - [codex, gpt-6.1-sol, cli]
+    - [agy, gemini-3.1-pro, cli]
+  # Bake-off compares available subscription CLIs on the same held-out documents.
+  eval_bakeoff:
+    - [claude, sonnet, cli]
+    - [codex, gpt-6.1-sol, cli]
+    - [agy, gemini-3.1-pro, cli]
+    - [qwen, coder-model, cli]
+  default:
+    - [claude, sonnet, cli]
+    - [codex, gpt-5.6, cli]
+    - [agy, gemini-3.1-pro, cli]
+    - [qwen, coder-model, cli]
+    - [deepseek, deepseek-flash, api]

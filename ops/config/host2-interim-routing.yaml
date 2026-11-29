@@ -1,0 +1,11 @@
+# Owner request 2026-10-31: subscription CLIs only; never route to Claude.
+version: 1
+defaults:
+  timeout_s: 7200
+  max_repairs: 5
+tasks:
+  default:
+    - [codex, gpt-6.1-sol, cli]
+    - [agy, gemini-3.8-flash-high, cli]
+    # Same Qwen subscription backend as seat.sh; standalone qwen OAuth is discontinued.
+    - [baba, qwen3.8-max, cli]

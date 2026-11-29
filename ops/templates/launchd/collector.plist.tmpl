@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Rendered by `mi ops render` for ${host}. Scheduled collector: ${service}. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${label}</string>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>${launcher}</string>
+    <string>${mi_service}</string>
+    <string>${service}</string>
+    <string>${env_file}</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+${environment}
+  </dict>
+${schedule_xml}
+  <!-- launchd's stop sends SIGTERM and SIGKILLs after this long. A browser job needs the time:
+       the service closes its Chromium and removes its profile on SIGTERM (browser_guard). -->
+  <key>ExitTimeOut</key>
+  <integer>${exit_timeout}</integer>
+  <key>Nice</key>
+  <integer>15</integer>
+  <key>ProcessType</key>
+  <string>${process_type}</string>
+  <key>StandardOutPath</key>
+  <string>/dev/null</string>
+  <key>StandardErrorPath</key>
+  <string>/dev/null</string>
+</dict>
+</plist>

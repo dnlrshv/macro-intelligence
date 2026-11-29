@@ -1,0 +1,34 @@
+# Tier-1 source list for annotation seats scoped to `sources: tier1` (Q9b).
+# A document is tier-1 when its source has `sources.tier = 1`, OR `sources.my_pick = true`,
+# OR its slug is listed here. Owner-editable: copy to <MI_DATA_ROOT>/etc/tier1_sources.yaml to
+# override (the data-root copy replaces this file entirely). Unknown slugs are harmless.
+version: 1
+slugs:
+  # The Wall Street Journal (premium, logged-in session "wsj")
+  - wsj_world
+  - wsj_us_business
+  - wsj_tech
+  - wsj_us_news
+  - wsj_social_politics
+  - wsj_social_economy
+  - wsj_markets
+  - wsj_economy
+  - wsj_finance
+  - wsj_heard_on_the_street
+  # Barron's (premium, session "barrons")
+  - barrons
+  - barrons_magazine
+  - barrons_market_data
+  - barrons_lists_rankings
+  # Financial Times (premium, session "ft")
+  - ft_world
+  - ft_companies
+  - ft_markets
+  - ft_lex
+  - ft_opinion
+  - ft_the_big_read
+  # Sponsr (session "sponsr"): Crimson Analytics archive + the live collector source
+  - crimsonanalytics
+  - crimson_sponsr
+  # Telegram
+  - tg_profitking

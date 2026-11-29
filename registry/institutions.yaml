@@ -1,0 +1,240 @@
+- slug: deutsche-bank
+  name: Deutsche Bank
+  kind: bank
+  country: DE
+  aliases: []
+- slug: goldman-sachs
+  name: Goldman Sachs
+  kind: bank
+  country: US
+  aliases: []
+- slug: carlyle-group
+  name: The Carlyle Group
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: crimson-analytics
+  name: Crimson Analytics
+  kind: research_publisher
+  country: RU
+  aliases: []
+- slug: federal-reserve
+  name: Federal Reserve
+  kind: central_bank
+  country: US
+  aliases: []
+- slug: ecb
+  name: European Central Bank
+  kind: central_bank
+  country: EU
+  aliases: []
+- slug: bank-of-england
+  name: Bank of England
+  kind: central_bank
+  country: GB
+  aliases: []
+- slug: bank-of-japan
+  name: Bank of Japan
+  kind: central_bank
+  country: JP
+  aliases: []
+- slug: snb
+  name: Swiss National Bank
+  kind: central_bank
+  country: CH
+  aliases: []
+- slug: imf
+  name: International Monetary Fund
+  kind: international_organization
+  country: null
+  aliases: []
+- slug: oecd
+  name: Organisation for Economic Co-operation and Development
+  kind: international_organization
+  country: null
+  aliases: []
+- slug: world-bank
+  name: World Bank
+  kind: international_organization
+  country: null
+  aliases: []
+- slug: jpmorgan
+  name: JPMorgan Chase
+  kind: bank
+  country: US
+  aliases: []
+- slug: morgan-stanley
+  name: Morgan Stanley
+  kind: bank
+  country: US
+  aliases: []
+- slug: bofa
+  name: Bank of America
+  kind: bank
+  country: US
+  aliases: []
+- slug: citigroup
+  name: Citigroup
+  kind: bank
+  country: US
+  aliases: []
+- slug: ubs
+  name: UBS
+  kind: bank
+  country: CH
+  aliases: []
+- slug: credit-suisse
+  name: Credit Suisse
+  kind: bank
+  country: CH
+  aliases: []
+- slug: barclays
+  name: Barclays
+  kind: bank
+  country: GB
+  aliases: []
+- slug: hsbc
+  name: HSBC
+  kind: bank
+  country: GB
+  aliases: []
+- slug: societe-generale
+  name: Société Générale
+  kind: bank
+  country: FR
+  aliases: []
+- slug: bnp-paribas
+  name: BNP Paribas
+  kind: bank
+  country: FR
+  aliases: []
+- slug: lazard
+  name: Lazard
+  kind: bank
+  country: US
+  aliases: []
+- slug: blackrock
+  name: BlackRock
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: vanguard
+  name: Vanguard
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: pimco
+  name: PIMCO
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: bridgewater
+  name: Bridgewater Associates
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: fidelity
+  name: Fidelity Investments
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: invesco
+  name: Invesco
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: state-street
+  name: State Street Global Advisors
+  kind: asset_manager
+  country: US
+  aliases: []
+- slug: amundi
+  name: Amundi
+  kind: asset_manager
+  country: FR
+  aliases: []
+- slug: schroders
+  name: Schroders
+  kind: asset_manager
+  country: GB
+  aliases: []
+- slug: moodys
+  name: Moody’s Analytics
+  kind: research_publisher
+  country: US
+  aliases: []
+- slug: conference-board
+  name: The Conference Board
+  kind: research_publisher
+  country: US
+  aliases: []
+- slug: bea
+  name: U.S. Bureau of Economic Analysis
+  kind: statistical_agency
+  country: US
+  aliases: []
+- slug: bls
+  name: U.S. Bureau of Labor Statistics
+  kind: statistical_agency
+  country: US
+  aliases: []
+- slug: allianz
+  name: Allianz
+  kind: institution
+  country: null
+  aliases: []
+- slug: charles-schwab
+  name: Charles Schwab
+  kind: institution
+  country: null
+  aliases: []
+- slug: citi
+  name: Citi
+  kind: institution
+  country: null
+  aliases: []
+- slug: rsm
+  name: Rsm
+  kind: institution
+  country: null
+  aliases: []
+- slug: yale
+  name: Yale
+  kind: institution
+  country: null
+  aliases: []
+- slug: ny-times
+  name: Ny Times
+  kind: institution
+  country: null
+  aliases: []
+- slug: roubini-macro
+  name: Roubini Macro
+  kind: institution
+  country: null
+  aliases: []
+- slug: sahm-consulting
+  name: Sahm Consulting
+  kind: institution
+  country: null
+  aliases: []
+- slug: harvard
+  name: Harvard
+  kind: institution
+  country: null
+  aliases: []
+- slug: piie
+  name: Piie
+  kind: institution
+  country: null
+  aliases: []
+- slug: julius-baer
+  name: Julius Baer
+  kind: institution
+  country: null
+  aliases: []
+- slug: philadelphia-fed
+  name: Federal Reserve Bank of Philadelphia
+  kind: statistical_agency
+  country: US
+  aliases: [Philadelphia Fed, FRB Philadelphia]

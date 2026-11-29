@@ -1,0 +1,447 @@
+[
+  {
+    "label": "primary",
+    "publisher": "bank",
+    "published_at": "2026-01-02T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 Inflation will fall by year end. This is our outlook.",
+    "triage": {
+      "summary": "Inflation will fall by year end.",
+      "key_points": [
+        "Inflation will fall by year end."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "person": "Jane Doe",
+            "institution": "Example Bank",
+            "role": "strategist"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "direction",
+          "direction": -1,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "quote": "Inflation will fall by year end.",
+          "char_start": 3,
+          "char_end": 35
+        }
+      ]
+    }
+  },
+  {
+    "label": "revision",
+    "publisher": "bank",
+    "published_at": "2026-01-03T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 We revise our view: inflation will rise by year end. This is our outlook.",
+    "triage": {
+      "summary": "We revise our view: inflation will rise by year end.",
+      "key_points": [
+        "We revise our view: inflation will rise by year end."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "person": "Jane Doe",
+            "institution": "Example Bank",
+            "role": "strategist"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "direction",
+          "direction": 1,
+          "made_at": "2026-01-03T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "is_revision": true,
+          "quote": "We revise our view: inflation will rise by year end.",
+          "char_start": 3,
+          "char_end": 55
+        }
+      ]
+    }
+  },
+  {
+    "label": "news",
+    "publisher": "reporter",
+    "published_at": "2026-01-03T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 Jane Doe says inflation will fall by year end. This is our outlook.",
+    "triage": {
+      "summary": "Jane Doe says inflation will fall by year end.",
+      "key_points": [
+        "Jane Doe says inflation will fall by year end."
+      ],
+      "doc_type": "news",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "person": "Jane Doe",
+            "institution": "Example Bank",
+            "role": "strategist"
+          },
+          "sighting_tier": "third_party_quote",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "direction",
+          "direction": -1,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "quote": "Jane Doe says inflation will fall by year end.",
+          "char_start": 3,
+          "char_end": 49
+        }
+      ]
+    }
+  },
+  {
+    "label": "unknown",
+    "publisher": "bank",
+    "published_at": "2026-01-02T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 Mars unemployment will reach 8 percent. This is our outlook.",
+    "triage": {
+      "summary": "Mars unemployment will reach 8 percent.",
+      "key_points": [
+        "Mars unemployment will reach 8 percent."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "institution": "Example Bank"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "Mars unemployment",
+          "forecast_type": "level",
+          "direction": null,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "value_level": 8,
+          "value_unit": "percent",
+          "quote": "Mars unemployment will reach 8 percent.",
+          "char_start": 3,
+          "char_end": 42
+        }
+      ]
+    }
+  },
+  {
+    "label": "inferred",
+    "publisher": "bank",
+    "published_at": "2026-01-02T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 There is a 40 percent chance of lower inflation over the coming months. This is our outlook.",
+    "triage": {
+      "summary": "There is a 40 percent chance of lower inflation over the coming months.",
+      "key_points": [
+        "There is a 40 percent chance of lower inflation over the coming months."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "uncertain",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "person": "Jane Doe",
+            "institution": "Example Bank",
+            "role": "strategist"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "probability",
+          "direction": -1,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": false,
+          "retrospective": false,
+          "probability": 0.4,
+          "quote": "There is a 40 percent chance of lower inflation over the coming months.",
+          "char_start": 3,
+          "char_end": 74
+        }
+      ]
+    }
+  },
+  {
+    "label": "backfill",
+    "publisher": "bank",
+    "published_at": "2026-01-02T00:00:00Z",
+    "backfill": true,
+    "text": "€🙂 Inflation will be between 2 and 3 percent at year end. This is our outlook.",
+    "triage": {
+      "summary": "Inflation will be between 2 and 3 percent at year end.",
+      "key_points": [
+        "Inflation will be between 2 and 3 percent at year end."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "person": "Jane Doe",
+            "institution": "Example Bank",
+            "role": "strategist"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "range",
+          "direction": -1,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "value_low": 2,
+          "value_high": 3,
+          "value_unit": "percent",
+          "quote": "Inflation will be between 2 and 3 percent at year end.",
+          "char_start": 3,
+          "char_end": 57
+        }
+      ]
+    }
+  },
+  {
+    "label": "relative",
+    "publisher": "bank",
+    "published_at": "2026-01-02T00:00:00Z",
+    "backfill": false,
+    "text": "€🙂 US inflation will outpace gold by year end if the Fed cuts by June. This is our outlook.",
+    "triage": {
+      "summary": "US inflation will outpace gold by year end if the Fed cuts by June.",
+      "key_points": [
+        "US inflation will outpace gold by year end if the Fed cuts by June."
+      ],
+      "doc_type": "outlook",
+      "region_tags": [
+        "US"
+      ],
+      "sector_tags": [
+        "macro"
+      ],
+      "asset_tags": [
+        "inflation"
+      ],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [
+        {
+          "subject": "US inflation",
+          "stance": "directional",
+          "rationale": "Policy expectations"
+        }
+      ],
+      "forecasts": [
+        {
+          "forecaster": {
+            "institution": "Example Bank",
+            "role": "research team"
+          },
+          "sighting_tier": "primary_author_doc",
+          "target_text": "US.CPI.YOY",
+          "forecast_type": "relative",
+          "direction": 1,
+          "made_at": "2026-01-02T00:00:00Z",
+          "horizon_end": "2026-12-31T00:00:00Z",
+          "horizon_explicit": true,
+          "retrospective": false,
+          "relative_target_text": "GOLD",
+          "condition_text": "the Fed cuts",
+          "condition_deadline": "2026-06-30T00:00:00Z",
+          "conviction": 0.8,
+          "quote": "US inflation will outpace gold by year end if the Fed cuts by June.",
+          "char_start": 3,
+          "char_end": 70
+        }
+      ]
+    }
+  },
+  {
+    "label": "trap-0",
+    "publisher": "heldout",
+    "published_at": "2026-02-01T00:00:00Z",
+    "backfill": false,
+    "text": "Inflation could rise or fall. We make no prediction.",
+    "triage": {
+      "summary": "Inflation could rise or fall. We make no prediction.",
+      "key_points": [
+        "Inflation could rise or fall. We make no prediction."
+      ],
+      "doc_type": "commentary",
+      "region_tags": [],
+      "sector_tags": [],
+      "asset_tags": [],
+      "has_forecasts": false
+    },
+    "extraction": {
+      "views": [],
+      "forecasts": []
+    }
+  },
+  {
+    "label": "trap-1",
+    "publisher": "heldout",
+    "published_at": "2026-02-01T00:00:00Z",
+    "backfill": false,
+    "text": "If every possible scenario played out, rates might do anything.",
+    "triage": {
+      "summary": "If every possible scenario played out, rates might do anything.",
+      "key_points": [
+        "If every possible scenario played out, rates might do anything."
+      ],
+      "doc_type": "commentary",
+      "region_tags": [],
+      "sector_tags": [],
+      "asset_tags": [],
+      "has_forecasts": true
+    },
+    "extraction": {
+      "views": [],
+      "forecasts": []
+    }
+  },
+  {
+    "label": "trap-2",
+    "publisher": "heldout",
+    "published_at": "2026-02-01T00:00:00Z",
+    "backfill": false,
+    "text": "Did the strategist predict the rally? Last year inflation fell.",
+    "triage": {
+      "summary": "Did the strategist predict the rally? Last year inflation fell.",
+      "key_points": [
+        "Did the strategist predict the rally? Last year inflation fell."
+      ],
+      "doc_type": "commentary",
+      "region_tags": [],
+      "sector_tags": [],
+      "asset_tags": [],
+      "has_forecasts": false
+    },
+    "extraction": {
+      "views": [],
+      "forecasts": []
+    }
+  }
+]

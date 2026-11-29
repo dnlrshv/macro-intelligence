@@ -1,0 +1,347 @@
+- target_id: US.CPI.YOY
+  vendor: fred
+  symbol: CPIAUCSL
+  calc: yoy
+  unit: percent year over year
+  priority: 10
+- target_id: US.GDP.QOQ
+  vendor: fred
+  symbol: A191RL1Q225SBEA
+  calc: first_print
+  unit: percent quarter over quarter annualized
+  priority: 10
+- target_id: US.UNEMPLOYMENT
+  vendor: fred
+  symbol: UNRATE
+  calc: close
+  unit: percent
+  priority: 10
+- target_id: US.POLICY_RATE
+  vendor: fred
+  symbol: FEDFUNDS
+  calc: close
+  unit: percent per annum
+  priority: 10
+- target_id: US.GOVT_YIELD.2Y
+  vendor: fred
+  symbol: DGS2
+  calc: close
+  unit: percent yield
+  priority: 10
+- target_id: US.GOVT_YIELD.10Y
+  vendor: fred
+  symbol: DGS10
+  calc: close
+  unit: percent yield
+  priority: 10
+- target_id: GB.CPI.YOY
+  vendor: fred
+  symbol: GBRCPIALLMINMEI
+  calc: yoy
+  unit: percent year over year
+  priority: 10
+- target_id: GB.UNEMPLOYMENT
+  vendor: fred
+  symbol: LRHUTTTTGBM156S
+  calc: close
+  unit: percent
+  priority: 10
+- target_id: EA.CPI.YOY
+  vendor: fred
+  symbol: CP0000EZ19M086NEST
+  calc: yoy
+  unit: percent year over year
+  priority: 10
+- target_id: CH.CPI.YOY
+  vendor: fred
+  symbol: CHECPIALLMINMEI
+  calc: yoy
+  unit: percent year over year
+  priority: 10
+- target_id: JP.CPI.YOY
+  vendor: fred
+  symbol: JPNCPIALLMINMEI
+  calc: yoy
+  unit: percent year over year
+  priority: 10
+- target_id: INDEX.SPX
+  vendor: yahoo
+  symbol: SPY
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.NDX
+  vendor: yahoo
+  symbol: QQQ
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.DJI
+  vendor: yahoo
+  symbol: DIA
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.STOXX50E
+  vendor: yahoo
+  symbol: FEZ
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.FTSE
+  vendor: yahoo
+  symbol: ISF.L
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.DAX
+  vendor: yahoo
+  symbol: EWG
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.N225
+  vendor: yahoo
+  symbol: EWJ
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: INDEX.HSI
+  vendor: yahoo
+  symbol: EWH
+  calc: total_return
+  unit: index points
+  notes: Dividend-reinvested ETF total-return proxy for the named index.
+- target_id: FX.EURUSD
+  vendor: yahoo
+  symbol: EURUSD=X
+  calc: close
+  unit: USD per EUR
+- target_id: FX.USDJPY
+  vendor: yahoo
+  symbol: JPY=X
+  calc: close
+  unit: JPY per USD
+- target_id: FX.GBPUSD
+  vendor: yahoo
+  symbol: GBPUSD=X
+  calc: close
+  unit: USD per GBP
+- target_id: FX.USDCHF
+  vendor: yahoo
+  symbol: CHF=X
+  calc: close
+  unit: CHF per USD
+- target_id: FX.USDCAD
+  vendor: yahoo
+  symbol: CAD=X
+  calc: close
+  unit: CAD per USD
+- target_id: FX.AUDUSD
+  vendor: yahoo
+  symbol: AUDUSD=X
+  calc: close
+  unit: USD per AUD
+- target_id: FX.NZDUSD
+  vendor: yahoo
+  symbol: NZDUSD=X
+  calc: close
+  unit: USD per NZD
+- target_id: FX.EURCHF
+  vendor: yahoo
+  symbol: EURCHF=X
+  calc: close
+  unit: CHF per EUR
+- target_id: FX.USDRUB
+  vendor: yahoo
+  symbol: RUB=X
+  calc: close
+  unit: RUB per USD
+- target_id: FX.USDINR
+  vendor: yahoo
+  symbol: INR=X
+  calc: close
+  unit: INR per USD
+- target_id: FX.USDCNY
+  vendor: yahoo
+  symbol: CNY=X
+  calc: close
+  unit: CNY per USD
+- target_id: FX.USDMXN
+  vendor: yahoo
+  symbol: MXN=X
+  calc: close
+  unit: MXN per USD
+- target_id: FX.USDZAR
+  vendor: yahoo
+  symbol: ZAR=X
+  calc: close
+  unit: ZAR per USD
+- target_id: FX.USDTRY
+  vendor: yahoo
+  symbol: TRY=X
+  calc: close
+  unit: TRY per USD
+- target_id: CMDTY.BRENT
+  vendor: yahoo
+  symbol: BNO
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: CMDTY.WTI
+  vendor: yahoo
+  symbol: USO
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: CMDTY.GOLD
+  vendor: yahoo
+  symbol: GLD
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: CMDTY.COPPER
+  vendor: yahoo
+  symbol: CPER
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: CMDTY.NATGAS
+  vendor: yahoo
+  symbol: UNG
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: CMDTY.SILVER
+  vendor: yahoo
+  symbol: SLV
+  calc: total_return
+  unit: USD per contract unit
+  notes: Commodity ETF total-return proxy; captures the fund return including distributions.
+- target_id: SECTOR.GICS.ENERGY
+  vendor: yahoo
+  symbol: XLE
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.MATERIALS
+  vendor: yahoo
+  symbol: XLB
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.INDUSTRIALS
+  vendor: yahoo
+  symbol: XLI
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.CONSUMER_DISCRETIONARY
+  vendor: yahoo
+  symbol: XLY
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.CONSUMER_STAPLES
+  vendor: yahoo
+  symbol: XLP
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.HEALTH_CARE
+  vendor: yahoo
+  symbol: XLV
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.FINANCIALS
+  vendor: yahoo
+  symbol: XLF
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.INFORMATION_TECHNOLOGY
+  vendor: yahoo
+  symbol: XLK
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.COMMUNICATION_SERVICES
+  vendor: yahoo
+  symbol: XLC
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.UTILITIES
+  vendor: yahoo
+  symbol: XLU
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: SECTOR.GICS.REAL_ESTATE
+  vendor: yahoo
+  symbol: XLRE
+  calc: total_return
+  unit: total return percent
+  notes: SPDR ETF total-return proxy for GICS sector
+- target_id: INDEX.SPX
+  vendor: stooq
+  symbol: ^spx
+  calc: close
+  unit: index points
+  notes: Close only; Stooq does not provide adjusted closes.
+- target_id: CMDTY.WTI
+  vendor: stooq
+  symbol: cl.f
+  calc: close
+  unit: USD per contract unit
+  notes: Continuous futures close; Stooq does not publish total return.
+- target_id: FX.EURUSD
+  vendor: ecb
+  symbol: EXR.D.USD.EUR.SP00.A
+  calc: close
+  unit: USD per EUR
+  quote_direction: direct
+- target_id: FX.USDCHF
+  vendor: snb
+  symbol: devkua
+  calc: close
+  unit: CHF per USD
+  quote_direction: direct
+  notes: SNB foreign-exchange cube, select the USD1 dimension for CHF per USD.
+- target_id: INDEX.IMOEX
+  vendor: moex
+  symbol: IMOEX
+  calc: close
+  unit: index points
+  priority: 20
+  notes: MOEX ISS stock index reference.
+- target_id: INDEX.MCFTR
+  vendor: moex
+  symbol: MCFTR
+  calc: total_return
+  unit: index points
+  priority: 20
+  notes: MOEX ISS total-return index reference.
+- target_id: FX.CNYRUB
+  vendor: cbr
+  symbol: CNY/RUB
+  calc: reference_rate
+  quote_direction: direct
+  unit: RUB per CNY
+  priority: 20
+  notes: CBR official reference FX; no tradable open.
+- target_id: RU.GOVT_YIELD.10Y
+  vendor: moex
+  symbol: RUOFZ10Y
+  calc: close
+  unit: percent yield
+  priority: 20
+  notes: MOEX ISS OFZ 10-year benchmark yield reference.
+- target_id: INDEX.RGBI
+  vendor: moex
+  symbol: RGBI
+  calc: close
+  unit: index points
+  priority: 20
+  notes: MOEX ISS government bond price index.

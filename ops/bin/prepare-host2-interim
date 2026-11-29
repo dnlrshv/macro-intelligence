@@ -1,0 +1,11 @@
+#!/bin/bash
+# One-time preparation for the owner-authorized, single sparsebundle interim.
+# Keeps the December two-volume renderer and every volume guard unchanged.
+# Writes configuration and plists only. Does not initialise PG, load agents or expose ports.
+set -euo pipefail
+umask 077
+repo=/Volumes/mi-interim/repo
+source "$repo/ops/lib/volume-guard.sh"
+mi_guard_volume /Volumes/mi-interim /Volumes/mi-interim/data
+mi_guard_volume /Volumes/mi-interim /Volumes/mi-interim/state
+exec "$repo/.venv/bin/python" "$repo/ops/host2_interim.py"
