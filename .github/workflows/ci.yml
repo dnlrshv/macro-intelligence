@@ -34,6 +34,11 @@ jobs:
     env:
       MI_DATA_ROOT: ${{ github.workspace }}/.ci-data
       MI_ALLOW_ANY_DATA_ROOT: "1"
+      # CLI help tests compare plain text: no colour and a wide terminal, as on a local run.
+      NO_COLOR: "1"
+      TERM: dumb
+      COLUMNS: "200"
+      _TYPER_FORCE_DISABLE_TERMINAL: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
