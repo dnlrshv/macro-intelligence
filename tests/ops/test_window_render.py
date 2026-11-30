@@ -8,7 +8,7 @@ import pytest
 from mi.ops import OPS_DIR
 from mi.ops.config import COLLECTOR_KINDS, ConfigError, parse_config
 from mi.ops.render import render_plists
-from tests.ops.conftest import FakeHost, fake_host_config, install_rendered, host1_raw, write_exe
+from tests.ops.conftest import FakeHost, fake_host_config, host1_raw, install_rendered, write_exe
 from tests.ops.test_render import source_env
 
 

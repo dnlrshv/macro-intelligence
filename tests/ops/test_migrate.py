@@ -144,9 +144,7 @@ def test_remote_dump_command_is_quoted() -> None:
     remote = shlex.split(cmd[5])  # what the remote shell sees
     assert remote[:2] == ["/bin/bash", "-c"]
     script = shlex.split(remote[2])
-    assert (
-        "/Users/me/mi interim/mi.env;" in script or "/Users/me/mi interim/mi.env" in script
-    )
+    assert "/Users/me/mi interim/mi.env;" in script or "/Users/me/mi interim/mi.env" in script
     assert script[-5:] == [
         "/Users/me/market-intelligence/.venv/bin/mi", "ops", "dump", "--name",
         "20261201T090000Z-migration",

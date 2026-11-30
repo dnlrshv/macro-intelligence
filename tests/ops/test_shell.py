@@ -774,9 +774,7 @@ def test_postgres_service_refuses_an_uninitialised_cluster(fake_host: FakeHost) 
 
 
 def test_mi_ops_wrapper_guards_then_runs_mi_ops(fake_host: FakeHost) -> None:
-    result = fake_host.run(
-        "mi-ops", str(fake_host.env_file), "restore-drill", "--source", "fast"
-    )
+    result = fake_host.run("mi-ops", str(fake_host.env_file), "restore-drill", "--source", "fast")
     assert result.returncode == 0, result.stderr
     args = (fake_host.cfg.pg_root / "mi-args").read_text().splitlines()
     assert args == ["ops", "restore-drill", "--source", "fast"]

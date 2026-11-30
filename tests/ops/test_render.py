@@ -141,8 +141,7 @@ def test_env_file_sets_paths_caches_and_service_args(rendered: Path) -> None:
     assert out[:3] == [
         "/Volumes/mi-archive/market-intelligence",
         "/Volumes/mi-fast/market-intelligence/pg",
-        "postgresql+psycopg://mi@/mi?host=/Volumes/mi-fast/market-intelligence/run"
-        "&port=5432",
+        "postgresql+psycopg://mi@/mi?host=/Volumes/mi-fast/market-intelligence/run&port=5432",
     ]
     for value in out[3:8]:
         assert value.startswith("/Volumes/mi-archive/market-intelligence/"), value

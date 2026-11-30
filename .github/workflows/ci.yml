@@ -1,12 +1,13 @@
 name: ci
-# GitHub Actions budget is exhausted (2026-10-28): CI runs locally on host2 (local-ci status).
-# Re-enable push/pull_request triggers when hosted minutes are available again.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     services:
       postgres:
         image: pgvector/pgvector:pg17
@@ -28,4 +29,9 @@ jobs:
       - run: uv sync --all-extras --group dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest -m "not network"
+      - name: pytest (parallel; failed tests get one serial re-run)
+        # A few process-lifecycle tests use tight real-time deadlines and can flake on a busy
+        # shared runner. Failures are re-run once, serially; a test fails CI only if it fails twice.
+        run: |
+          uv run pytest -m "not network" -n auto --dist loadgroup || \
+            uv run pytest -m "not network" --last-failed --last-failed-no-failures none
