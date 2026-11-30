@@ -6,25 +6,30 @@ on:
   workflow_dispatch:
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # The ops and browser-lifecycle code targets macOS (launchd, process groups), so CI runs on
+    # macOS with a throwaway Postgres 18 + pgvector cluster, like the project's local CI.
+    runs-on: macos-latest
     timeout-minutes: 240
-    services:
-      postgres:
-        image: pgvector/pgvector:pg17
-        env:
-          POSTGRES_USER: mi
-          POSTGRES_PASSWORD: mi
-          POSTGRES_DB: mi_test
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U mi" --health-interval 5s --health-timeout 5s --health-retries 20
     env:
-      MI_TEST_PG_DSN: postgresql+psycopg://mi:mi@localhost:5432/mi_test
       MI_DATA_ROOT: ${{ github.workspace }}/.ci-data
       MI_ALLOW_ANY_DATA_ROOT: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - name: Postgres 18 + pgvector (throwaway cluster)
+        run: |
+          brew install postgresql@18 pgvector
+          PG="$(brew --prefix postgresql@18)/bin"
+          D="$RUNNER_TEMP/pgdata"
+          "$PG/initdb" -D "$D" --locale=en_US.UTF-8 --encoding=UTF8 --auth=trust --no-sync
+          printf "%s\n" "listen_addresses = '127.0.0.1'" "port = 55432" "unix_socket_directories = ''" \
+            "max_connections = 300" "fsync = off" "synchronous_commit = off" "full_page_writes = off" \
+            >> "$D/postgresql.conf"
+          "$PG/pg_ctl" -D "$D" -l "$RUNNER_TEMP/pg.log" -w -t 60 start
+          "$PG/createdb" -h 127.0.0.1 -p 55432 mi_test
+          echo "$PG" >> "$GITHUB_PATH"
+          echo "MI_TEST_PG_BIN=$PG" >> "$GITHUB_ENV"
+          echo "MI_TEST_PG_DSN=postgresql+psycopg://$(whoami)@127.0.0.1:55432/mi_test" >> "$GITHUB_ENV"
       - run: uv python install 3.12
       - run: uv sync --all-extras --group dev
       - run: uv run ruff check .
