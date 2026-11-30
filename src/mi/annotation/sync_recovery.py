@@ -940,6 +940,9 @@ def _replay_triage(
         TRIAGE_PROMPT_V2,
         TRIAGE_PROMPT_V3,
         TRIAGE_PROMPT_V4,
+        TRIAGE_PROMPT_V5,
+        TRIAGE_PROMPT_V6,
+        TRIAGE_PROMPT_V7,
         TRIAGE_PROMPT_VERSION,
         TRIAGE_SCHEMA,
         TRIAGE_TASK,
@@ -1008,6 +1011,9 @@ def _replay_triage(
         return
     for version, template in (
         (TRIAGE_PROMPT_VERSION, TRIAGE_PROMPT),
+        ("triage-v7", TRIAGE_PROMPT_V7),
+        ("triage-v6", TRIAGE_PROMPT_V6),
+        ("triage-v5", TRIAGE_PROMPT_V5),
         ("triage-v4", TRIAGE_PROMPT_V4),
         ("triage-v3", TRIAGE_PROMPT_V3),
         ("triage-v2", TRIAGE_PROMPT_V2),
@@ -1030,8 +1036,17 @@ def _replay_triage(
     current = []
     # Each v5 detector must match the exact input that was sent under the archived policy.
     renderers = (
-        ({}, {"previous_v5": True}, {"expanded_v5": True}, {"original_v5": True})
-        if template_version == TRIAGE_PROMPT_VERSION
+        ({},)
+        if template_version in ("triage-v7", "triage-v8")
+        else ({"v6_q11m": True},)
+        if template_version == "triage-v6"
+        else (
+            {"v5_q11k": True},
+            {"previous_v5": True},
+            {"expanded_v5": True},
+            {"original_v5": True},
+        )
+        if template_version == "triage-v5"
         else ({"legacy": True},)
     )
     for index, doc in pending:
@@ -1341,6 +1356,12 @@ def _recover_reask(
         else [
             (quote_reask_contract(schema_version), by_id),
             (quote_reask_contract(schema_version, include_allocations=True), by_id),
+            (
+                quote_reask_contract(
+                    schema_version, include_allocations=True, legacy_allocations=True
+                ),
+                by_id,
+            ),
         ]
     )
     if legacy_by_id:

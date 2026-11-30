@@ -413,7 +413,7 @@ def test_identity_reask_requires_final_quote_and_surface_survival(fresh_engine):
 
 @pytest.mark.db
 def test_triage_v3_records_stubs_and_admits_short_release(fresh_engine):
-    assert triage.TRIAGE_PROMPT_VERSION == "triage-v5"
+    assert triage.TRIAGE_PROMPT_VERSION == "triage-v8"
     for phrase in ("originating", "downstream", "supplied lead", "restoration", "vague political"):
         assert phrase in triage.TRIAGE_PROMPT
     with Session(fresh_engine) as session, session.begin():

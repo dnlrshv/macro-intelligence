@@ -7,7 +7,7 @@ from mi.annotation import prompts
 
 def test_prompt_v5_semantics_and_identity():
     prompt = prompts.CURRENT_ANNOTATION_CONTRACT.prompt
-    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.2"
+    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.4"
     assert prompts.CURRENT_ANNOTATION_CONTRACT.template_sha != prompts.ANNOTATION_PROMPT_V4_SHA
     for phrase in (
         "stated change, comparator or enacted directional action",

@@ -17,7 +17,8 @@ from mi.annotation.prompts import (
     ANNOTATION_PROMPT_V3_SHA,
     ANNOTATION_PROMPT_V4_SHA,
     ANNOTATION_PROMPT_V5_SHA,
-    ANNOTATION_PROMPT_V52_SHA,
+    ANNOTATION_PROMPT_V53_SHA,
+    ANNOTATION_PROMPT_V54_SHA,
     ANNOTATION_SCHEMA_VERSION,
     ARCHIVED_ANNOTATION_CONTRACTS,
 )
@@ -120,6 +121,7 @@ def test_annotation_progress_counts_only_successful_current_cells_per_seat(reade
         "done-v1": (ANNOTATION_PROMPT_SHA, ANNOTATION_SCHEMA_VERSION),
         "done-v2": (ANNOTATION_PROMPT_V2_SHA, "v2"),
         "done-v3": (ANNOTATION_PROMPT_V3_SHA, "v3"),
+        "superseded-v53": (ANNOTATION_PROMPT_V53_SHA, "v4"),
         "superseded-v4": (ANNOTATION_PROMPT_V4_SHA, "v4"),
         "archived-v4": (archived_v4.template_sha, archived_v4.schema_version),
         "wrong-template": ("b" * 64, "v4"),
@@ -134,7 +136,8 @@ def test_annotation_progress_counts_only_successful_current_cells_per_seat(reade
             "done-v1",
             "done-v2",
             "done-v3",
-            "done-v52",
+            "done-v54",
+            "superseded-v53",
             "superseded-v4",
             "archived-v4",
             "failed",
@@ -151,7 +154,7 @@ def test_annotation_progress_counts_only_successful_current_cells_per_seat(reade
             "future-document",
         ):
             template_sha, schema_version = scenario_identities.get(
-                scenario, (ANNOTATION_PROMPT_V52_SHA, "v4")
+                scenario, (ANNOTATION_PROMPT_V54_SHA, "v4")
             )
             doc = Document(
                 source_id=source.id,
@@ -211,16 +214,16 @@ def test_annotation_progress_counts_only_successful_current_cells_per_seat(reade
                 )
     rows = reader.annotation_progress(now=now)
     row = next(r for r in rows if r["seat"] == cfg.name)
-    assert row["eligible"] - before["eligible"] == 15
+    assert row["eligible"] - before["eligible"] == 16
     assert row["completed"] == 5
     assert row["failed_attempts"] == 3
     assert row["remaining"] == row["eligible"] - 5
     assert row["completion_ratio"] == 5 / row["eligible"]
     assert row["seat_revision"] == revision
-    assert row["template_sha"] == ANNOTATION_PROMPT_V52_SHA
+    assert row["template_sha"] == ANNOTATION_PROMPT_V54_SHA
     assert row["schema_version"] == "v4"
     assert row["counted_identities"] == [
-        [ANNOTATION_PROMPT_V52_SHA, "v4"],
+        [ANNOTATION_PROMPT_V54_SHA, "v4"],
         [ANNOTATION_PROMPT_V3_SHA, "v3"],
         [ANNOTATION_PROMPT_V2_SHA, "v2"],
         [ANNOTATION_PROMPT_SHA, ANNOTATION_SCHEMA_VERSION],
@@ -230,7 +233,7 @@ def test_annotation_progress_counts_only_successful_current_cells_per_seat(reade
     assert response.status_code == 200
     http_row = next(r for r in response.json()["rows"] if r["seat"] == cfg.name)
     assert http_row["completed"] == 5
-    assert http_row["template_sha"] == ANNOTATION_PROMPT_V52_SHA
+    assert http_row["template_sha"] == ANNOTATION_PROMPT_V54_SHA
     assert http_row["schema_version"] == "v4"
     assert http_row["counted_identities"] == row["counted_identities"]
 

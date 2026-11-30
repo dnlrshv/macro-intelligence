@@ -601,7 +601,7 @@ outages and restorations, airport restrictions, broker IT, custody or office not
 personality or lifestyle profiles are negative unless the lead gives a material development.
 Vague political talk without a concrete measure, decision or call is also negative.
 
-A paid annotation run uses the configured gate's latest successful v5 verdict for the current
+A paid annotation run uses the configured gate's latest successful v7 verdict for the current
 revision. A positive must have `worth_annotating=true` and a class other than `stub`. Stubs remain
 negative verdicts. The existing `audit_fraction` samples 5% of gate negatives, including stubs,
 for annotation with `audit=true`. Gold and overlap flags affect ordering and family coverage.
@@ -614,21 +614,56 @@ source selector, including when both seats say no. `triage_audit_sources` adds a
 revisions from listed source slugs. Audit verdicts are stored with their role and never admit or
 veto a document. The separate `audit_fraction` controls annotation of gate negatives.
 
-Triage v5 defaults to yes for plausible material market, economic, policy or named-issuer
+Triage v6 retains v5’s recall-first rules and defaults to yes for plausible material market, economic, policy or named-issuer
 implications; short macro, policy and fiscal wires can qualify. Routine client notices, local
 outages, accidents and launches are excluded unless broader market impact is established.
 Financial-press analysis of consumer or luxury company business is analysis. Classification follows
 main purpose: originating official series releases are data releases, downstream coverage is news,
 monitors and commentary are analysis, and central house targets and recommendations are forecasts.
 
-For recognizable front matter, including some unlabelled PDF title pages, contents entries,
-disclaimers, glossaries and copyright notices, triage scans at most 20,000 characters for the first
-subsequent passage and sends up to `lead_chars` from there. The scan classifies complete lines,
-including those in a paragraph that continues past the scan boundary. Input metadata records
-`lead_offset`, `lead_skipped` and `front_matter_only`. If the bounded scan finds no passage, it sends
-the original excerpt and overrides a valid negative gate response to yes with reason
-`front matter only; routed forward`. Audit responses remain independent. Recovery checks historical
-lead renderings against the archived request fingerprint using the original selection policy.
+Triage v6 treats filing metadata and bare item headings as stubs; static governance documents
+as boilerplate unless they announce material changes to rights, fees, limits, control or structure;
+and procedural consultation notices without proposals or results as other. Excluded custody,
+payment and order-instruction notices are boilerplate. A research note centred on the publisher's
+buy, sell or hold call, target or allocation is a forecast or house view. Identifiable financing
+with execution terms is worth annotating. Confidence is the calibrated probability that the
+worth-annotating verdict, whether true or false, is correct.
+
+Triage v7 gives a specific named issuer's offering or tap with execution terms precedence
+above client-order instructions, and classifies it as news. Philanthropy, lifestyle and personality
+pieces are other unless a concrete business, market or policy implication is stated. A house call,
+target, entry level or thesis in a title, opening, sidebar, summary table or conclusion is a house
+view even when the body reviews results. Verdict and class depend on text, not feed or source.
+
+Triage v8 classifies newspaper and wire reports of auction results, data releases and official
+statistics as news; the official release itself may be a data release. Social, housing and political
+feature teasers without a concrete figure, policy decision or market move are other and excluded.
+
+For a gate no, an offering-specific issuance cue and execution term in the same paragraph and
+within 400 characters of one another in the rendered lead or first 40,000 body characters forwards
+the document, recording `forward_reason=financing_terms`. Audit reports, financial-statement
+notes, social issues and fee schedules are excluded in the matching window. Terms include ISINs,
+par prices, coupon or yield percentages, scaled currency amounts, maturities, instrument tenors
+and order-book dates; bare amounts and durations do not qualify. The deterministic audit sample is
+evaluated independently and recorded in `sampled_reason` even for forwarded rows. Forwarded gate
+negatives need no triage audit. Otherwise, a gate no with confidence at least 0.9, body longer than
+3,000 characters and an offering-specific execution term in its lead is also audited.
+
+For recognizable front matter, triage scans up to 40,000 characters for the first substantive
+passage and sends up to `lead_chars` from there. Skip kinds include covers (a title corroborated by
+contents, a board approval or a PUBLIC stamp), disclaimers (including translation notices), TOCs
+(including page-numbered entries), and glossaries (including `KISALTMALAR` and `TÜFE: Tüketici Fiyat
+Endeksi`). Dotted leaders identify TOC rows even when their labels contain punctuation or market
+terms. Undotted page references can continue across blocks. Inferring an unheaded TOC after a
+dated cover requires an ordered run of page numbers followed by a data table. The scan continues
+through any recognizable front matter after a TOC. Ambiguous lines stay in the lead, including
+headings and openings of wrapped sentences, analyst calls, market tables and financing terms.
+Metadata records `lead_offset`, `lead_skipped`, `lead_skip_kinds` when applicable, and
+`front_matter_only`.
+If the bounded scan finds no passage, it sends the original excerpt and overrides a valid negative
+gate response to yes with reason `front matter only; routed forward`. Audit responses remain
+independent. Recovery checks historical lead renderings against the archived request fingerprint
+using the original selection policy.
 
 Run `mi annotate triage-review --since YYYY-MM-DD` to print a read-only JSON report of live
 triage decisions whose latest gate verdict was recorded on or after that UTC date. Each row
@@ -843,9 +878,12 @@ quotes and surfaces and final entity survival are reported separately.
 ### Signal identity and registry resolution
 
 Annotation prompt v5 uses the v4 schema and has its own template SHA; the v4 template remains
-available for reading and recovery. Signed actual signals require the target and an explicit change,
-comparator or enacted directional action in the quote. The runner requests one replacement quote;
-if it still lacks that evidence, validation drops the row as `actual_without_comparator`. Actual confidence concerns the price-relevant direction, while
+available for reading and recovery. Signed actual signals use sentence or table-row evidence:
+change words, signed changes and comparisons can establish a move. A pure level such as
+“Brent traded at $79.1” is dropped as `actual_without_comparator`; an opposite move such as
+“CPI fell” for an upward signal is `actual_sign_mismatch`. “CPI rose” or a weekly comparison
+supports the corresponding signal. The runner requests replacement evidence once for either
+failure. Actual confidence concerns the price-relevant direction, while
 local operational events without broader impact and retrospective portfolio attribution
 without a fresh view are omitted. Debt issuance alone is not an equity direction. Explicit
 house allocations, including neutral allocations, take priority under the row cap; a quote
@@ -882,9 +920,10 @@ The original reply stays in `raw_output` and the continuation result is recorded
 continuation was charged and its reply remains unavailable, recovery records the failure
 and keeps the primary rows.
 
-Signed actuals require an anchored quote connecting the named target and measure to a realized
-move, prior-value comparison or enacted directional action. The validator requests replacement
-evidence once and drops the row as `actual_without_comparator` if the evidence still fails.
+Signed actuals use the target's sentence or table row, preferring the target's own move when
+several targets appear. Change cues and explicit comparisons ground a move; opposing signs
+produce `actual_sign_mismatch`, while a pure level produces `actual_without_comparator`.
+The validator requests replacement evidence once. A quote that already passes is preserved.
 Actuals use an unspecified forecast horizon. A stated backward observation period belongs in
 `measure`, and routine CPI or credit prints have magnitude at most 1 unless the quote links
 them to an asset price. Neutral confidence is below 0.50. The validator strips an anchored
@@ -910,3 +949,40 @@ concise CLI errors.
 
 The rescore report prints direction agreement once for comparable signals and lists failed
 request records separately from stored annotation discards.
+
+### Revalidating stored attempts
+
+`mi annotate revalidate --since 2025-01-01 [--seat SEAT]` checks saved raw outputs,
+including failed and discarded attempts, without model calls or writes. It prints changed
+entity indexes, outcomes and reasons, retaining an original quote when it validates.
+Persistent replay is a follow-up requiring versioned results consistent with dataset exports;
+rerun the trial to restore rows in the meantime.
+
+Prompt v5.3 distinguishes a level from a change: a chart level of 14.61% or a
+3.46 rouble dividend has direction zero or is omitted. Rate cuts harming banks
+are a negative banks spillover. OIS and futures-implied paths and market-pricing
+reference lines are actuals with a `market-implied` measure, not house forecasts.
+Illustrative issuer lists stay in one generic bucket row, leaving room for macro,
+policy-rate and FX calls. Past records are actuals; forecasts need a future horizon.
+An explicit rate hold has magnitude zero. A conditional ruble weakening is a RUB
+forecast with direction -1 and confidence at most 0.6.
+
+Allocation recognition joins soft PDF line wraps while retaining bullet, numbered
+item and stance-heading boundaries. It recognises positive, constructive, negative,
+cautious and neutral house language and uses the target of a change in stance.
+Continuation is triggered when distinct grounded primary and remaining calls exceed
+12; asset class, target and stance distinguish the calls. Dividend yield, inflation
+expectations and monthly CPI retain distinct measures; sovereign yields, policy
+rates and asset prices use their corresponding canonical measures.
+
+
+Prompt v5.4 identifies bond-buy recommendations and auction or placement proceeds by
+their positioning or financing flow, reserving yield rows for stated yield moves or views.
+Forecast horizons reflect the stated medium term or year-end date when present. Earlier
+prompt identities remain available for recovery.
+
+Actual comparator scope retains chart headings with their bullets and a preceding sentence
+for bounded anaphora. Clause and tenor evidence prevents borrowing another target's move
+or an inexact government-yield cohort. Exact tenor binding requires quote evidence.
+Allocation continuation counts validated distinct calls and includes relative preferences,
+curve positioning and explicit house forecasts. Soft wraps stop at new paragraphs and headings.

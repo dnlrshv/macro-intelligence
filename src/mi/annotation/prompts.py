@@ -498,6 +498,37 @@ ANNOTATION_PROMPT_V52 = (
 """
 )
 ANNOTATION_PROMPT_V52_SHA = sha256_hex(ANNOTATION_PROMPT_V52.strip())
+ANNOTATION_PROMPT_V53 = (
+    ANNOTATION_PROMPT_V52
+    + """
+- A dated level without a change, such as 14.61% on the chart or dividends of 3.46 roubles,
+  has direction 0 or is omitted; never infer a sign from a level.
+- An effect on another sector is a spillover for that sector: further rate cuts would harm
+  banks is banks direction -1, not a policy-rate forecast.
+- Market-implied pricing, including OIS, futures paths and chart reference lines, is actual
+  with measure "market-implied <measure>". A forecast is the publisher's own view only.
+- Do not split illustrative lists (например, for example, such as, issuer names in parentheses)
+  into separate rows when they only illustrate a generic bucket; use one bucket row. Preserve
+  room for macro, policy-rate and FX calls from the same document.
+- Past or realised records, such as record revenue in 2023, are actual. Forecasts need a future horizon.
+- An explicit unchanged or hold call, such as keeping the rate at 21%, has magnitude 0.
+- A conditional FX statement such as could lead to ruble weakening is a forecast for the single
+  currency RUB with direction -1 and confidence at most 0.6, not a currency pair.
+"""
+)
+ANNOTATION_PROMPT_V53_SHA = sha256_hex(ANNOTATION_PROMPT_V53.strip())
+ANNOTATION_PROMPT_V54 = (
+    ANNOTATION_PROMPT_V53
+    + """
+- Bond-buy recommendations and auction or placement proceeds are positioning or financing rows;
+  name the flow in the measure ("bond positioning" or "auction proceeds"). Only a stated
+  yield move or yield view is a yield row.
+- A forecast row states the horizon the text gives: "medium term", "orta vadede" and
+  "в среднесрочной перспективе" mean medium; "by year-end" means the year-end date.
+  Use unspecified only when the text gives no horizon.
+"""
+)
+ANNOTATION_PROMPT_V54_SHA = sha256_hex(ANNOTATION_PROMPT_V54.strip())
 ANNOTATION_SCHEMA_V52 = {
     **ANNOTATION_SCHEMA_V4,
     "properties": {
@@ -518,9 +549,9 @@ ANNOTATION_SCHEMA_V52 = {
         },
     },
 }
-CURRENT_ANNOTATION_PROMPT = ANNOTATION_PROMPT_V52
+CURRENT_ANNOTATION_PROMPT = ANNOTATION_PROMPT_V54
 CURRENT_ANNOTATION_SCHEMA_VERSION = ANNOTATION_SCHEMA_VERSION_V4
-CURRENT_ANNOTATION_PROMPT_SHA = ANNOTATION_PROMPT_V52_SHA
+CURRENT_ANNOTATION_PROMPT_SHA = ANNOTATION_PROMPT_V54_SHA
 
 
 @dataclass(frozen=True)
@@ -623,9 +654,25 @@ ANNOTATION_CONTRACT_V52 = AnnotationContract(
     ANNOTATION_SCHEMA_V52,
     tolerated_errors=PER_RESULT_ERRORS,
 )
-CURRENT_ANNOTATION_CONTRACT = ANNOTATION_CONTRACT_V52
+ANNOTATION_CONTRACT_V53 = AnnotationContract(
+    "v5.3",
+    ANNOTATION_PROMPT_V53,
+    ANNOTATION_SCHEMA_VERSION_V4,
+    ANNOTATION_SCHEMA_V52,
+    tolerated_errors=PER_RESULT_ERRORS,
+)
+ANNOTATION_CONTRACT_V54 = AnnotationContract(
+    "v5.4",
+    ANNOTATION_PROMPT_V54,
+    ANNOTATION_SCHEMA_VERSION_V4,
+    ANNOTATION_SCHEMA_V52,
+    tolerated_errors=PER_RESULT_ERRORS,
+)
+CURRENT_ANNOTATION_CONTRACT = ANNOTATION_CONTRACT_V54
 # Current contract for each supported schema version, newest first.
 ANNOTATION_CONTRACTS: tuple[AnnotationContract, ...] = (
+    ANNOTATION_CONTRACT_V54,
+    ANNOTATION_CONTRACT_V53,
     ANNOTATION_CONTRACT_V52,
     ANNOTATION_CONTRACT_V51,
     ANNOTATION_CONTRACT_V5,

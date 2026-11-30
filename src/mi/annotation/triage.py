@@ -75,7 +75,7 @@ from mi.llm.types import Provenance
 logger = logging.getLogger(__name__)
 
 TRIAGE_TASK = "annotation_triage"
-TRIAGE_PROMPT_VERSION = "triage-v5"
+TRIAGE_PROMPT_VERSION = "triage-v8"
 
 
 class TriageDocClass(enum.StrEnum):
@@ -151,7 +151,7 @@ worth_annotating=false unless the lead states a concrete, material market, econo
 development. Apply the same threshold to a disruption and the return to normal operations.
 """
 )
-TRIAGE_PROMPT = (
+TRIAGE_PROMPT_V5 = (
     TRIAGE_PROMPT_V4
     + """
 Default to worth_annotating=true when visible text supports a plausible material market,
@@ -170,6 +170,59 @@ analysis for market monitors, broker bond monitors and interpretive commentary e
 bullets report auction results or macro figures; forecast_or_house_view when the publisher's own
 target, recommendation or allocation is central; stub only for headline-only items with no body
 paragraph; rejected general-news wires about accidents, incidents or routine disruptions are other.
+"""
+)
+TRIAGE_PROMPT_V6 = (
+    TRIAGE_PROMPT_V5.replace(
+        "confidence: number in [0, 1], your calibrated confidence in worth_annotating.",
+        "confidence: number in [0, 1], your calibrated probability that your worth_annotating "
+        "verdict (true or false) is correct.",
+    )
+    + """
+SEC or regulatory filing notices containing only filer metadata and bare item headings
+(such as Item 8.01 Other Events and Item 9.01 Financial Statements and Exhibits) with no
+substantive body are worth_annotating=false, doc_class=stub.
+Static governance documents, including constitutions, charters, bylaws, articles of association,
+corporate governance statements, depositary or brokerage terms and regulations, are
+worth_annotating=false, doc_class=boilerplate, unless they announce a material change such as
+new terms changing fees, limits or rights, a restructuring, or a change of control.
+Committee minutes or notices only approving or announcing publication of a consultation, without
+its results or proposals, are worth_annotating=false, doc_class=other.
+Excluded client notices about custody or storage bank changes, payment details or order-submission
+instructions have doc_class=boilerplate.
+When a research note's central content is the publisher's own buy, sell or hold call, target price
+or allocation, use doc_class=forecast_or_house_view, even if most of the text is analysis.
+Identifiable financing with execution terms (amount, coupon or yield, tenor, ISIN, placement or
+tap result) is worth_annotating=true.
+"""
+)
+TRIAGE_PROMPT_V7 = (
+    TRIAGE_PROMPT_V6
+    + """
+A specific named issuer's issue, additional issue or tap, placement, offering, book-building or
+auction with an execution term (amount, coupon or yield, price such as 100% of par or 100% от
+номинала, tenor or maturity, ISIN, rating or order-book dates) is worth_annotating=true,
+doc_class=news, even inside client order-submission instructions. Exclude client notices only
+when generic how-to or account notices lack a specific issuer offering.
+Exclude philanthropy, lifestyle and personality pieces, including pledges, donations and executive
+profiles, are worth_annotating=false, doc_class=other, unless they state a concrete business,
+market or policy implication for a named issuer or market.
+A house buy/sell/hold call, target price, entry levels (покупка от уровней) or investment thesis
+(Основная идея: ставка на) on a named security in the title, first paragraph, sidebar, summary
+table (including when extraction splits lines) or conclusion means doc_class=forecast_or_house_view,
+even when most of the body reviews results.
+Decide worth_annotating and doc_class from text only, never the feed or source name. Identical
+text must get the identical verdict and class.
+"""
+)
+TRIAGE_PROMPT = (
+    TRIAGE_PROMPT_V7
+    + """
+A newspaper or wire report of an auction result, data release or official statistic (such as
+"Минфин удовлетворил заявки на ОФЗ" or "annual CPI exceeded 7%") is doc_class=news,
+or doc_class=data_release when it is the official release itself, not analysis.
+A social, housing or political feature teaser with no concrete figure, policy decision or market
+move (such as a housing-shortage and eviction feature) is worth_annotating=false, doc_class=other.
 """
 )
 TRIAGE_TEMPLATE_SHA = sha256_hex(TRIAGE_PROMPT.strip())
@@ -341,7 +394,7 @@ def _expanded_v5_lead(body: str, limit: int) -> tuple[str, int, bool]:
     return body[:limit], 0, True
 
 
-def _lead(body: str, limit: int, *, previous_v5: bool = False) -> tuple[str, int, bool]:
+def _q11k_lead(body: str, limit: int, *, previous_v5: bool = False) -> tuple[str, int, bool]:
     scan = body[:_LEAD_SCAN_CHARS]
     title_end = _title_page_end(scan)
     truncated = len(body) > len(scan)
@@ -390,6 +443,555 @@ def _lead(body: str, limit: int, *, previous_v5: bool = False) -> tuple[str, int
     return body[:limit], 0, skipped
 
 
+# Headings may be preceded by a running page header on the same or preceding line.
+_Q11M_HEADING = re.compile(
+    r"(?:table of contents|contents(?:\s+page)?|in this\s+issue|glossary(?: and abbreviations)?|"
+    r"abbreviations|acronyms|disclaimer|legal disclaimer|important information|"
+    r"copyright|distribution notice|translation notice|title page|отказ от ответственности|"
+    r"содержание|оглавление|сокращения|глоссарий|"
+    r"içindekiler(?: tablosu)?(?: ve kısaltmalar)?|kısaltmalar|başlıca terimler)",
+    re.I,
+)
+_SENTENCE = re.compile(r"[.!?](?:[”’\"»)]*)?(?:\s|$)")
+_Q11M_SECTION_NUMBER = r"(?:(?:(?:Статья|Раздел|§)\s*)?\d+(?:\.\d+)*)"
+_Q11M_ROMAN_SECTION = r"(?-i:[IVXLCDM]+)\."
+_Q11M_SECTION = re.compile(rf"^(?:{_Q11M_SECTION_NUMBER}\.|{_Q11M_ROMAN_SECTION})\s+", re.I)
+# Try each contiguous run of dotted initials only at its start.
+_Q11M_INITIALS = re.compile(
+    r"^(?:[A-ZА-ЯЁ]\.\s+)+(?=[A-ZА-ЯЁ])|\b(?<![A-ZА-ЯЁ]\.)(?:[A-ZА-ЯЁ]\.){2,}(?=\s+[A-ZА-ЯЁ])"
+)
+_Q11M_COMPANY_NAME = re.compile(r"(?:[A-ZÇĞİÖŞÜА-ЯЁ][\w&]*\s+){1,4}(?:Pty\.\s+Ltd\.|Pty\.|Ltd\.)")
+_Q11M_MARKET = re.compile(
+    r"(?<![\d.,])\d[\d.,]*%|\b[A-Z]{2,}/[A-Z]{2,}\s+[-+]?\d|"
+    r"(?<!\S)[\w/]+\s+[-+]?\d+[.,]\d+\s+[-+]?\d+[.,]\d+|"
+    r"[$€£¥₽]\s*\d+[.,]\d+|"
+    r"\b(?i:\d{1,2}[YM]|RUONIA|SOFR|EURIBOR|LIBOR|MosPRIME|Brent|WTI|ОФЗ)\s+[-+]?\d+[.,]\d+"
+)
+_Q11M_TERMS = re.compile(
+    r"\b(?:issuer|isin|amount|coupon|yield|tenor|target price|price target)\s*:|"
+    r"^issuer\s+\S|^isin\s+[A-Z]{2}[A-Z0-9]{9}\d\b|"
+    r"\b(?:amount|coupon|yield|tenor|target price|price target|TP|цель|целевая цена)\s+(?:[A-Z]{3}\s+)?\d|"
+    r"\b(?:эмитент|объ[её]м(?:\s+выпуска)?|срок(?:\s+обращения)?|(?:ставка\s+)?купона?|доходность)\s*:|"
+    r"\b(?:upgraded|downgraded|reiterated|initiated)\s+(?:to|at|with)\s+(?:buy|sell|hold)\b|"
+    r"—\s*(?:buy|sell|hold|покупать|продавать|держать)\b",
+    re.I,
+)
+_Q11P_CURRENCY_SYMBOL = r"[$€£¥₽]"
+_Q11P_CURRENCY_UNIT = rf"(?:USD|EUR|GBP|JPY|RUB|руб\.?|{_Q11P_CURRENCY_SYMBOL})"
+_Q11P_UNIT_SCALE = r"(?:billion|million|mln|bn|mn|m|b|млрд|млн|трлн|тыс)"
+_Q11P_SCALED_CURRENCY = (
+    rf"(?:{_Q11P_CURRENCY_UNIT}\s*{_Q11P_UNIT_SCALE}|{_Q11P_UNIT_SCALE}\s*{_Q11P_CURRENCY_UNIT})"
+)
+_Q11P_PRICE_LABEL = r"(?:(?:target|current)\s+price|price\s+target|(?:целевая|текущая)\s+цена)"
+_Q11P_SUMMARY_SEPARATOR = r"\s*(?:[,:=–—-]\s*)?"
+_Q11P_SUMMARY_TERMS = re.compile(
+    r"\b(?:покупка\s+от\s+уровн(?:я|ей)|основная\s+идея\s*:\s*ставка\s+на)\b|"
+    # Extraction can split a price label from its value.
+    rf"\b{_Q11P_PRICE_LABEL}\b(?=\s*(?:[,:(]|$))|"
+    # TOC titles can end in an infinitive, such as "No obligation to sell".
+    rf"\b(?:{_Q11P_PRICE_LABEL}|(?<!\bto\s)(?:buy|sell|hold)|покупать|продавать|держать|target|TP|цель|"
+    rf"share\s+price|last\s+(?:close|price)|цена\s+акци[ий])\b{_Q11P_SUMMARY_SEPARATOR}"
+    rf"(?:(?:{_Q11P_CURRENCY_UNIT}|\(\s*{_Q11P_CURRENCY_UNIT}\s*\))"
+    rf"{_Q11P_SUMMARY_SEPARATOR})?[-+]?\d|"
+    rf"{_Q11P_CURRENCY_SYMBOL}\s*[-+]?\d|"
+    # TOC titles can contain a bare code in parentheses, such as (USD).
+    rf"(?:,\s*{_Q11P_CURRENCY_UNIT}|(?<!\w){_Q11P_SCALED_CURRENCY}"
+    rf"|\(\s*(?:{_Q11P_SCALED_CURRENCY}|{_Q11P_CURRENCY_SYMBOL})\s*\))\s*[-+]?\d",
+    re.I,
+)
+_Q11M_DISCLAIMER = re.compile(
+    r"(?:настоящ(?:ий|ее|ая) (?:материал|документ|обзор|отч[её]т|презентация|публикация) "
+    r"(?:(?:подготовлен[ао]?|предназначен[ао]?|предоставлен[ао]?) "
+    r"(?:исключительно |только )?в информационных целях|"
+    r"носит (?:исключительно )?информационный характер|"
+    r"не является (?:инвестиционной рекомендацией|инвестиционным советом))|"
+    r"исключительно в информационных целях|"
+    r"this (?:document|publication|material|report|presentation|(?:marketing )?communication) "
+    r"(?:is|was|has been) (?:(?:provided|prepared|intended|distributed) )?"
+    r"(?:only |solely )?for (?:informational purposes|institutional investors)(?: only)?)\.?",
+    re.I,
+)
+# The label must end before the whitespace so a padded figure cannot hide a preposition.
+_Q11M_PAGE_SUFFIX = r"(?<!\bto)(?<!\bдо)\s+\d{1,3}(?:-\d{1,3})?"
+_Q11M_PAGE_ROW = re.compile(rf"[^:—–\n]{{1,149}}[^\s:—–]{_Q11M_PAGE_SUFFIX}", re.I)
+_Q11M_NUMBERED_PAGE_ROW = re.compile(
+    rf"(?:{_Q11M_SECTION_NUMBER}\.?|{_Q11M_ROMAN_SECTION}|Schedule\s+\d+)"
+    rf"\s+\S(?:[^\n]{{0,139}}\S)?{_Q11M_PAGE_SUFFIX}",
+    re.I,
+)
+_Q11P_NUMERIC_CELL = re.compile(r"[-+]?\d+(?:[.,]\d+)?%?")
+_Q11M_ISSUE_ENTRY = re.compile(r"^\d{1,3}\s+[^\d\s]")
+# Keep the v5 glossary matcher unchanged for archived inputs.
+_Q11M_GLOSSARY_ENTRY = re.compile(
+    r"(?:[A-ZÇĞİÖŞÜА-ЯЁ]{2,8}|(?:[A-Za-zÇĞİÖŞÜçğıöşüА-Яа-яЁё]\.){2,}|bps)"
+    r"\s*[:—–-]\s*[^\n]+"
+)
+_Q11M_GLOSSARY_ROW = re.compile(
+    r"(?:[A-ZÇĞİÖŞÜА-ЯЁ]{2,8}|(?:[A-ZÇĞİÖŞÜА-ЯЁ]\.){2,})(?:\s+[A-ZÇĞİÖŞÜА-ЯЁ]|$)"
+)
+_Q11M_STAMP = re.compile(r"PUBLIC|\uf026.*|\uf0e3.*|\S+\.docx\s+\d{1,2}\s+[A-Z]+\s+\d{4}", re.I)
+_Q11M_APPROVAL = re.compile(
+    r"(?:approved by the board\b|утверждено приказом\b|\d{1,2}\s+\S[^\n]{0,200}\bonaylanmıştır\.?$)",
+    re.I,
+)
+_Q11M_TRANSLATION = re.compile(r"Belgenin orijinal metninin tercümeleri", re.I)
+_Q11M_TRANSLATION_LINE = re.compile(r"\btercüme|\bingilizce versiyon", re.I)
+
+
+def _q11m_heading(
+    values: list[str], index: int, *, v6_q11m: bool = False
+) -> tuple[str | None, int]:
+    value = values[index].rstrip(":.")
+    if v6_q11m and re.fullmatch(r"contents\s+page", value.rsplit("|", 1)[-1].strip(), re.I):
+        return None, 1
+    if (
+        value.lower() == "in this"
+        and index + 1 < len(values)
+        and values[index + 1].rstrip(":.").lower() == "issue"
+    ):
+        return "issue", 2
+    match = _Q11M_HEADING.fullmatch(value.rsplit("|", 1)[-1].strip())
+    if not match:
+        return None, 1
+    word = match.group().lower().replace("\u0307", "").replace("ı", "i")
+    if word.startswith("in this"):
+        return "issue", 1
+    if word.endswith(" ve kisaltmalar"):
+        return "toc_glossary", 1
+    if word.startswith(
+        ("glossary", "abbreviation", "acronym", "глосс", "сокращ", "kisalt", "başlica terimler")
+    ):
+        return "glossary", 1
+    if word in {
+        "disclaimer",
+        "legal disclaimer",
+        "important information",
+        "copyright",
+        "distribution notice",
+        "translation notice",
+        "title page",
+        "отказ от ответственности",
+    }:
+        return "disclaimer", 1
+    return "toc", 1
+
+
+def _q11m_disclaimer(value: str, *, v6_q11m: bool = False) -> bool:
+    # Require an explicit legal purpose or audience when recognizing publication language.
+    return (
+        len(value) <= 500
+        and (
+            _FRONT_BLOCK.fullmatch(value)
+            or all(
+                _FRONT_BLOCK.fullmatch(part) or _Q11M_DISCLAIMER.fullmatch(part)
+                for part in map(str.strip, value.split(". "))
+            )
+        )
+        and not _q11m_market(value, v6_q11m=v6_q11m)
+    )
+
+
+def _q11m_sentence(value: str, *, continued: bool = False) -> bool:
+    # Ignore numbering and initials. A wrapped sentence can finish with a single word.
+    clean = _Q11M_INITIALS.sub("", _Q11M_SECTION.sub("", value))
+    return bool(_SENTENCE.search(clean) and (continued or len(clean.split()) >= 2))
+
+
+def _q11m_market(value: str, *, v6_q11m: bool = False) -> bool:
+    # Preserve unusually long lines unless the scanner recognizes explicit TOC leaders.
+    return len(value) > 1000 or bool(
+        _Q11M_MARKET.search(value)
+        or _Q11M_TERMS.search(value)
+        or (not v6_q11m and _Q11P_SUMMARY_TERMS.search(value))
+    )
+
+
+def _q11m_front_prefix(values: list[str], *, v6_q11m: bool = False) -> int | None:
+    """Locate an opening marker, optionally after one running page header."""
+    for i, value in enumerate(values[:2]):
+        market = _q11m_market(value, v6_q11m=v6_q11m)
+        if (
+            _q11m_heading(values, i, v6_q11m=v6_q11m)[0]
+            or _q11m_disclaimer(value, v6_q11m=v6_q11m)
+            or (_Q11M_TRANSLATION.match(value) and not market)
+        ):
+            return i
+        if len(value) > 150 or _q11m_sentence(value) or market:
+            break
+    return None
+
+
+def _q11m_values(block: str) -> list[str]:
+    return [value for line in block.splitlines() if (value := line.strip())]
+
+
+def _q11m_glossary_block(values: list[str], *, v6_q11m: bool = False) -> bool:
+    return len(values) >= 2 and all(
+        _Q11M_GLOSSARY_ENTRY.fullmatch(value) and not _q11m_market(value, v6_q11m=v6_q11m)
+        for value in values
+    )
+
+
+def _q11m_approval(value: str) -> bool:
+    return len(value) <= 300 and bool(_Q11M_APPROVAL.match(value))
+
+
+def _q11m_cover_marker(value: str) -> bool:
+    return value.upper() == "PUBLIC" or _q11m_approval(value)
+
+
+def _q11m_cover_has_body(values: list[str], *, v6_q11m: bool = False) -> bool:
+    values = [value for value in values if not _q11m_approval(value)]
+    for i, value in enumerate(values):
+        if _q11m_market(value, v6_q11m=v6_q11m):
+            return True
+        if not _q11m_sentence(value, continued=i > 0):
+            continue
+        if len(values) > 1 and _Q11M_COMPANY_NAME.fullmatch(value):
+            # A standalone name in a cover can end in a period. Preserve headlines
+            # and company names that complete a line of possible prose.
+            previous = values[i - 1] if i else ""
+            if len(previous.split()) < 2 or _SENTENCE.search(previous):
+                continue
+        return True
+    return False
+
+
+def _q11m_cover_end(
+    blocks: list[tuple[int, str]], *, after_title: bool = False, v6_q11m: bool = False
+) -> int:
+    """Find a title block corroborated by an adjacent run of cover or front-matter blocks."""
+    marker_end = 0
+    seen_title = False
+    for index, (_, block) in enumerate(blocks):
+        values = _q11m_values(block)
+        if _q11m_front_prefix(values, v6_q11m=v6_q11m) is not None or _q11m_glossary_block(
+            values, v6_q11m=v6_q11m
+        ):
+            return index
+        if _q11m_cover_has_body(values, v6_q11m=v6_q11m):
+            break
+        if _q11m_cover_marker(values[0]):
+            if index or after_title:
+                marker_end = index + 1
+        elif seen_title:
+            break
+        else:
+            seen_title = True
+    return marker_end
+
+
+def _q11m_toc_leader(value: str) -> bool:
+    # Suffix checks stay linear even when the input contains long runs of dots or digits.
+    label = value.rstrip("0123456789-‐–").rstrip()
+    return label.endswith("....") or (value[-1:].isdigit() and label.endswith(("..", " .")))
+
+
+def _q11m_issue_has_blurbs(values: list[str], start: int, *, v6_q11m: bool = False) -> bool:
+    if start == len(values) or not _Q11M_ISSUE_ENTRY.match(values[start]):
+        return False
+    for i in range(start, len(values)):
+        value = values[i]
+        if _q11m_toc_leader(value) or _q11m_heading(values, i, v6_q11m=v6_q11m)[0]:
+            return False
+        if _q11m_sentence(value, continued=i > start):
+            return True
+    return False
+
+
+def _q11p_data_row(value: str) -> bool:
+    cells = value.split()
+    return (
+        len(cells) >= 3
+        and all(_Q11P_NUMERIC_CELL.fullmatch(cell) for cell in cells[-2:])
+        and any(_Q11P_NUMERIC_CELL.fullmatch(cell) for cell in cells[:-2])
+    )
+
+
+def _q11p_undotted_run(values: list[str], *, opening: bool = False) -> int:
+    """Count leading entries with strictly increasing decimal page numbers."""
+    previous_page = 0
+    for i, value in enumerate(values):
+        if (
+            not _Q11M_PAGE_ROW.fullmatch(value)
+            or _q11m_sentence(value)
+            or _q11m_market(value)
+            or _q11m_toc_leader(value)
+            or _q11p_data_row(value)
+        ):
+            return i
+        page_token = value.rsplit(maxsplit=1)[1]
+        if not page_token.isdecimal():
+            return i
+        page = int(page_token)
+        if page <= previous_page or (opening and i == 0 and page > 20):
+            return i
+        previous_page = page
+    return len(values)
+
+
+def _q11p_table_follows(values: list[str], run_end: int, next_block: str) -> bool:
+    # The data row can start the table or follow its column headings.
+    following = values[run_end : run_end + 2]
+    if len(following) < 2:
+        following.extend(_q11m_values(next_block)[: 2 - len(following)])
+    return any(_q11p_data_row(value) for value in following)
+
+
+def _lead(body: str, limit: int, *, v6_q11m: bool = False) -> tuple[str, int, bool, list[str]]:
+    scan = body[:40_000]
+    if len(body) > len(scan) and not body.startswith(("\n", "\r\n"), len(scan)):
+        scan = scan[: scan.rfind("\n") + 1]
+    scan = scan.rstrip()
+    blocks = list(_lead_blocks(scan))
+    kinds: list[str] = []
+
+    def add(kind: str) -> None:
+        if kind not in kinds:
+            kinds.append(kind)
+
+    def lead_at(at: int) -> tuple[str, int, bool, list[str]]:
+        if not v6_q11m and at and "toc" in kinds:
+            end = body.find("\n", at)
+            heading = body[at:end] if end >= 0 else ""
+            previous_block = body[:at].rstrip().split("\n\n")[-1]
+            if (
+                heading
+                and heading in body[: min(at, 500)].splitlines()
+                and ("copyright" in previous_block.lower() or "©" in previous_block)
+            ):
+                next_at = end + 1
+                if body[next_at : next_at + 1].strip():
+                    at = next_at
+        return body[at : at + limit], at, False, kinds if at else []
+
+    if not blocks:
+        return lead_at(0)
+    first_values = _q11m_values(blocks[0][1])
+    first_front = _q11m_front_prefix(
+        first_values, v6_q11m=v6_q11m
+    ) is not None or _q11m_glossary_block(first_values, v6_q11m=v6_q11m)
+    mode = None
+    toc_needs_entries = False
+    title_end = _title_page_end(scan)
+    if title_end:
+        following_values = _q11m_values(scan[title_end:])
+        title_front = following_values and (
+            _q11m_front_prefix(following_values, v6_q11m=v6_q11m) is not None
+            or _q11m_cover_marker(following_values[0])
+        )
+        if not title_front or _q11m_cover_has_body(_q11m_values(scan[:title_end]), v6_q11m=v6_q11m):
+            title_end = 0
+    if title_end:
+        add("cover")
+        blocks = list(_lead_blocks(scan, title_end))
+        blocks = blocks[_q11m_cover_end(blocks, after_title=True, v6_q11m=v6_q11m) :]
+    elif not first_front:
+        cover_end = _q11m_cover_end(blocks, v6_q11m=v6_q11m)
+        if (
+            not v6_q11m
+            and not cover_end
+            and len(blocks) >= 2
+            and _TITLE_YEAR.search(first_values[-1])
+            and not _q11m_cover_has_body(first_values)
+        ):
+            # Infer an unheaded TOC only between a dated cover and a data table.
+            values = _q11m_values(blocks[1][1])
+            run_end = _q11p_undotted_run(values, opening=True)
+            next_block = blocks[2][1] if len(blocks) >= 3 else ""
+            if run_end >= 3 and _q11p_table_follows(values, run_end, next_block):
+                cover_end = 1
+                mode = "toc"
+                toc_needs_entries = True
+        if not cover_end:
+            return lead_at(0)
+        add("cover")
+        if mode == "toc":
+            add("toc")
+        blocks = blocks[cover_end:]
+
+    for block_index, (offset, block) in enumerate(blocks):
+        values = []
+        offsets = []
+        for line in block.splitlines(keepends=True):
+            value = line.strip()
+            if value:
+                values.append(value)
+                offsets.append(offset + len(line) - len(line.lstrip()))
+            offset += len(line)
+        if _q11m_glossary_block(values, v6_q11m=v6_q11m):
+            add("glossary")
+            mode = "glossary"
+            continue
+
+        i = _q11m_front_prefix(values, v6_q11m=v6_q11m) or 0
+        candidate = None
+        leaders = [_q11m_toc_leader(value) for value in values]
+        block_has_toc = any(leaders) or bool(_Q11M_NUMBERED_PAGE_ROW.fullmatch(values[0]))
+        undotted_run_end = 0
+        if not v6_q11m and mode == "toc" and not block_has_toc:
+            run_end = _q11p_undotted_run(values)
+            next_block = blocks[block_index + 1][1] if block_index + 1 < len(blocks) else ""
+            if run_end >= 3 and (
+                toc_needs_entries or _q11p_table_follows(values, run_end, next_block)
+            ):
+                undotted_run_end = run_end
+        block_has_glossary = False
+        translation = False
+        while i < len(values):
+            value = values[i]
+            kind, heading_lines = _q11m_heading(values, i, v6_q11m=v6_q11m)
+            if kind == "issue":
+                entries = values
+                entry_start = i + heading_lines
+                if entry_start == len(values) and block_index + 1 < len(blocks):
+                    entries = _q11m_values(blocks[block_index + 1][1])
+                    entry_start = 0
+                if _q11m_issue_has_blurbs(entries, entry_start, v6_q11m=v6_q11m):
+                    # A magazine's article previews are part of its original lead.
+                    return lead_at(offsets[i] if any(kind != "cover" for kind in kinds) else 0)
+                kind = "toc"
+            if kind:
+                mode = kind
+                toc_needs_entries = kind == "toc"
+                block_has_toc |= kind == "toc"
+                block_has_glossary |= kind == "glossary"
+                translation = False
+                if kind == "toc_glossary":
+                    add("toc")
+                    add("glossary")
+                else:
+                    add(kind)
+                candidate = None
+                i += heading_lines
+                continue
+            market = _q11m_market(value, v6_q11m=v6_q11m)
+            translation = bool(
+                (
+                    _Q11M_TRANSLATION.match(value)
+                    or (translation and _Q11M_TRANSLATION_LINE.search(value))
+                )
+                and not market
+            )
+            if translation or _q11m_disclaimer(value, v6_q11m=v6_q11m):
+                add("disclaimer")
+                mode = "disclaimer"
+                candidate = None
+                i += 1
+                continue
+            glossary_layout = block_has_glossary or mode == "toc_glossary"
+            if _Q11M_STAMP.fullmatch(value):
+                # Carry a leading classification stamp with a body page. Footers
+                # can clear an unresolved start only inside a front-matter layout.
+                if i == 0 and len(values) > 1 and value.upper() == "PUBLIC":
+                    candidate = 0
+                elif block_has_toc or glossary_layout:
+                    candidate = None
+                i += 1
+                continue
+
+            next_value = values[i + 1] if i + 1 < len(values) else ""
+            next_leader = bool(next_value and leaders[i + 1])
+            glossary = mode in ("glossary", "toc_glossary")
+            continues = bool(
+                next_value
+                and next_value[0].islower()
+                and not (glossary and _Q11M_GLOSSARY_ENTRY.fullmatch(next_value))
+            )
+            wrapped_entry = (
+                mode == "toc"
+                and (
+                    next_leader
+                    or (
+                        not v6_q11m
+                        and bool(_Q11M_PAGE_ROW.fullmatch(next_value))
+                        and block_has_toc
+                        and (i + 2 == len(values) or bool(_Q11M_PAGE_ROW.fullmatch(values[i + 2])))
+                        and not _q11m_sentence(value)
+                    )
+                )
+                and (_Q11M_SECTION.match(value) or (not v6_q11m and len(value) < 160))
+                and not _Q11M_SECTION.match(next_value)
+                and not market
+            )
+            # Complete prose can precede a dotted row. Internal periods and
+            # explicit section numbering also occur in wrapped titles.
+            if (
+                wrapped_entry
+                and next_leader
+                and not v6_q11m
+                and value.rstrip('”’"»)').endswith((".", "!", "?"))
+                and not _Q11M_SECTION.match(value)
+            ):
+                wrapped_entry = not _q11m_sentence(value)
+            if kinds and (
+                leaders[i]
+                or (mode == "toc" and (wrapped_entry or (len(value) > 1000 and _toc_entry(value))))
+            ):
+                # A leader on the row itself can outweigh punctuation or market cues in its label.
+                block_has_toc |= wrapped_entry
+                toc_needs_entries = False
+                candidate = None
+                i += 1
+                continue
+            if glossary and _Q11M_GLOSSARY_ENTRY.fullmatch(value) and not market:
+                candidate = None
+                i += 1
+                continue
+
+            start = i if candidate is None else candidate
+            if (
+                market
+                or (not v6_q11m and mode == "toc" and _q11p_data_row(value))
+                or _q11m_sentence(value, continued=candidate is not None)
+                or (
+                    value.endswith(":")
+                    and len(value.split()) >= 6
+                    and mode == "toc"
+                    and not wrapped_entry
+                )
+            ):
+                return lead_at(offsets[start])
+            # Undelimited rows need evidence in this block. An undotted page row
+            # after an unresolved heading needs explicit section numbering as well.
+            toc_row = (
+                mode == "toc"
+                and (block_has_toc or i < undotted_run_end)
+                and not continues
+                and _Q11M_PAGE_ROW.fullmatch(value)
+                and (candidate is None or _Q11M_NUMBERED_PAGE_ROW.fullmatch(value))
+            )
+            glossary_row = (
+                glossary
+                and glossary_layout
+                and not continues
+                and "|" not in value
+                and not value.endswith(".")
+                and _Q11M_GLOSSARY_ROW.match(value)
+            )
+            page_number = (
+                value.isdecimal()
+                and (mode == "toc" or glossary)
+                and (candidate is None or (block_has_toc if mode == "toc" else glossary_layout))
+            )
+            if toc_row or glossary_row or page_number:
+                if toc_row:
+                    toc_needs_entries = False
+                candidate = None
+            elif mode != "toc" and not glossary:
+                return lead_at(offsets[start])
+            else:
+                candidate = start
+            i += 1
+
+        # Mixed TOC and glossary columns can span several blocks of bare labels.
+        # In other contexts, keep unresolved text rather than assuming it is front matter.
+        if candidate is not None and mode != "toc_glossary":
+            return lead_at(offsets[candidate])
+
+    return body[:limit], 0, bool(kinds), kinds
+
+
 def triage_document(
     doc: Document,
     *,
@@ -399,6 +1001,8 @@ def triage_document(
     original_v5: bool = False,
     expanded_v5: bool = False,
     previous_v5: bool = False,
+    v5_q11k: bool = False,
+    v6_q11m: bool = False,
 ) -> LLMDocument:
     """The bounded triage input: a lead excerpt plus title, source slug, doc_type, lang and length.
 
@@ -406,6 +1010,7 @@ def triage_document(
     if withholds_premium_body(doc.meta):
         raise ValueError(f"document {doc.id}: premium body withheld from model providers")
     body = doc.clean_text or ""
+    kinds: list[str] = []
     if legacy:
         excerpt, offset, front_only = body[: policy.lead_chars], 0, False
     elif original_v5:
@@ -413,9 +1018,11 @@ def triage_document(
     elif expanded_v5:
         excerpt, offset, front_only = _expanded_v5_lead(body, policy.lead_chars)
     elif previous_v5:
-        excerpt, offset, front_only = _lead(body, policy.lead_chars, previous_v5=True)
+        excerpt, offset, front_only = _q11k_lead(body, policy.lead_chars, previous_v5=True)
+    elif v5_q11k:
+        excerpt, offset, front_only = _q11k_lead(body, policy.lead_chars)
     else:
-        excerpt, offset, front_only = _lead(body, policy.lead_chars)
+        excerpt, offset, front_only, kinds = _lead(body, policy.lead_chars, v6_q11m=v6_q11m)
     meta = {
         "content_version": int(doc.content_version or 1),
         "title": doc.title,
@@ -433,15 +1040,16 @@ def triage_document(
             lead_skipped="front_matter" if offset else None,
             front_matter_only=front_only,
         )
+    if kinds:
+        meta["lead_skip_kinds"] = kinds
     return LLMDocument(id=str(doc.id), text=excerpt, meta=meta)
 
 
 def _input_signature(llm_doc: LLMDocument, template_sha: str) -> str:
-    return input_signature(
-        LLMDocument(
-            id=llm_doc.id, text=llm_doc.text, meta={**llm_doc.meta, "template": template_sha}
-        )
-    )
+    meta = {**llm_doc.meta, "template": template_sha}
+    # Keep the review diagnostics in the rendered block and stored input metadata.
+    meta.pop("lead_skip_kinds", None)
+    return input_signature(LLMDocument(id=llm_doc.id, text=llm_doc.text, meta=meta))
 
 
 # --- storage ------------------------------------------------------------------------------------
@@ -665,6 +1273,116 @@ def decisions_for(
     return out
 
 
+# Match tokens independently so an earlier, unrelated word cannot consume a later cue.
+_ACTION = r"(?:issu(?:e[ds]?|ance|ing)|tap|placement|offering|book[ -]?building|auction|reopening|pricing|rais(?:e|ed|ing)|выпуск\w*+|размещени\w*+|доразмещени\w*+|аукцион\w*+|(?:сбор\w*+|книг\w*+)\s+заявок|order[ -]?book)"
+_ISIN = r"(?-i:[A-Z]{2}[A-Z0-9]{9}[0-9])"
+_YEAR_TENOR = r"\d++(?:[.,]\d++)?[ -]*year[ -]+"
+_INSTRUMENT = (
+    # Preserve 20xx maturity years and filter numbered financial-statement headings.
+    r"(?:bonds?|notes(?!\s+(?!20\d{2}\b)\d++\b)|"
+    rf"{_YEAR_TENOR}note|eurobonds?|debentures?|isin|{_ISIN}|"
+    r"облигаци\w*+|офз|евробонд\w*+|купон\w*+|"
+    # Series identifiers are case-sensitive and must follow their label on the same line.
+    r"series[ \t]+(?-i:[A-Z0-9][A-Z0-9-]*)|"
+    r"сери(?:я|и|ю|ей|ею|й|ям|ями|ях)[ \t]+(?-i:[A-ZА-ЯЁ0-9][A-ZА-ЯЁ0-9-]*))"
+)
+_ACTION_TOKEN = re.compile(rf"\b{_ACTION}\b", re.I)
+_INSTRUMENT_TOKEN = re.compile(rf"\b{_INSTRUMENT}\b", re.I)
+_COUPON_OR_YIELD = r"\b(?:coupon|yield|купон\w*+|доходност\w*+)"
+_DATE = r"(?:\d{1,4}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+[A-Za-zА-Яа-яЁё]+\s+\d{4}|[A-Za-zА-Яа-яЁё]+\s+\d{1,2},?\s+\d{4})"
+_NUMBER = r"(?<![\d.,])\d[\d,.]*+"
+_CURRENCY = (
+    r"(?:[$€£¥]|USD|EUR|GBP|RUB|JPY|dollars?|euros?|руб(?:ль|ля|лей|ли|лях|лем|лю)?|доллар\w*)"
+)
+_SCALE = r"(?:billion|million|bn|mln|mn|млрд|млн)"
+_EXECUTION_TERM = re.compile(
+    r"\b(?-i:[A-Z]{2}[A-Z0-9]{9}[0-9])\b|"
+    r"\b\d++(?:[.,]\d++)?\s*%\s*(?:of\s+(?:par|nominal)\b|от\s+номинал\w*\b)|"
+    rf"{_COUPON_OR_YIELD}[^\n%]{{0,60}}\d++(?:[.,]\d++)?\s*%|"
+    rf"\b\d++(?:[.,]\d++)?\s*%[^\n]{{0,30}}{_COUPON_OR_YIELD}|"
+    rf"(?:{_CURRENCY}\s*{_NUMBER}\s*{_SCALE}\b|{_NUMBER}\s*{_SCALE}\s*{_CURRENCY}(?!\w)|"
+    rf"[$€£¥]\s*{_NUMBER}\s*(?:bn|m)\b)|"
+    rf"\b(?:matur\w*+|погашени\w*+|due\s+on)[^\n]{{0,40}}{_DATE}|"
+    rf"\b{_YEAR_TENOR}(?:bonds?|notes?|eurobonds?|debentures?)\b|"
+    r"\bна\s+\d+\s+(?:год|года|лет)\b|"
+    rf"\b(?:order[ -]?book|book[ -]?building|сбор\w*\s+заявок)[^\n]{{0,80}}{_DATE}",
+    re.I,
+)
+_FINANCING_EXCLUSION = re.compile(
+    r"\bnotes?\s+to\s+(?:the\s+)?(?:consolidated\s+)?financial\s+statements\b|"
+    r"\bissue(?:d)?\s+(?:an|the|our)\s+(?:(?:independent\s+)?auditor['’]s\s+)?(?:report|opinion)\b|"
+    r"\bissues?\s+(?:of\s+)?(?:social|political|housing|racial|economic|policy)\b|"
+    r"\b(?:social|political|housing|racial|economic|policy)\s+issues?\b|"
+    r"\b(?:fee\s+schedule|fees?\s+per\s+(?:page|hour)|per\s+page|per\s+hour)\b",
+    re.I,
+)
+_SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
+
+
+def _financing_terms(value: str) -> bool:
+    for paragraph in re.split(r"\r?\n[ \t]*\r?\n", value):
+        exclusions = list(_FINANCING_EXCLUSION.finditer(paragraph))
+        events = []
+        for kind, pattern in enumerate((_ACTION_TOKEN, _INSTRUMENT_TOKEN, _EXECUTION_TERM)):
+            exclusion_index = 0
+            for match in pattern.finditer(paragraph):
+                while (
+                    exclusion_index < len(exclusions)
+                    and exclusions[exclusion_index].end() <= match.start()
+                ):
+                    exclusion_index += 1
+                if (
+                    exclusion_index < len(exclusions)
+                    and exclusions[exclusion_index].start() < match.end()
+                ):
+                    continue
+                events.append((match.start(), match.end(), kind))
+        events.sort()
+        latest = [None, None, None]
+        for start, end, kind in events:
+            latest[kind] = (start, end)
+            if any(item is None for item in latest):
+                continue
+            left = min(item[0] for item in latest)
+            right = max(item[1] for item in latest)
+            if right - left > 400:
+                continue
+            # Check nearby context on both sides, stopping at sentence boundaries.
+            before = paragraph[max(0, left - 80) : left]
+            boundaries = list(_SENTENCE_END.finditer(before))
+            if boundaries:
+                before = before[boundaries[-1].end() :]
+            after = paragraph[right : right + 80]
+            boundary = _SENTENCE_END.search(after)
+            if boundary:
+                after = after[: boundary.end()]
+            if not _FINANCING_EXCLUSION.search(before + paragraph[left:right] + after):
+                return True
+    return False
+
+
+def _review_reason(
+    doc: Document, llm_doc: LLMDocument, decision: TriagePayload, policy: SelectionPolicy
+) -> tuple[str | None, str | None]:
+    if decision.worth_annotating and decision.doc_class != TriageDocClass.STUB:
+        return None, None
+    body = doc.clean_text or ""
+    sampled = (
+        "deterministic_sample"
+        if in_triage_audit_sample(
+            str(doc.id), int(doc.content_version or 1), policy.triage_audit_fraction
+        )
+        else None
+    )
+    if llm_doc.meta.get("front_matter_only"):
+        return "front_matter", sampled
+    if _financing_terms(llm_doc.text) or _financing_terms(body[:40_000]):
+        return "financing_terms", sampled
+    if decision.confidence >= 0.9 and len(body) > 3000 and _EXECUTION_TERM.search(llm_doc.text):
+        return None, "high_confidence_execution_terms"
+    return None, sampled
+
+
 def store_triage_results(
     session: Session,
     *,
@@ -813,16 +1531,30 @@ def store_triage_results(
                         decision.worth_annotating and decision.doc_class != TriageDocClass.STUB
                     )
                 )
+                forward, sampled = (None, None)
+                if seat == policy.triage_gate and prompt_version in ("triage-v7", "triage-v8"):
+                    forward, sampled = _review_reason(doc, llm_doc, decision, policy)
+                    if forward or sampled:
+                        features["review"] = {"forward_reason": forward, "sampled_reason": sampled}
+                override_financing = forward == "financing_terms"
                 row = AnnotationTriage(
                     **base,
                     status="ok",
-                    worth_annotating=(override_front)
+                    worth_annotating=(override_front or override_financing)
                     or (decision.worth_annotating and decision.doc_class != TriageDocClass.STUB),
                     doc_class=(
-                        TriageDocClass.OTHER.value if override_front else decision.doc_class.value
+                        TriageDocClass.OTHER.value
+                        if override_front or override_financing
+                        else decision.doc_class.value
                     ),
                     reason=(
-                        "front matter only; routed forward" if override_front else decision.reason
+                        "front matter only; routed forward"
+                        if override_front
+                        else (
+                            "financing terms; routed forward"
+                            if override_financing
+                            else decision.reason
+                        )
                     ),
                     confidence=float(decision.confidence),
                     raw_output=_sanitize_jsonb(raw),
@@ -926,6 +1658,10 @@ def _store_trial_results(
             and seat == policy.triage_gate
             and not (decision.worth_annotating and decision.doc_class != TriageDocClass.STUB)
         )
+        forward, sampled_reason = (None, None)
+        if decision and seat == policy.triage_gate:
+            forward, sampled_reason = _review_reason(doc, llm_doc, decision, policy)
+        override_financing = forward == "financing_terms"
         status = "ok" if decision else ("failed" if key in errors else "discarded")
         gate_row = gates.get((key, int(doc.content_version or 1)))
         decisions.append(
@@ -948,13 +1684,14 @@ def _store_trial_results(
                 "raw_output": raw if raw is not None else raw_by_doc_id.get(key),
                 "worth_annotating": (
                     override_front
+                    or override_financing
                     or (decision.worth_annotating and decision.doc_class != TriageDocClass.STUB)
                 )
                 if decision
                 else None,
                 "doc_class": (
                     TriageDocClass.OTHER.value
-                    if override_front
+                    if override_front or override_financing
                     else decision.doc_class.value
                     if decision
                     else None
@@ -962,25 +1699,28 @@ def _store_trial_results(
                 "reason": (
                     "front matter only; routed forward"
                     if override_front
+                    else "financing terms; routed forward"
+                    if override_financing
                     else decision.reason
                     if decision
                     else None
                 ),
                 "confidence": decision.confidence if decision else None,
                 "review": {
+                    "forward_reason": forward,
+                    "sampled_reason": sampled_reason,
                     "sampled_gate_no": bool(
                         decision
                         and seat == policy.triage_gate
                         and not (
                             (llm_doc.meta.get("front_matter_only"))
+                            or override_financing
                             or (
                                 decision.worth_annotating
                                 and decision.doc_class != TriageDocClass.STUB
                             )
                         )
-                        and in_triage_audit_sample(
-                            key, int(doc.content_version or 1), policy.triage_audit_fraction
-                        )
+                        and sampled_reason is not None
                     ),
                     "gate_decision_id": gate_row["decision_id"] if gate_row else None,
                     "disagreement": (
@@ -1108,9 +1848,21 @@ def triage_candidates(
         )
         sampled = text(triage_audit_sample_sql(policy.triage_audit_fraction))
         gate_worth = gate_decision(policy, AnnotationTriage.worth_annotating)
-        source_condition = gate_decision(policy, AnnotationTriage.id).is_not(None) & or_(
-            disagreement_prone,
-            and_(sampled, or_(source_condition, gate_worth.is_(False))),
+        targeted = (
+            gate_decision(policy, AnnotationTriage.features["review"]["sampled_reason"].astext)
+            == "high_confidence_execution_terms"
+        )
+        forwarded = gate_decision(
+            policy, AnnotationTriage.features["review"]["forward_reason"].astext
+        )
+        source_condition = (
+            gate_decision(policy, AnnotationTriage.id).is_not(None)
+            & forwarded.is_(None)
+            & or_(
+                disagreement_prone,
+                and_(gate_worth.is_(False), targeted),
+                and_(sampled, or_(source_condition, gate_worth.is_(False))),
+            )
         )
     priority = case((priority_condition, 0), else_=1)
     query = (

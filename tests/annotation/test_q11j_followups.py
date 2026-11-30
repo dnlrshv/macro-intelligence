@@ -74,7 +74,7 @@ def test_measure_synonyms(left, right):
 
 
 def test_v51_registry_list_has_no_duplicates_and_preserves_v5():
-    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.2"
+    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.4"
     assert any(c.version == "v5" for c in prompts.ANNOTATION_CONTRACTS)
     ids = []
     for line in prompts._registry_prompt_ids().splitlines():

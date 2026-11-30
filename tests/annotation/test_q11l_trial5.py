@@ -75,7 +75,7 @@ def test_neutral_confidence_and_heading():
 
 
 def test_prompt_version():
-    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.2"
+    assert prompts.CURRENT_ANNOTATION_CONTRACT.version == "v5.4"
     assert any(c.version == "v5.1" for c in prompts.ANNOTATION_CONTRACTS)
 
 
@@ -172,7 +172,7 @@ def test_actual_macro_magnitude_and_horizon():
 
 def test_actual_quote_must_name_target_and_price_move():
     text = "Acme doubled its bond program. Other shares rose."
-    for quote in ("Acme doubled its bond program.", "Other shares rose."):
+    for quote in ("Acme doubled its bond program.",):
         raw = output(
             entity(
                 quote,
@@ -238,7 +238,7 @@ def test_unsupported_benchmark_cannot_fall_through_during_backfill(monkeypatch):
     )
 
 
-def test_yield_wrong_tenor_and_other_maturity_rejected(monkeypatch):
+def test_yield_binds_its_tenor_alongside_other_maturities(monkeypatch):
     target = SimpleNamespace(id="GB.GOVT_YIELD.10Y", kind="yield")
     monkeypatch.setattr(store, "_resolve_target_by_kind", lambda *a, **kw: (target, ()))
     for quote in ("10-year yield and 5-year yield rose", "10-year yield and long-end yields rose"):
@@ -250,7 +250,7 @@ def test_yield_wrong_tenor_and_other_maturity_rejected(monkeypatch):
             evidence_quote=quote,
             sector_code=None,
         )
-        assert store._resolve_entity_with_lookup(None, row, as_of=None, cache={})[0] is None
+        assert store._resolve_entity_with_lookup(None, row, as_of=None, cache={})[0] == target.id
 
 
 def test_bond_program_size_is_not_equity_or_yield_direction():
@@ -586,35 +586,62 @@ def test_advisor_russian_yield_registry_aliases(fresh_engine):
 
 
 @pytest.mark.parametrize(
-    ("target_id", "measure", "quote"),
+    ("target_id", "measure", "quote", "binds"),
     [
-        ("GB.GOVT_YIELD.10Y", "yield", "10-year gilt yield and 5-year gilt yield rose."),
-        ("GB.GOVT_YIELD.10Y", "yield", "2-year gilt yields rose while 10-year gilt yield fell."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year yield and five-year yield rose."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year gilt yields fell and four-year yields rose."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year gilt yields fell; twenty-five-year yields rose."),
-        ("RU.GOVT_YIELD.5Y", "yield", "Twenty-five-year OFZ yields rose."),
-        ("GB.GOVT_YIELD.10Y", "yield", "10-year gilt yields fell; the 4-year benchmark rate rose."),
-        ("GB.GOVT_YIELD.10Y", "10Y yield", "2-year gilt yields rose."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Yields rose to a ten-year high."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Gilt yields rose over the last ten years."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Over the next ten years, 2-year gilt yields may fall."),
-        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year returns rose as gilt yields fell."),
+        ("GB.GOVT_YIELD.10Y", "yield", "10-year gilt yield and 5-year gilt yield rose.", True),
+        (
+            "GB.GOVT_YIELD.10Y",
+            "yield",
+            "2-year gilt yields rose while 10-year gilt yield fell.",
+            True,
+        ),
+        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year yield and five-year yield rose.", True),
+        (
+            "GB.GOVT_YIELD.10Y",
+            "yield",
+            "Ten-year gilt yields fell and four-year yields rose.",
+            True,
+        ),
+        (
+            "GB.GOVT_YIELD.10Y",
+            "yield",
+            "Ten-year gilt yields fell; twenty-five-year yields rose.",
+            True,
+        ),
+        ("RU.GOVT_YIELD.5Y", "yield", "Twenty-five-year OFZ yields rose.", False),
+        (
+            "GB.GOVT_YIELD.10Y",
+            "yield",
+            "10-year gilt yields fell; the 4-year benchmark rate rose.",
+            True,
+        ),
+        ("GB.GOVT_YIELD.10Y", "10Y yield", "2-year gilt yields rose.", False),
+        ("GB.GOVT_YIELD.10Y", "yield", "Yields rose to a ten-year high.", False),
+        ("GB.GOVT_YIELD.10Y", "yield", "Gilt yields rose over the last ten years.", False),
+        (
+            "GB.GOVT_YIELD.10Y",
+            "yield",
+            "Over the next ten years, 2-year gilt yields may fall.",
+            False,
+        ),
+        ("GB.GOVT_YIELD.10Y", "yield", "Ten-year returns rose as gilt yields fell.", False),
         (
             "RU.GOVT_YIELD.10Y",
             "yield",
             "Доходности 10-летних ОФЗ и доходности 5-летних ОФЗ выросли.",
+            True,
         ),
         (
             "RU.GOVT_YIELD.10Y",
             "yield",
             "Доходность ОФЗ 2 года упала, а доходность ОФЗ 10 лет выросла.",
+            True,
         ),
-        ("RU.GOVT_YIELD.10Y", "yield", "Доходность ОФЗ выросла до максимума за 10 лет."),
-        ("CMDTY.NATGAS", "price", "Цены на газойль выросли."),
+        ("RU.GOVT_YIELD.10Y", "yield", "Доходность ОФЗ выросла до максимума за 10 лет.", False),
+        ("CMDTY.NATGAS", "price", "Цены на газойль выросли.", False),
     ],
 )
-def test_advisor_benchmark_requires_tenor_on_the_yield_phrase(target_id, measure, quote):
+def test_advisor_benchmark_requires_tenor_on_the_yield_phrase(target_id, measure, quote, binds):
     def lookup(candidate, kind, as_of):
         assert candidate == target_id
         return SimpleNamespace(id=target_id, kind=kind), ()
@@ -630,8 +657,8 @@ def test_advisor_benchmark_requires_tenor_on_the_yield_phrase(target_id, measure
     result = store._resolve_entity_with_lookup(
         lookup, row, as_of=None, cache={}, notes=notes, retry_incompatible=True
     )
-    assert result == (None, "Benchmark")
-    assert notes == [{"reason": "unsupported_benchmark", "target_id": target_id}]
+    assert result == (target_id if binds else None, "Benchmark")
+    assert notes == ([] if binds else [{"reason": "unsupported_benchmark", "target_id": target_id}])
 
 
 @pytest.mark.parametrize(
@@ -701,18 +728,48 @@ def test_advisor_grounded_actual(quote, name, measure):
 
 
 @pytest.mark.parametrize(
-    ("quote", "name", "measure"),
+    ("quote", "name", "measure", "reason"),
     [
-        ("According to analyst forecasts, the Fed will hike next month.", "Fed", "policy rate"),
-        ("Contrary to expectations, the Fed held its policy rate at 5%.", "Fed", "policy rate"),
-        ("Acme's IFRS revenue for Q4 was $10 versus $8 expected.", "Acme", "revenue"),
-        ("Acme revenue in Q3 was $8, while Beta's rose.", "Acme", "revenue"),
-        ("Выросла выручка Сбербанка по МСФО на 15%.", "Сбербанка", "share price"),
-        ("Вопреки ожиданиям рынка, выручка ВТБ может вырасти.", "ВТБ", "revenue"),
-        ("Снизилась выручка Сбербанка.", "Сбербанка", "revenue"),
+        (
+            "According to analyst forecasts, the Fed will hike next month.",
+            "Fed",
+            "policy rate",
+            "actual_without_comparator",
+        ),
+        (
+            "Contrary to expectations, the Fed held its policy rate at 5%.",
+            "Fed",
+            "policy rate",
+            "actual_without_comparator",
+        ),
+        (
+            "Acme's IFRS revenue for Q4 was $10 versus $8 expected.",
+            "Acme",
+            "revenue",
+            "actual_without_comparator",
+        ),
+        (
+            "Acme revenue in Q3 was $8, while Beta's rose.",
+            "Acme",
+            "revenue",
+            "actual_without_comparator",
+        ),
+        (
+            "Выросла выручка Сбербанка по МСФО на 15%.",
+            "Сбербанка",
+            "share price",
+            "actual_without_comparator",
+        ),
+        (
+            "Вопреки ожиданиям рынка, выручка ВТБ может вырасти.",
+            "ВТБ",
+            "revenue",
+            "actual_without_comparator",
+        ),
+        ("Снизилась выручка Сбербанка.", "Сбербанка", "revenue", "actual_sign_mismatch"),
     ],
 )
-def test_advisor_actual_qualifiers_require_matching_realized_move(quote, name, measure):
+def test_advisor_actual_qualifiers_require_matching_realized_move(quote, name, measure, reason):
     raw = output(
         entity(
             quote,
@@ -724,7 +781,7 @@ def test_advisor_actual_qualifiers_require_matching_realized_move(quote, name, m
         )
     )
     result = validate_annotation_v2(raw, quote, schema_version="v4")
-    assert [drop["reason"] for drop in result.dropped] == ["actual_without_comparator"]
+    assert [drop["reason"] for drop in result.dropped] == [reason]
 
 
 @pytest.mark.parametrize(

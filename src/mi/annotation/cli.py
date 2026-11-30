@@ -489,3 +489,32 @@ def _render_run_reports(reports) -> None:
 from mi.annotation.batch_cli import batches_app  # noqa: E402  (Q9d provider Batch APIs)
 
 annotate_app.add_typer(batches_app, name="batches")
+
+
+@annotate_app.command("revalidate")
+def revalidate_command(
+    since: Annotated[str, typer.Option("--since", help="Include attempts since YYYY-MM-DD (UTC).")],
+    seat: Annotated[str | None, typer.Option("--seat", help="Limit to one seat.")] = None,
+) -> None:
+    """Replay saved raw outputs without model calls."""
+    from datetime import date
+
+    from sqlalchemy.orm import Session
+
+    from mi.annotation.store import revalidate_annotations
+    from mi.db.engine import make_engine
+
+    try:
+        start = date.fromisoformat(since)
+    except ValueError as exc:
+        raise typer.BadParameter("must be YYYY-MM-DD", param_hint="--since") from exc
+    engine = make_engine()
+    try:
+        with Session(engine) as session, session.begin():
+            changes = revalidate_annotations(session, start, seat=seat)
+        for change in changes:
+            typer.echo(
+                f"{change['id']}: {change['before']} -> {change['after']} ({change['reason']})"
+            )
+    finally:
+        engine.dispose()

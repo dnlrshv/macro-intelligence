@@ -10,6 +10,8 @@ from pydantic import ValidationError
 
 from mi.annotation.prompts import (
     ANNOTATION_CONTRACT_V51,
+    ANNOTATION_CONTRACT_V52,
+    ANNOTATION_CONTRACT_V53,
     ANNOTATION_CONTRACTS,
     ANNOTATION_IDENTITIES,
     ANNOTATION_PROMPT_SHA,
@@ -300,9 +302,11 @@ def test_prompt_v2_is_a_new_identity_and_v1_is_unchanged() -> None:
     v2 = contract_for_schema_version("v2")
     assert v2.prompt == ANNOTATION_PROMPT_V2
     assert v2.json_schema == ANNOTATION_SCHEMA_V2
-    assert CURRENT_ANNOTATION_CONTRACT.version == "v5.2"
+    assert CURRENT_ANNOTATION_CONTRACT.version == "v5.4"
     expected_identities = (
         (CURRENT_ANNOTATION_CONTRACT.template_sha, "v4"),
+        (ANNOTATION_CONTRACT_V53.template_sha, "v4"),
+        (ANNOTATION_CONTRACT_V52.template_sha, "v4"),
         (ANNOTATION_CONTRACT_V51.template_sha, "v4"),
         (ANNOTATION_PROMPT_V5_SHA, "v4"),
         (ANNOTATION_PROMPT_V4_SHA, "v4"),
@@ -313,6 +317,8 @@ def test_prompt_v2_is_a_new_identity_and_v1_is_unchanged() -> None:
     )
     assert expected_identities == ANNOTATION_IDENTITIES
     assert [c.version for c in ANNOTATION_CONTRACTS] == [
+        "v5.4",
+        "v5.3",
         "v5.2",
         "v5.1",
         "v5",

@@ -71,7 +71,7 @@ def test_annotation_v3_prompt_and_schema_preserve_v2():
 
 
 def test_triage_v3_prompt_keeps_schema_and_ships_gate_config():
-    assert triage.TRIAGE_PROMPT_VERSION == "triage-v5"
+    assert triage.TRIAGE_PROMPT_VERSION == "triage-v8"
     assert triage.TRIAGE_SCHEMA_VERSION == "mi.annotation.triage/1"
     for phrase in (
         "dated call",

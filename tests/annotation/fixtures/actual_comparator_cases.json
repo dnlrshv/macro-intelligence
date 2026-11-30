@@ -1,0 +1,847 @@
+[
+  {
+    "case": "trial6-026-0",
+    "doc_id": "01a21a92-bde5-7867-a351-af70c69dfb1d",
+    "lang": "ru",
+    "expected": "either",
+    "entity": {
+      "kind": "ticker",
+      "measure": "2019 net income",
+      "label_en": "Mechel",
+      "direction": -1,
+      "magnitude": 2,
+      "sentiment": -0.8,
+      "confidence": 0.91,
+      "signal_type": "actual",
+      "canonical_id": "MTLR",
+      "evidence_quote": "MTLRP RX\nРекомендация Продавать\nПоследняя цена 57\nЦелевая цена 60\nПотенциал 5%\nFree float 100%\nФинансы (млрд. руб) 2018 2019 2020e*\nВыручка 312.6296.5 270\nEBITDA 72.5 53 37.3\nЧистая прибыль 13.5 2.4",
+      "unresolved_text": "Мечела",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-027-0",
+    "doc_id": "01a21a92-96a4-787e-beec-af9e60fb7190",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "commodity",
+      "measure": "ruble price",
+      "label_en": "Crude oil in rubles",
+      "direction": 1,
+      "magnitude": 2,
+      "sentiment": 0.68,
+      "confidence": 0.9,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Рост средних рублевых цен на нефть до\nисторических максимумов",
+      "unresolved_text": "нефть",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-028-0",
+    "doc_id": "01a21a93-e533-7846-bf49-f4164ae41d8d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Short-duration Russian OFZs",
+      "direction": 1,
+      "magnitude": 0.5,
+      "sentiment": 0.2,
+      "confidence": 0.87,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности «коротких» ОФЗ с\nдюрацией около года подросли\nДинамика\nв пределах 2 б.п.",
+      "unresolved_text": "«коротких» ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-028-1",
+    "doc_id": "01a21a93-e533-7846-bf49-f4164ae41d8d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Actively traded Russian corporate ruble bonds",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.38,
+      "confidence": 0.87,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности наиболее активно\nторгующихся корпоративных облигаций\nза неделю показали рост",
+      "unresolved_text": "корпоративных облигаций",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-028-2",
+    "doc_id": "01a21a93-e533-7846-bf49-f4164ae41d8d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "first-half mortgage agreements",
+      "label_en": "Moscow mortgage agreements",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.53,
+      "confidence": 0.93,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Росреестр зафиксировал рост количества\nипотечных договоров на 74% в Москве в\nянваре - июне 2018 года по сравнению с\nаналогичным периодом прошлого года.",
+      "unresolved_text": "ипотечных договоров",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-028-3",
+    "doc_id": "01a21a93-e533-7846-bf49-f4164ae41d8d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "commodity",
+      "measure": "price",
+      "label_en": "Brent crude oil",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.48,
+      "confidence": 0.92,
+      "signal_type": "actual",
+      "canonical_id": "CMDTY.BRENT",
+      "evidence_quote": "Индикаторы Гособлигации Валюты Металлы / Сырье\nRuonia 6.7 -0.27 RUS 10Y 4.55 -0.05 USD/RUB 62.542 0.29% Нефть Brent 79.1 1.34%",
+      "unresolved_text": "Нефть Brent",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-028-4",
+    "doc_id": "01a21a93-e533-7846-bf49-f4164ae41d8d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "fx",
+      "measure": "exchange rate",
+      "label_en": "USD/RUB",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.28,
+      "confidence": 0.92,
+      "signal_type": "actual",
+      "canonical_id": "FX.USDRUB",
+      "evidence_quote": "Индикаторы Гособлигации Валюты Металлы / Сырье\nRuonia 6.7 -0.27 RUS 10Y 4.55 -0.05 USD/RUB 62.542 0.29% Нефть Brent 79.1 1.34%",
+      "unresolved_text": "USD/RUB",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-029-0",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "country",
+      "measure": "sovereign credit rating",
+      "label_en": "Venezuela sovereign credit",
+      "direction": -1,
+      "magnitude": 3,
+      "sentiment": -1,
+      "confidence": 0.99,
+      "signal_type": "actual",
+      "canonical_id": "VE",
+      "evidence_quote": "Международное рейтинговое агентство S&P Global Ratings снизило рейтинг\nВенесуэлы до уровня \"SD\", что означает \"выборочный дефолт\" (selected default)",
+      "unresolved_text": "Венесуэлы",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-029-1",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "coupon payments",
+      "label_en": "PDVSA bonds",
+      "direction": -1,
+      "magnitude": 3,
+      "sentiment": -0.92,
+      "confidence": 0.94,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "страна не выплатила проценты по госбондам и облигациям\nнациональной нефтегазовой корпорации PDVSA в размере около $300 млн. Эти\nплатежи уже были просрочены",
+      "unresolved_text": "PDVSA",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-029-2",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Russian OFZs with duration up to one year",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.46,
+      "confidence": 0.94,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности «коротких» ОФЗ с\nдюрацией до года за неделю\nснизились в среднем на 14-18\nб.п.",
+      "unresolved_text": "«коротких» ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-029-3",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Russian OFZs with duration above ten years",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.39,
+      "confidence": 0.92,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности «коротких» ОФЗ с\nдюрацией до года за неделю\nснизились в среднем на 14-18\nб.п., а доходности ОФЗ с\nдюрацией более 10 лет\nподросли на 8-10 б.п.",
+      "unresolved_text": "ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-029-4",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Actively traded Russian corporate ruble bonds",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.36,
+      "confidence": 0.87,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности наиболее активно\nторгующихся корпоративных облигаций за\nнеделю в основном подросли",
+      "unresolved_text": "корпоративных облигаций",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-030-0",
+    "doc_id": "01a21a97-4da9-7691-9bcc-d90e1b885d46",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "auction proceeds",
+      "label_en": "Russian federal government bonds",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0,
+      "confidence": 0.95,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Минфин РФ провел рекордные аукционы, начиная с ноября 2020 г. В\nрезультате Минфину удалось привлечь 383,7 млрд руб.\nНа первом аукционе Минфин разместил ОФЗ выпуска 26236 на 170,7 млрд рублей",
+      "unresolved_text": "ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-031-0",
+    "doc_id": "01a21a94-8e92-798b-820f-ae4656b54391",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Russian OFZs with maturities of ten years or more",
+      "direction": 1,
+      "magnitude": 2,
+      "sentiment": 0.65,
+      "confidence": 0.95,
+      "signal_type": "actual",
+      "canonical_id": "RU.GOVT_YIELD.10Y",
+      "evidence_quote": "доходности ОФЗ с\nпогашением в 10 и более лет\nподросли на 24-27 б.п.",
+      "unresolved_text": "ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-031-1",
+    "doc_id": "01a21a94-8e92-798b-820f-ae4656b54391",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "Actively traded Russian corporate ruble bonds",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.4,
+      "confidence": 0.88,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности наиболее активно\nторгующихся корпоративных облигаций\nза неделю в основном подросли",
+      "unresolved_text": "корпоративных облигаций",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-031-2",
+    "doc_id": "01a21a94-8e92-798b-820f-ae4656b54391",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "fx",
+      "measure": "exchange rate",
+      "label_en": "USD/RUB",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.43,
+      "confidence": 0.93,
+      "signal_type": "actual",
+      "canonical_id": "FX.USDRUB",
+      "evidence_quote": "Индикаторы Гособлигации Валюты Металлы / Сырье\nRuonia 7.0 0.10 RUS 10Y 5.10 -0.07 USD/RUB 70.131 -0.60% Нефть Brent 77.8 0.56%",
+      "unresolved_text": "USD/RUB",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-035-0",
+    "doc_id": "01a219e2-3e53-7000-a293-a1bcbbc7bb81",
+    "lang": "ru",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "October monthly CPI inflation",
+      "label_en": "Russian monthly CPI inflation",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": -0.4,
+      "confidence": 0.97,
+      "signal_type": "actual",
+      "canonical_id": "RU.CPI.MOM",
+      "evidence_quote": "Потребительские цены отдельно в октябре выросли на 0,99% против 0,35% в сентябре.",
+      "unresolved_text": "Потребительские цены",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-040-0",
+    "doc_id": "9b40bbbf-88c6-735f-bee8-66fcb8009079",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "ticker",
+      "measure": "year-to-date share price",
+      "label_en": "Swatch Group",
+      "direction": 1,
+      "magnitude": 2,
+      "sentiment": 0.8,
+      "confidence": 0.96,
+      "signal_type": "actual",
+      "canonical_id": "UHR",
+      "evidence_quote": "Swatch’s share price is up a fifth this year",
+      "unresolved_text": "Swatch’s",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-041-0",
+    "doc_id": "01a219ac-13dc-7755-9b74-756aa5205664",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "October annual credit growth",
+      "label_en": "Credit to the Russian economy",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.2,
+      "confidence": 0.94,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "The annual growth rate of credit to the economy continued to slow, reaching 9.7%",
+      "unresolved_text": "credit to the economy",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-042-0",
+    "doc_id": "01a200c0-65bb-76e2-8024-be6ae9fbbe2a",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "funding stress",
+      "label_en": "Short-tenor offshore US dollar funding",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.5,
+      "confidence": 0.88,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "The swap lines activated the previous week had also achieved their objective of smoothing\noffshore US dollar funding stress in short tenors",
+      "unresolved_text": "offshore US dollar funding",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-042-1",
+    "doc_id": "01a200c0-65bb-76e2-8024-be6ae9fbbe2a",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "volatility",
+      "label_en": "Euro money markets",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.5,
+      "confidence": 0.9,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Euro money markets had calmed down and volatility had declined",
+      "unresolved_text": "Euro money markets",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-042-2",
+    "doc_id": "01a200c0-65bb-76e2-8024-be6ae9fbbe2a",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "sector",
+      "measure": "liquidity needs",
+      "label_en": "Money market funds",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": -0.5,
+      "confidence": 0.89,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "large withdrawals from NFCs led to a substantial increase in MMFs’ liquidity needs.",
+      "unresolved_text": "MMFs’",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-042-3",
+    "doc_id": "01a200c0-65bb-76e2-8024-be6ae9fbbe2a",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "refinancing rate",
+      "label_en": "ECB targeted longer-term refinancing operations",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.4,
+      "confidence": 0.87,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "MMCG praised the decision to allow outstanding TLTROs to benefit from a temporary interest rate\nreduction (down to a minimum of the average DFR minus 25 basis points)",
+      "unresolved_text": "outstanding TLTROs",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-042-4",
+    "doc_id": "01a200c0-65bb-76e2-8024-be6ae9fbbe2a",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "overnight interest rate",
+      "label_en": "Euro short-term rate",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.1,
+      "confidence": 0.87,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "There had been a slight increase in volumes and rate of the €STR benchmark.",
+      "unresolved_text": "€STR benchmark",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-044-0",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "drop",
+    "entity": {
+      "kind": "commodity",
+      "measure": "June price versus peak",
+      "label_en": "Crude oil",
+      "direction": -1,
+      "magnitude": 2,
+      "sentiment": -0.6,
+      "confidence": 0.88,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "OIL JUN\n\n• Agreement is signed,\ndetails must be\ndiscussed now.\nNATURAL GAS JUN\n• 50% retracement from\nthe pre-war to highest\nlevel upside move.",
+      "unresolved_text": "OIL",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-044-1",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "either",
+    "entity": {
+      "kind": "commodity",
+      "measure": "June price versus peak",
+      "label_en": "Natural gas",
+      "direction": -1,
+      "magnitude": 2,
+      "sentiment": -0.6,
+      "confidence": 0.88,
+      "signal_type": "actual",
+      "canonical_id": "CMDTY.NATGAS",
+      "evidence_quote": "NATURAL GAS JUN\n• 50% retracement from\nthe pre-war to highest\nlevel upside move.",
+      "unresolved_text": "NATURAL GAS",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-044-2",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "rate",
+      "measure": "repo rate",
+      "label_en": "Euro repo rates",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": -0.2,
+      "confidence": 0.88,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Repo markets shifting on the upside, GC trading\naround/above DFR.",
+      "unresolved_text": "Repo markets",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-044-3",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "excess reserves",
+      "label_en": "Eurosystem excess reserves",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.2,
+      "confidence": 0.92,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "QT means the amount of Central Bank excess\nreserves is shrinking.",
+      "unresolved_text": "Central Bank excess\nreserves",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-044-4",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "keep",
+    "entity": {
+      "kind": "macro",
+      "measure": "combined refinancing take-up",
+      "label_en": "ECB one-week and three-month refinancing operations",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0,
+      "confidence": 0.89,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Combined utilization of the 1W MRO and 3M\nLTRO is looking to the upside, from >20 bn to\n>25bn.",
+      "unresolved_text": "1W MRO and 3M\nLTRO",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "synthetic-0",
+    "doc_id": null,
+    "lang": null,
+    "expected": "drop",
+    "note": "pure level, no comparator",
+    "entity": {
+      "kind": "macro",
+      "measure": "price",
+      "label_en": "Brent",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.0,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Brent traded at $79.1 a barrel on Friday.",
+      "unresolved_text": "Brent",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "synthetic-1",
+    "doc_id": null,
+    "lang": null,
+    "expected": "drop",
+    "note": "pure level, no comparator",
+    "entity": {
+      "kind": "rate",
+      "measure": "rate",
+      "label_en": "Ключевая ставка",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.0,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Ключевая ставка составляет 16,5% годовых.",
+      "unresolved_text": "Ключевая ставка",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "synthetic-2",
+    "doc_id": null,
+    "lang": null,
+    "expected": "drop",
+    "note": "pure level, no comparator",
+    "entity": {
+      "kind": "macro",
+      "measure": "annual CPI",
+      "label_en": "CPI",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.0,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Annual CPI was 7.2% in October.",
+      "unresolved_text": "CPI",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "synthetic-3",
+    "doc_id": null,
+    "lang": null,
+    "expected": "drop_sign",
+    "note": "change cue present but sign contradicts direction -> actual_sign_mismatch",
+    "entity": {
+      "kind": "rate",
+      "measure": "weekly bond yield",
+      "label_en": "ОФЗ",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.0,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Доходности ОФЗ за неделю снизились на 10 б.п.",
+      "unresolved_text": "ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "synthetic-4",
+    "doc_id": null,
+    "lang": null,
+    "expected": "keep",
+    "note": "multi-tenor quote: the row's own tenor and its own move must be used",
+    "entity": {
+      "kind": "rate",
+      "measure": "10Y yield",
+      "label_en": "10-year Treasuries",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": 0.0,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Yields on 10-year Treasuries rose 12bp to 4.31% while 2-year yields fell 3bp.",
+      "unresolved_text": "10-year Treasuries",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-001-2",
+    "doc_id": "01a21a98-5cca-78aa-ba57-77b754154e7e",
+    "lang": "ru",
+    "expected": "keep",
+    "note": "both reviewers",
+    "entity": {
+      "kind": "macro",
+      "measure": "annual inflation, week to 19 May",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.3,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": "RU.CPI.YOY",
+      "evidence_quote": "инфляция в России в годовом выражении по\nсостоянию на 19-ое мая составила 9,90% против 10,09% на 12-ое мая 2025 года",
+      "unresolved_text": "инфляция в России в годовом выражении",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-001-3",
+    "doc_id": "01a21a98-5cca-78aa-ba57-77b754154e7e",
+    "lang": "ru",
+    "expected": "keep",
+    "note": "both reviewers",
+    "entity": {
+      "kind": "rate",
+      "measure": "OFZ zero-coupon yield, weekly change",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": 0.3,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Текущая кривая бескупонной\nдоходности (КБД) на\n22.05.2025 по сравнению с КБД\nнедельной давности снизилась\nна дюрации:\n• 3 месяца на 19 б.п.;",
+      "unresolved_text": "кривой бескупонной доходности",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-003-1",
+    "doc_id": "01a21a92-bde5-7867-a351-af70c69dfb1d",
+    "lang": "ru",
+    "expected": "drop",
+    "note": "both reviewers: future dividend level, no comparator",
+    "entity": {
+      "kind": "ticker",
+      "measure": "dividend per share",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.4,
+      "confidence": 0.5,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "Теперь дивиденды за 2019 год\nна «префы» составят 3,46 рубля на акцию, что\nпо текущим котировкам чуть более 6%.",
+      "unresolved_text": "Мечел-п",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-006-2",
+    "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+    "lang": "ru",
+    "expected": "keep",
+    "note": "both reviewers: enacted downgrade",
+    "entity": {
+      "kind": "country",
+      "measure": "sovereign credit rating",
+      "direction": -1,
+      "magnitude": 2,
+      "sentiment": -0.8,
+      "confidence": 0.85,
+      "signal_type": "actual",
+      "canonical_id": null,
+      "evidence_quote": "снизило рейтинг\nВенесуэлы до уровня \"SD\", что означает \"выборочный дефолт\"",
+      "unresolved_text": "Венесуэлы",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-008-2",
+    "doc_id": "01a21a94-8e92-798b-820f-ae4656b54391",
+    "lang": "ru",
+    "expected": "keep",
+    "note": "move present; target must be a 10+ cohort, not the exact 10Y id (N2d)",
+    "entity": {
+      "kind": "rate",
+      "measure": "bond yield, weekly change",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": -0.3,
+      "confidence": 0.8,
+      "signal_type": "actual",
+      "canonical_id": "RU.GOVT_YIELD.10Y",
+      "evidence_quote": "доходности ОФЗ с\nпогашением в 10 и более лет\nподросли на 24-27 б.п.",
+      "unresolved_text": "10-ти летних ОФЗ",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-012-0",
+    "doc_id": "01a219ac-13dc-7755-9b74-756aa5205664",
+    "lang": "en",
+    "expected": "either",
+    "note": "reviewers split: raw quote grounds it, the re-asked quote does not (N1k)",
+    "entity": {
+      "kind": "country",
+      "measure": "annual credit growth, October",
+      "direction": -1,
+      "magnitude": 0.5,
+      "sentiment": -0.2,
+      "confidence": 0.5,
+      "signal_type": "actual",
+      "canonical_id": "RU",
+      "evidence_quote": "Credit to Russian economy up 1.7% in October — Central Bank",
+      "unresolved_text": "Russian economy",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-016-0",
+    "doc_id": "01a219e2-3e53-7000-a293-a1bcbbc7bb81",
+    "lang": "ru",
+    "expected": "keep",
+    "note": "both reviewers",
+    "entity": {
+      "kind": "macro",
+      "measure": "annual CPI, October",
+      "direction": 1,
+      "magnitude": 1,
+      "sentiment": -0.3,
+      "confidence": 0.85,
+      "signal_type": "actual",
+      "canonical_id": "RU.CPI.YOY",
+      "evidence_quote": "годовая инфляция в октябре ускорилась с 6,35% до 6,87%",
+      "unresolved_text": "Годовая инфляция",
+      "expected_horizon": "unspecified"
+    }
+  },
+  {
+    "case": "trial6-sonnet-021-0",
+    "doc_id": "01a200b3-6ead-7b00-a60a-fbb026add49f",
+    "lang": "en",
+    "expected": "either",
+    "note": "reviewers split on chart-bullet attribution",
+    "entity": {
+      "kind": "commodity",
+      "measure": "price",
+      "direction": -1,
+      "magnitude": 1,
+      "sentiment": -0.2,
+      "confidence": 0.55,
+      "signal_type": "actual",
+      "canonical_id": "CMDTY.NATGAS",
+      "evidence_quote": "NATURAL GAS JUN\n• 50% retracement from the pre-war to highest level upside move.",
+      "unresolved_text": "NATURAL GAS",
+      "expected_horizon": "unspecified"
+    }
+  }
+]

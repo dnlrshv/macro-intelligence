@@ -1,6 +1,29 @@
 # Changelog
 
+
 ## Unreleased
+
+- Q11r: tighten actual comparator and government-yield evidence, recover allocation calls,
+  normalize period-qualified measures, and add annotation prompt v5.4.
+
+- Triage v8 tightens financing forwarding to local offering-specific cues and terms, records
+  independent audit sample hits on forwarded rows, and refines news and feature classification.
+
+- Q11o: recover wrapped allocation calls, add annotation prompt v5.3 attribution rules, and normalize measures.
+
+- Recall-first actual evidence recognizes directional changes, comparisons and credit events,
+  distinguishes opposite signs, and improves benchmark resolution. The annotation revalidate
+  command previews saved attempts without model calls or writes, including failed and discarded
+  attempts. Persistent replay is a follow-up for consistent immutable dataset snapshots.
+
+- Triage v7 prioritizes specific financing and house calls, forwards financing terms after a gate
+  no, adds targeted high-confidence negative audits, and handles continued TOCs while retaining
+  the v6 renderer for archived recovery.
+
+- Triage v6 detects multilingual PDF covers and front matter across a 40,000-character scan,
+  records skip kinds, preserves Q11k replay, and refines classification and confidence guidance.
+  The lead retains wrapped body openings, analyst calls, market tables and financing terms.
+  TOC and glossary rows need structural evidence, and approval checks have a bounded cost.
 
 - Triage v5 adds recall-first guidance, front-matter-aware leads, revision-keyed audit sampling,
   and read-only disagreement and negative-sample review. Trial exports pair audit and gate

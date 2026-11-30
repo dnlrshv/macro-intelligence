@@ -26,13 +26,20 @@ from mi.annotation.prompts import (
     to_llm_document,
 )
 from mi.annotation.validation import (
+    _TENOR_TOKEN,
     ValidationOutcome,
+    _is_tenor_cohort,
+    _tenor_code,
+    _tenor_market,
+    _yield_markets,
     normalize_for_anchor,
+    quote_anchored_surface,
     summary_grounding_error,
     validate_annotation_v2,
 )
 from mi.core.forecast_key import normalise_text
 from mi.core.ids import sha256_text
+from mi.core.redistribution import redistributable_body
 from mi.db.events import record_event
 from mi.db.models import (
     Annotation,
@@ -429,73 +436,19 @@ def resolve_annotation_entity_target(
     )
 
 
-_YIELD_TERM = re.compile(r"\b(?:yields?|rates?|доходност\w*|ставк\w*)\b", re.I)
-_TENOR_WORDS = {
-    "one": 1,
-    "two": 2,
-    "three": 3,
-    "four": 4,
-    "five": 5,
-    "six": 6,
-    "seven": 7,
-    "eight": 8,
-    "nine": 9,
-    "ten": 10,
-    "eleven": 11,
-    "twelve": 12,
-    "thirteen": 13,
-    "fourteen": 14,
-    "fifteen": 15,
-    "sixteen": 16,
-    "seventeen": 17,
-    "eighteen": 18,
-    "nineteen": 19,
-    "twenty": 20,
-    "thirty": 30,
-    "forty": 40,
-    "fifty": 50,
-    "sixty": 60,
-    "seventy": 70,
-    "eighty": 80,
-    "ninety": 90,
-}
-_RUSSIAN_TENOR_WORDS = {
-    "одно": 1,
-    "двух": 2,
-    "трех": 3,
-    "четырех": 4,
-    "пяти": 5,
-    "шести": 6,
-    "семи": 7,
-    "восьми": 8,
-    "девяти": 9,
-    "десяти": 10,
-    "пятнадцати": 15,
-    "двадцати": 20,
-    "тридцати": 30,
-    "пятидесяти": 50,
-}
-_TENOR_ONES = "|".join(word for word, number in _TENOR_WORDS.items() if number < 10)
-_TENOR_TENS = "|".join(word for word, number in _TENOR_WORDS.items() if number >= 20)
-_ENGLISH_TENOR = rf"(?:{_TENOR_TENS})(?:[ -](?:{_TENOR_ONES}))?|{'|'.join(_TENOR_WORDS)}"
-# Four-digit years are calendar dates in the benchmark evidence.
-_TENOR_TOKEN = re.compile(
-    rf"(?:(?<!\w)|(?<=\bofz)|(?<=\bофз))(?<!\d[,.])"
-    rf"(?:(?P<number>\d{{1,3}}|{_ENGLISH_TENOR})[ -]*(?:ти[ -]+)?"
-    r"(?:(?P<years>years?|yrs?|y|лет(?:н\w*)?|год\w*)|"
-    r"months?|mos?|m|месяц\w*|месячн\w*)|"
-    rf"(?P<russian>{'|'.join(_RUSSIAN_TENOR_WORDS)})"
-    r"(?:(?P<russian_years>летн\w*)|месячн\w*)|"
-    r"(?P<relative>(?:front|short|long)[ -]?(?:end|dated|term|maturity)|ultra[ -]?long))\b"
+_YIELD_TERM = re.compile(
+    r"\b(?:yields?|ytm|yield to maturity|rates?|доходност\w*|ставк\w*)\b", re.I
 )
 _YIELD_INSTRUMENT = (
-    r"(?:ofz|офз|gilts?|bunds?|treasur(?:y|ies)|bonds?|notes?|bills?|гособлигац\w*|облигац\w*)"
+    r"(?:usts?|ofz|офз|gilts?|bunds?|btps?|oats?|jgbs?|treasur(?:y|ies)|"
+    r"bonds?|notes?|bills?|гособлигац\w*|облигац\w*)"
 )
 _YIELD_MODIFIERS = (
     rf"(?:\s+|\bu\.[sk]\.|\b(?:{_YIELD_INSTRUMENT}|sovereign|government|benchmark|indicative|"
-    r"us|uk|united states|united kingdom|american|british|canadian|mexican|brazilian|"
-    r"argentine|chilean|german|euro(?:zone)?|area|sterling|swiss|swedish|russian|"
-    r"государственн\w*|индикативн\w*)\b)*"
+    r"us|uk|united states|united kingdom|american|british|canada|canadian|mexico|mexican|"
+    r"brazil|brazilian|argentina|argentine|chile|chilean|germany|german|france|french|"
+    r"italy|italian|japan|japanese|euro(?:zone)?|area|sterling|switzerland|swiss|sweden|swedish|russia|russian|"
+    r"государственн\w*|индикативн\w*|с дюрацией|с погашением в)\b)*"
 )
 _BEFORE_YIELD = re.compile(_YIELD_MODIFIERS)
 _AFTER_YIELD = re.compile(rf"[\s:]*(?:(?:on|of|по)\s+(?:the\s+)?)?{_YIELD_MODIFIERS}")
@@ -510,47 +463,32 @@ _NON_YIELD_MEASURE = re.compile(
 )
 
 
-def _tenor_code(match: re.Match[str]) -> str:
-    if match["relative"]:
-        return "relative"
-    if russian := match["russian"]:
-        number = _RUSSIAN_TENOR_WORDS[russian]
-    else:
-        label = match["number"]
-        number = (
-            int(label)
-            if label.isdecimal()
-            else sum(_TENOR_WORDS[word] for word in label.replace("-", " ").split())
-        )
-    unit = "Y" if match["years"] or match["russian_years"] else "M"
-    return f"{number}{unit}"
-
-
-def _yield_tenor_phrases(text: str, *, measure: bool = False) -> list[set[str]]:
+def _yield_tenor_phrases(
+    text: str, *, measure: bool = False, markets: set[str] | None = None
+) -> list[set[str]]:
     """Collect maturities that share a yield noun or name a sovereign instrument."""
     text = normalize_for_anchor(text.casefold().replace("ё", "е"))[0]
     heads = list(_YIELD_TERM.finditer(text))
-    groups: list[tuple[int, int, set[str]]] = []
+    groups: list[list[re.Match[str]]] = []
     for match in _TENOR_TOKEN.finditer(text):
-        if _TENOR_TIME_PREFIX.search(text[: match.start()]):
+        if _is_tenor_cohort(text, match) or _TENOR_TIME_PREFIX.search(text[: match.start()]):
             continue
-        code = _tenor_code(match)
-        if groups and _TENOR_LIST_JOIN.fullmatch(text[groups[-1][1] : match.start()]):
-            start, _, tenors = groups[-1]
-            tenors.add(code)
-            groups[-1] = (start, match.end(), tenors)
+        if groups and _TENOR_LIST_JOIN.fullmatch(text[groups[-1][-1].end() : match.start()]):
+            groups[-1].append(match)
         else:
-            groups.append((match.start(), match.end(), {code}))
+            groups.append([match])
 
     phrases = []
-    for start, end, tenors in groups:
-        if any(
+    quote_markets = _yield_markets(text) if markets else set()
+    for group in groups:
+        start, end = group[0].start(), group[-1].end()
+        has_yield_head = any(
             (end <= head.start() and _BEFORE_YIELD.fullmatch(text[end : head.start()]))
             or (head.end() <= start and _AFTER_YIELD.fullmatch(text[head.end() : start]))
             for head in heads
-        ):
-            phrases.append(tenors)
-        elif not heads and (
+        )
+        # A nominal maturity can accompany a yield measure in the other field.
+        nominal = not heads and (
             (
                 measure
                 and _BEFORE_YIELD.fullmatch(text[:start])
@@ -558,17 +496,38 @@ def _yield_tenor_phrases(text: str, *, measure: bool = False) -> list[set[str]]:
             )
             or _INSTRUMENT_BEFORE_TENOR.search(text[:start])
             or _INSTRUMENT_AFTER_TENOR.match(text[end:])
-        ):
-            # A nominal maturity can accompany a yield measure in the other field.
+        )
+        if not (has_yield_head or nominal):
+            continue
+        instruments = [_tenor_market(text, match) if markets else None for match in group]
+        shared_markets = {instrument for instrument in instruments if instrument} or quote_markets
+        tenors = {
+            _tenor_code(match)
+            for match, instrument in zip(group, instruments, strict=True)
+            if not markets or (instrument in markets if instrument else shared_markets <= markets)
+        }
+        if tenors:
             phrases.append(tenors)
     return phrases
 
 
-def _supports_government_yield(tenor: str, measure: str, quote: str) -> bool:
-    if _NON_YIELD_MEASURE.search(measure) or not _YIELD_TERM.search(f"{measure} {quote}"):
+def _supports_government_yield(
+    tenor: str, measure: str, quote: str, *, surface: str = "", market: str = ""
+) -> bool:
+    if _NON_YIELD_MEASURE.search(f"{surface} {measure}") or not _YIELD_TERM.search(
+        f"{surface} {measure} {quote}"
+    ):
         return False
-    phrases = _yield_tenor_phrases(measure, measure=True) + _yield_tenor_phrases(quote)
-    return bool(phrases) and all(tenor in group for group in phrases)
+    # A qualified measure can leave the tenor to the instrument name in the surface.
+    requested_phrases = _yield_tenor_phrases(measure, measure=True) or _yield_tenor_phrases(
+        surface, measure=True
+    )
+    if requested_phrases and not any(tenor in group for group in requested_phrases):
+        return False
+    quote_phrases = _yield_tenor_phrases(
+        quote, markets={market} if market else _yield_markets(surface)
+    )
+    return any(tenor in group for group in quote_phrases)
 
 
 def _pre_q11l_gilt_conflict(surface: str, measure: str, quote: str) -> bool:
@@ -592,6 +551,49 @@ def _pre_q11l_gilt_conflict(surface: str, measure: str, quote: str) -> bool:
         or not re.search(r"\byields?\b|доходност", measure or f"{surface} {quote}", re.I)
         or _NON_YIELD_MEASURE.search(measure)
     )
+
+
+_COMMODITY_LABEL = r"[A-ZА-ЯЁ][A-ZА-ЯЁ0-9()/–— -]*?"
+_COMMODITY_REGION_BREAK = re.compile(rf"(?=[•▪])|(?=^[ \t]*{_COMMODITY_LABEL}[ \t]*(?::|$))", re.M)
+_COMMODITY_CHART_LABEL = re.compile(
+    rf"(?P<bullet>[•▪][ \t]*)?(?P<label>{_COMMODITY_LABEL})[ \t]*(?:(?P<colon>:)|(?=\n|$))"
+)
+
+
+def _commodity_quote_scope(surface: str | None, quote: str) -> str:
+    """Group chart headings with their child bullets and keep separate labels apart."""
+    regions: list[tuple[str, list[str]]] = []
+    children: list[str] | None = None
+    for part in _COMMODITY_REGION_BREAK.split(quote.replace("\r\n", "\n")):
+        part = part.strip()
+        if not part:
+            continue
+        heading = _COMMODITY_CHART_LABEL.match(part)
+        if heading and (not heading["bullet"] or heading["colon"]):
+            parts = [part]
+            regions.append((heading["label"], parts))
+            inline_value = part[heading.end() :].partition("\n")[0].strip()
+            children = parts if not (heading["bullet"] or inline_value) else None
+        elif children is not None and part.startswith(("•", "▪")):
+            children.append(part)
+        else:
+            regions.append(("", [part]))
+            children = None
+
+    if len(regions) == 1:
+        return quote
+    if not surface:
+        return ""
+    # An explicit chart label takes precedence over incidental mentions of the target.
+    labelled = []
+    mentioned = []
+    for label, parts in regions:
+        region = "\n".join(parts)
+        if (name := quote_anchored_surface(surface, label)) and label.startswith(name):
+            labelled.append(region)
+        elif quote_anchored_surface(surface, region):
+            mentioned.append(region)
+    return "\n".join(labelled or mentioned)
 
 
 def _resolve_entity_with_lookup(
@@ -651,10 +653,26 @@ def _resolve_entity_with_lookup(
         ):
             rejected = (target.id,)
         if not pre_q11l_repair and target is not None and ".GOVT_YIELD." in target.id:
-            tenor = target.id.rsplit(".", 1)[-1]
-            if not _supports_government_yield(tenor, measure, quote):
+            market, _, tenor = target.id.partition(".GOVT_YIELD.")
+            yield_text, _ = normalize_for_anchor(f"{surface or ''} {measure} {quote}")
+            cohort = any(
+                _is_tenor_cohort(yield_text, match)
+                and _tenor_code(match) == tenor
+                and _tenor_market(yield_text, match) in {None, market}
+                for match in _TENOR_TOKEN.finditer(yield_text)
+            )
+            if cohort or not _supports_government_yield(
+                tenor, measure, quote, surface=surface or "", market=market
+            ):
                 if notes is not None:
-                    notes.append({"reason": "unsupported_benchmark", "target_id": target.id})
+                    notes.append(
+                        {
+                            "reason": "cohort_not_exact_tenor"
+                            if cohort
+                            else "unsupported_benchmark",
+                            "target_id": target.id,
+                        }
+                    )
                 return None, surface or entity.canonical_id
         if not pre_q11l_repair and target is not None and target.id.startswith("CMDTY."):
             benchmarks = [target.id.split(".", 1)[1]]
@@ -673,10 +691,24 @@ def _resolve_entity_with_lookup(
                     aliases.get(target.id.split(".", 1)[1], r"(?!)"),
                 ]
             )
-            if not re.search(rf"(?<!\w)(?:{pattern})(?!\w)", f"{measure} {quote}", re.I):
+            evidence = " ".join((surface or "", measure, _commodity_quote_scope(surface, quote)))
+            if not re.search(rf"(?<!\w)(?:{pattern})(?!\w)", evidence, re.I):
                 if notes is not None:
                     notes.append({"reason": "unsupported_benchmark", "target_id": target.id})
                 return None, surface or entity.canonical_id
+        if (
+            not pre_q11l_repair
+            and target is not None
+            and target.id.endswith(".POLICY_RATE")
+            and re.search(
+                r"detrimental effects on|impact on|effect on|market pricing|priced in|market.implied|ois implies",
+                f"{measure} {quote}",
+                re.I,
+            )
+        ):
+            if notes is not None:
+                notes.append({"reason": "unsupported_benchmark", "target_id": target.id})
+            return None, surface or entity.canonical_id
         debt_instrument = (
             r"\b(?:eurobond\w*|bond\w*|coupon\w*|debt[ -]+(?:issuance|issue|placement))\b|"
             r"облигац\w*|(?:\bBO|\bБО)-\w+"
@@ -1430,6 +1462,20 @@ def _validate_repaired(
     session: Any,
     cache: ResolutionCache,
 ):
+    # A historical re-ask must not override a quote that now validates on its own.
+    original_reask = {**(reask or {}), "quotes": {}}
+    original_raw = _with_reasked_quotes(raw, original_reask, mask_truncated=True)
+    original_payload, original, _ = validate_for_schema(
+        original_raw, doc, schema_version, session=session, _resolution_cache=cache
+    )
+    if original is None and original_payload is not None:
+        return original_payload, None, None
+    if original is not None and reask and reask.get("quotes"):
+        kept = {str(index) for index in original.kept_indexes}
+        filtered_quotes = {k: v for k, v in reask["quotes"].items() if str(k) not in kept}
+        if isinstance(reask, dict):
+            reask["quotes"] = filtered_quotes
+        reask = {**reask, "quotes": filtered_quotes}
     repaired = _with_reasked_quotes(raw, reask)
     summary = (reask or {}).get("summary_repair") or {}
     dropped = bool(
@@ -1741,3 +1787,87 @@ def store_batch_annotations(
             )
         )
     return results
+
+
+def revalidate_annotations(
+    session: Session, since: date, *, seat: str | None = None
+) -> list[dict[str, Any]]:
+    """Compare stored attempts with current validation without changing persisted data."""
+
+    stmt = (
+        select(Annotation, StoredDocument)
+        .join(StoredDocument, Annotation.document_id == StoredDocument.id)
+        .where(
+            Annotation.created_at >= datetime.combine(since, datetime.min.time(), tzinfo=UTC),
+            Annotation.content_version == StoredDocument.content_version,
+            StoredDocument.clean_text.is_not(None),
+            StoredDocument.clean_text != "",
+            redistributable_body(StoredDocument.meta),
+        )
+        .order_by(Annotation.created_at, Annotation.id)
+    )
+    if seat and seat.strip():
+        seat = seat.strip()
+        stmt = stmt.join(ExtractionRun, Annotation.extraction_run_id == ExtractionRun.id).where(
+            or_(
+                Annotation.seat_revision.startswith(f"{seat}:", autoescape=True),
+                ExtractionRun.provenance["seat"].as_string() == seat,
+            )
+        )
+    changes = []
+    cache: ResolutionCache = {}
+    for annotation, doc in session.execute(stmt):
+        data = annotation.data or {}
+        raw = data.get("raw_output")
+        validation = data.get("validation") or {}
+        if not isinstance(raw, Mapping) or not isinstance(raw.get("entities"), list):
+            continue
+        previous = (
+            set(validation.get("kept_indexes", range(len(raw["entities"]))))
+            if annotation.ok
+            else set()
+        )
+        payload, outcome, _error = _validate_repaired(
+            raw,
+            _summary_fallback(raw, dict(validation.get("reask") or {}), annotation.schema_version),
+            doc,
+            annotation.schema_version,
+            session=session,
+            cache=cache,
+        )
+        current = (
+            set(outcome.kept_indexes)
+            if outcome and outcome.ok
+            else set(range(len(raw["entities"])))
+            if outcome is None and payload is not None
+            else set()
+        )
+        reasons = {
+            item["index"]: item["reason"]
+            for item in validation.get("dropped", [])
+            if item.get("index") is not None
+        }
+        new_reasons = {
+            item["index"]: item["reason"]
+            for item in (outcome.dropped if outcome and outcome.ok else [])
+            if item.get("index") is not None
+        }
+        changed_reasons = {
+            index
+            for index in reasons.keys() & new_reasons.keys()
+            if index not in previous
+            and index not in current
+            and reasons[index] != new_reasons[index]
+        }
+        for index in sorted((previous ^ current) | changed_reasons):
+            changes.append(
+                {
+                    "id": f"{annotation.id}:{index}",
+                    "before": "keep" if index in previous else "drop",
+                    "after": "keep" if index in current else "drop",
+                    "reason": reasons.get(index, data.get("error") or "annotation_discarded")
+                    if index in current
+                    else new_reasons.get(index, "annotation_discarded"),
+                }
+            )
+    return changes

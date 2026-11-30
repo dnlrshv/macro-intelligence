@@ -44,7 +44,7 @@ def test_normal_and_front_only():
 @pytest.mark.parametrize(
     "front",
     [
-        "GLOBAL ECONOMIC OUTLOOK\nResearch Department\nNovember 2026\n\f",
+        "GLOBAL ECONOMIC OUTLOOK\nResearch Department\nNovember 2026\n\f\n\nContents\nMarkets ........ 7",
         "Contents\n\nExecutive summary ........ 3\n\n1. Markets ........ 7\n\n2. Risks ........ 12",
         "This document is provided for informational purposes only and is not investment advice.",
         "GDP — gross domestic product\nCPI — consumer price index\nPMI — purchasing managers index",
@@ -61,7 +61,7 @@ def test_realistic_front_matter_blocks(front):
 
 
 def test_bounded_scan_fails_open_and_preserves_short_wire():
-    front = "Contents\n\n" + ("Markets ........ 7\n\n" * 1200)
+    front = "Contents\n\n" + ("Markets ........ 7\n\n" * 2400)
     body = front + "Inflation fell to 3 percent."
     lead = triage_document(document(body), source_slug="test", policy=SelectionPolicy())
     assert lead.text == body[: SelectionPolicy().lead_chars]
@@ -105,7 +105,7 @@ def test_single_newline_front_matter_preserves_substantive_passage():
         "Table of contents\n" + "Markets ........ 7\n" * 200,
         "Disclaimer\nThis document is for informational purposes only.\n\n",
         "Disclaimer\nThis document is for informational purposes only.  \n \t\n",
-        "GLOBAL ECONOMIC OUTLOOK\nResearch Department\nNovember 2026\n\f\n",
+        "GLOBAL ECONOMIC OUTLOOK\nResearch Department\nNovember 2026\n\f\n\nContents\nMarkets ........ 7\n",
     ],
     ids=["contents", "disclaimer", "padded-disclaimer", "title"],
 )
@@ -123,7 +123,7 @@ def test_lead_reaches_substantive_lines_in_long_blocks(front):
 def test_substantive_line_at_scan_boundary(crosses_boundary):
     front = "Table of contents\n" + "Markets ........ 7\n" * 1020
     passage = "Inflation fell to 3 percent."
-    padding = 20_000 - len(front) - len(passage) - len("Other markets7\n")
+    padding = 40_000 - len(front) - len(passage) - len("Other markets7\n")
     front += "Other markets" + " " * (padding + int(crosses_boundary)) + "7\n"
     body = front + passage + "\nAnother paragraph."
     policy = SelectionPolicy()
@@ -134,7 +134,7 @@ def test_substantive_line_at_scan_boundary(crosses_boundary):
 
 
 def test_incomplete_line_does_not_disqualify_unlabelled_glossary():
-    body = "GDP: gross domestic product\nCPI: consumer price index\n" + "Substantive text " * 1500
+    body = "GDP: gross domestic product\nCPI: consumer price index\n" + "Substantive text " * 3000
     policy = SelectionPolicy()
     lead = triage_document(document(body), source_slug="test", policy=policy)
     assert lead.text == body[: policy.lead_chars]
@@ -169,7 +169,7 @@ def assert_fast_unchanged_lead(renderer, *bodies):
             signal.setitimer(signal.ITIMER_PROF, cpu_seconds)
             lead = scan(body, 1000)
             signal.setitimer(signal.ITIMER_PROF, 0)
-            assert lead == (body[:1000], 0, False)
+            assert lead[:3] == (body[:1000], 0, False)
         """
     )
     result = subprocess.run(
@@ -195,7 +195,11 @@ def test_title_scan_with_years_and_padding_completes_promptly(renderer, suffix):
 
 @pytest.mark.parametrize("options", [{}, {"previous_v5": True}, {"expanded_v5": True}])
 def test_title_scan_accepts_long_date_line(options):
-    front = "Global economic outlook\n" + "Research Group " * 40 + "November 2026\n\f \t\f\n\n"
+    front = (
+        "Global economic outlook\n"
+        + "Research Group " * 40
+        + "November 2026\n\f \t\f\n\nContents\nMarkets ........ 7\n\n"
+    )
     passage = "Inflation fell to 3 percent."
     lead = triage_document(
         document(front + passage), source_slug="test", policy=SelectionPolicy(), **options
@@ -216,7 +220,7 @@ def test_prompt_history_and_rules():
     )
     from mi.llm.prompt import sha256_hex
 
-    assert TRIAGE_PROMPT_VERSION == "triage-v5"
+    assert TRIAGE_PROMPT_VERSION == "triage-v8"
     assert [
         sha256_hex(p.strip())
         for p in (TRIAGE_PROMPT_V1, TRIAGE_PROMPT_V2, TRIAGE_PROMPT_V3, TRIAGE_PROMPT_V4)

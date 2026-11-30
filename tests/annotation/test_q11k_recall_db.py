@@ -123,12 +123,19 @@ def test_sampled_audit_respects_manual_mode_and_weekly_cap(
     [
         "Disclaimer\nFor information only.",
         "This document is not investment advice.",
-        "Contents\n\n" + "Markets ........ 7\n\n" * 1200 + "Inflation fell to 3 percent.",
+        "Contents\n\n" + "Markets ........ 7\n\n" * 2500 + "Inflation fell to 3 percent.",
         pytest.param(
             "Table of contents\n"
-            + "Markets ........ 7\n" * 1200
+            + "Markets ........ 7\n" * 2500
             + "\nInflation fell to 3 percent.",
             id="long-single-newline-contents",
+        ),
+        pytest.param(
+            "Table of contents\n"
+            + "FX Market: USD/RUB and EUR/USD Outlook ........ 5\n"
+            + "Financial Markets and Interest Rates ........ 8\n" * 1000
+            + "\nInflation fell to 3 percent.",
+            id="long-contents-with-market-cues",
         ),
     ],
 )
@@ -145,9 +152,46 @@ def test_short_front_only_is_forwarded(
     run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
     (decision,) = rows(teacher_engine, AnnotationTriage, AnnotationTriage.stage == "llm")
     assert decision.worth_annotating is True
+    assert decision.features["input_meta"]["front_matter_only"] is True
 
 
-@pytest.mark.parametrize("renderer", ["original_v5", "expanded_v5", "line_v5", "v4"])
+@pytest.mark.parametrize("recover", [False, True], ids=["live", "recovered"])
+def test_v6_stores_unchanged_lead_signature(
+    teacher_engine: Any, data_root: Path, monkeypatch: pytest.MonkeyPatch, recover: bool
+) -> None:
+    from mi.annotation import triage
+    from mi.annotation.selection import SelectionPolicy
+    from mi.db.models import Document, Source
+    from tests.annotation.test_q11a_r2_recovery_db import _kill_triage_storage, _triage_env
+
+    body = "Contents\n\nMarkets ........ 7\n\n" + NEWS
+    (doc_id,) = _triage_env(teacher_engine, data_root, monkeypatch, [body])
+    mock = PanelMock()
+    if recover:
+        with monkeypatch.context() as interrupted:
+            _kill_triage_storage(interrupted)
+            with pytest.raises(RuntimeError, match="worker killed"):
+                run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
+    (report,) = run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
+    if recover:
+        assert any(call.endswith(":recovered=1") for call in report.recovered), report.recovered
+    assert len(mock.requests) == 1
+    (decision,) = rows(teacher_engine, AnnotationTriage, AnnotationTriage.document_id == doc_id)
+    assert decision.status == "ok"
+    assert decision.template_sha == triage.TRIAGE_TEMPLATE_SHA
+    (doc,) = rows(teacher_engine, Document, Document.id == doc_id)
+    (source,) = rows(teacher_engine, Source, Source.id == doc.source_id)
+    q11k = triage.triage_document(
+        doc, source_slug=source.slug, policy=SelectionPolicy(), v5_q11k=True
+    )
+    assert q11k.text == NEWS
+    assert decision.features["input_meta"] == {**q11k.meta, "lead_skip_kinds": ["toc"]}
+    assert decision.input_signature == triage._input_signature(q11k, triage.TRIAGE_TEMPLATE_SHA)
+
+
+@pytest.mark.parametrize(
+    "renderer", ["original_v5", "expanded_v5", "line_v5", "v5_q11k", "v4", "v6_q11m", "v7"]
+)
 def test_recovery_of_archived_lead_after_detector_and_policy_change(
     teacher_engine: Any, data_root: Path, monkeypatch: Any, renderer: str
 ) -> None:
@@ -155,9 +199,11 @@ def test_recovery_of_archived_lead_after_detector_and_policy_change(
     from mi.llm.prompt import sha256_hex
     from tests.annotation.test_q11a_r2_recovery_db import _kill_triage_storage, _triage_env
 
-    if renderer == "expanded_v5":
+    if renderer == "v6_q11m":
+        body = "Contents Page\nFirst entry 2\nSecond entry 3\n\n" + NEWS * 5
+    elif renderer == "expanded_v5":
         body = "Contents of the leaked memo concerns markets and its implications for investors.\n\nCredits: Research"
-    elif renderer == "line_v5":
+    elif renderer in ("line_v5", "v5_q11k"):
         body = "Contents\n" + "Markets ........ 7\n" * 200 + (NEWS + "\n") * 500
     else:
         body = "Contents\n\nMarkets ........ 7\n\n" + NEWS * 5
@@ -168,7 +214,21 @@ def test_recovery_of_archived_lead_after_detector_and_policy_change(
     mock = PanelMock()
     restore = _kill_triage_storage(monkeypatch)
     with monkeypatch.context() as old:
-        if renderer == "v4":
+        if renderer == "v7":
+            old.setattr(triage, "TRIAGE_PROMPT", triage.TRIAGE_PROMPT_V7)
+            old.setattr(triage, "TRIAGE_PROMPT_VERSION", "triage-v7")
+            old.setattr(triage, "TRIAGE_TEMPLATE_SHA", sha256_hex(triage.TRIAGE_PROMPT_V7.strip()))
+        elif renderer == "v6_q11m":
+            old.setattr(triage, "TRIAGE_PROMPT", triage.TRIAGE_PROMPT_V6)
+            old.setattr(triage, "TRIAGE_PROMPT_VERSION", "triage-v6")
+            old.setattr(triage, "TRIAGE_TEMPLATE_SHA", sha256_hex(triage.TRIAGE_PROMPT_V6.strip()))
+            original = triage.triage_document
+
+            def render_v6(*args, **kwargs):
+                return original(*args, **{**kwargs, "v6_q11m": True})
+
+            old.setattr(triage, "triage_document", render_v6)
+        elif renderer == "v4":
             old.setattr(triage, "TRIAGE_PROMPT", triage.TRIAGE_PROMPT_V4)
             old.setattr(triage, "TRIAGE_PROMPT_VERSION", "triage-v4")
             old.setattr(triage, "TRIAGE_TEMPLATE_SHA", sha256_hex(triage.TRIAGE_PROMPT_V4.strip()))
@@ -178,29 +238,27 @@ def test_recovery_of_archived_lead_after_detector_and_policy_change(
                 return original(*args, **{**kwargs, "legacy": True})
 
             old.setattr(triage, "triage_document", render_v4)
-        elif renderer == "expanded_v5":
-            old.setattr(
-                triage,
-                "_lead",
-                lambda text, limit: (
-                    text[text.index("Credits:") :][:limit],
-                    text.index("Credits:"),
-                    False,
-                ),
-            )
-        elif renderer == "line_v5":
-            # A single >20,000-character block originally left the excerpt at offset zero.
-            old.setattr(triage, "_lead", lambda text, limit: (text[:limit], 0, False))
         else:
-            old.setattr(triage, "_lead", triage._old_lead)
+            old.setattr(triage, "TRIAGE_PROMPT", triage.TRIAGE_PROMPT_V5)
+            old.setattr(triage, "TRIAGE_PROMPT_VERSION", "triage-v5")
+            old.setattr(triage, "TRIAGE_TEMPLATE_SHA", sha256_hex(triage.TRIAGE_PROMPT_V5.strip()))
+            original = triage.triage_document
+            option = "previous_v5" if renderer == "line_v5" else renderer
+
+            def render_v5(*args, **kwargs):
+                return original(*args, **{**kwargs, option: True})
+
+            old.setattr(triage, "triage_document", render_v5)
         with pytest.raises(RuntimeError, match="worker killed"):
             run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
+    assert len(mock.requests) == 1
     restore()
     write_panel_config(
         {"selection": {"lead_chars": 400}, "seats": {"triage-gpt-6-luna": triage_seat()}}
     )
     (report,) = run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
-    assert len(mock.requests) == (2 if renderer == "v4" else 1), report.recovered
+    assert "recovered=1" in " ".join(report.recovered), report.recovered
+    assert len(mock.requests) == 2  # Recovery plus the new v6 decision.
     decisions = rows(
         teacher_engine,
         AnnotationTriage,
@@ -209,13 +267,21 @@ def test_recovery_of_archived_lead_after_detector_and_policy_change(
     )
     recovered = [d for d in decisions if d.provenance["policy"]["lead_chars"] == 200]
     assert len(recovered) == 1 and recovered[0].status == "ok"
-    assert recovered[0].prompt_version == ("triage-v4" if renderer == "v4" else "triage-v5")
+    assert recovered[0].prompt_version == (
+        "triage-v4"
+        if renderer == "v4"
+        else "triage-v6"
+        if renderer == "v6_q11m"
+        else "triage-v7"
+        if renderer == "v7"
+        else "triage-v5"
+    )
     if renderer == "line_v5":
         (decision,) = recovered
         assert decision.features["input_meta"]["lead_offset"] == 0
         assert decision.features["input_meta"]["front_matter_only"] is False
         run_panel(teacher_engine, gate=gate(), route_options_hook=hook(mock))
-        assert len(mock.requests) == 1
+        assert len(mock.requests) == 2
 
 
 @pytest.mark.parametrize("audit_first", [False, True])

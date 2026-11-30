@@ -359,3 +359,56 @@ def test_cli_missing_build_detector_is_structured_and_fail_closed(
     assert decision["allowed"] is False
     assert decision["reason"] == ("seat_mode_off" if mode == "off" else "build_lane_active")
     assert decision["build_lane_reason"] == "missing_build_lane_detection"
+
+
+def test_revalidate_cli_passes_options_and_renders_changes(monkeypatch):
+    from datetime import date
+    from types import SimpleNamespace
+
+    import sqlalchemy.orm
+
+    from mi.annotation import store
+    from mi.db import engine as db_engine
+
+    class FakeSession:
+        def __init__(self, engine):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def begin(self):
+            return self
+
+    engine = SimpleNamespace(dispose=lambda: None)
+    monkeypatch.setattr(db_engine, "make_engine", lambda: engine)
+    monkeypatch.setattr(sqlalchemy.orm, "Session", FakeSession)
+    calls = []
+    monkeypatch.setattr(
+        store,
+        "revalidate_annotations",
+        lambda session, since, **kwargs: (
+            calls.append((since, kwargs))
+            or [
+                {
+                    "id": "abc:0",
+                    "before": "drop",
+                    "after": "keep",
+                    "reason": "actual_without_comparator",
+                }
+            ]
+        ),
+    )
+    result = runner.invoke(annotate_app, ["revalidate", "--since", "2025-01-01", "--seat", "sol"])
+    assert result.exit_code == 0, result.output
+    assert calls == [(date(2025, 1, 1), {"seat": "sol"})]
+    assert "abc:0: drop -> keep (actual_without_comparator)" in result.output
+
+
+def test_revalidate_apply_is_not_an_option():
+    result = runner.invoke(annotate_app, ["revalidate", "--since", "2025-01-01", "--apply"])
+    assert result.exit_code != 0
+    assert "No such option" in result.output

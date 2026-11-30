@@ -1,0 +1,80 @@
+[
+ {
+  "case": "trial7-sonnet-006",
+  "doc_id": "01a21a96-f508-7d7c-857a-16f501ff616d",
+  "expected_not_bound": "RU.GOVT_YIELD.10Y",
+  "entity": {
+   "kind": "rate",
+   "measure": "bond yield (weekly)",
+   "char_end": 2844,
+   "label_en": null,
+   "direction": 1,
+   "magnitude": 1.0,
+   "sentiment": -0.1,
+   "view_call": null,
+   "char_start": 2692,
+   "confidence": 0.8,
+   "sector_code": null,
+   "signal_type": "actual",
+   "canonical_id": "RU.GOVT_YIELD.10Y",
+   "target_masked": false,
+   "evidence_quote": "Доходности «коротких» ОФЗ с\nдюрацией до года за неделю\nснизились в среднем на 14-18\nб.п., а доходности ОФЗ с\nдюрацией более 10 лет\nподросли на 8-10 б.п.",
+   "unresolved_text": "10-ти\nлетних ОФЗ",
+   "expected_horizon": "unspecified",
+   "resolved_target_id": "RU.GOVT_YIELD.10Y",
+   "resolved_unresolved_text": "10-ти\nлетних ОФЗ"
+  },
+  "stored": {
+   "annotation_id": "01a22a71-7746-7128-923d-1486511c8d60",
+   "ordinal": 0,
+   "kind": "rate",
+   "canonical_id": "RU.GOVT_YIELD.10Y",
+   "target_id": "RU.GOVT_YIELD.10Y",
+   "unresolved_text": "10-ти\nлетних ОФЗ",
+   "direction": 1,
+   "magnitude": 1.0,
+   "expected_horizon": "unspecified",
+   "confidence": 0.8,
+   "evidence_quote": "Доходности «коротких» ОФЗ с\nдюрацией до года за неделю\nснизились в среднем на 14-18\nб.п., а доходности ОФЗ с\nдюрацией более 10 лет\nподросли на 8-10 б.п."
+  }
+ },
+ {
+  "case": "trial7-sonnet-008",
+  "doc_id": "01a21a94-8e92-798b-820f-ae4656b54391",
+  "expected_not_bound": "RU.GOVT_YIELD.10Y",
+  "entity": {
+   "kind": "rate",
+   "measure": "bond yield (weekly)",
+   "char_end": 2603,
+   "label_en": null,
+   "direction": 1,
+   "magnitude": 2.0,
+   "sentiment": -0.4,
+   "view_call": null,
+   "char_start": 2489,
+   "confidence": 0.85,
+   "sector_code": null,
+   "signal_type": "actual",
+   "canonical_id": "RU.GOVT_YIELD.10Y",
+   "target_masked": false,
+   "evidence_quote": "Индикативные доходности ОФЗ\nза неделю показали рост, при\nэтом кривая доходностей ОФЗ\nсохранила восходящую динамику",
+   "unresolved_text": "10-ти\nлетних ОФЗ",
+   "expected_horizon": "unspecified",
+   "resolved_target_id": "RU.GOVT_YIELD.10Y",
+   "resolved_unresolved_text": "10-ти\nлетних ОФЗ"
+  },
+  "stored": {
+   "annotation_id": "01a22a71-778b-79b9-9c36-8d2ef9c9a896",
+   "ordinal": 0,
+   "kind": "rate",
+   "canonical_id": "RU.GOVT_YIELD.10Y",
+   "target_id": "RU.GOVT_YIELD.10Y",
+   "unresolved_text": "10-ти\nлетних ОФЗ",
+   "direction": 1,
+   "magnitude": 2.0,
+   "expected_horizon": "unspecified",
+   "confidence": 0.85,
+   "evidence_quote": "Индикативные доходности ОФЗ\nза неделю показали рост, при\nэтом кривая доходностей ОФЗ\nсохранила восходящую динамику"
+  }
+ }
+]

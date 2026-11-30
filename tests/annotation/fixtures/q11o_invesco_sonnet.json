@@ -1,0 +1,108 @@
+{
+  "text": "We are underweight US investment grade\n\nWe continue to be positive on Chinese onshore government bonds\n\nUK: Overweight\n\nAustralia: Overweight\n\nWe are overweight\nthe Chinese renminbi and Australian dollar.\n\nWe are underweight the euro and\nBritish pound.\n\nWe maintain a neutral stance on US interest rates.\n\nEurope: Neutral\n\nJapan: Neutral\n\nwe have downgraded\nour stance on the dollar from overweight to neutral\n\nWe are neutral the\nUS dollar and Japanese yen.",
+  "entities": [
+    {
+      "kind": "sector",
+      "measure": "allocation (credit)",
+      "direction": -1,
+      "signal_type": "positioning",
+      "evidence_quote": "We are underweight US investment grade",
+      "unresolved_text": "US investment grade"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 1,
+      "signal_type": "positioning",
+      "evidence_quote": "We continue to be positive on Chinese onshore government bonds",
+      "unresolved_text": "Chinese onshore government bonds"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 1,
+      "signal_type": "positioning",
+      "evidence_quote": "UK: Overweight",
+      "unresolved_text": "UK"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 1,
+      "signal_type": "positioning",
+      "evidence_quote": "Australia: Overweight",
+      "unresolved_text": "Australia"
+    },
+    {
+      "kind": "fx",
+      "measure": "allocation (currency)",
+      "direction": 1,
+      "signal_type": "positioning",
+      "evidence_quote": "We are overweight\nthe Chinese renminbi and Australian dollar.",
+      "unresolved_text": "renminbi"
+    },
+    {
+      "kind": "fx",
+      "measure": "allocation (currency)",
+      "direction": 1,
+      "signal_type": "positioning",
+      "evidence_quote": "We are overweight\nthe Chinese renminbi and Australian dollar.",
+      "unresolved_text": "Australian dollar"
+    },
+    {
+      "kind": "fx",
+      "measure": "allocation (currency)",
+      "direction": -1,
+      "signal_type": "positioning",
+      "evidence_quote": "We are underweight the euro and\nBritish pound.",
+      "unresolved_text": "euro"
+    },
+    {
+      "kind": "fx",
+      "measure": "allocation (currency)",
+      "direction": -1,
+      "signal_type": "positioning",
+      "evidence_quote": "We are underweight the euro and\nBritish pound.",
+      "unresolved_text": "British pound"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 0,
+      "signal_type": "positioning",
+      "evidence_quote": "We maintain a neutral stance on US interest rates.",
+      "unresolved_text": "US interest rates"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 0,
+      "signal_type": "positioning",
+      "evidence_quote": "Europe: Neutral",
+      "unresolved_text": "Europe"
+    },
+    {
+      "kind": "rate",
+      "measure": "allocation (rates)",
+      "direction": 0,
+      "signal_type": "positioning",
+      "evidence_quote": "Japan: Neutral",
+      "unresolved_text": "Japan"
+    },
+    {
+      "kind": "fx",
+      "measure": "allocation (currency)",
+      "direction": 0,
+      "signal_type": "positioning",
+      "evidence_quote": "we have downgraded\nour stance on the dollar from overweight to neutral",
+      "unresolved_text": "US dollar"
+    }
+  ],
+  "remaining_explicit_allocations": [
+    {
+      "direction": 0,
+      "evidence_quote": "We are neutral the\nUS dollar and Japanese yen.",
+      "unresolved_text": "Japanese yen"
+    }
+  ]
+}

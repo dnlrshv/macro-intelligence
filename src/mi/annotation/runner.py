@@ -66,6 +66,7 @@ from mi.annotation.triage import (
 )
 from mi.annotation.validation import (
     ALLOCATION_REMAINDER_FIELD,
+    DROP_ACTUAL_SIGN_MISMATCH,
     DROP_ACTUAL_WITHOUT_COMPARATOR,
     DROP_HEADING_TARGET_MISMATCH,
     DROP_INVALID_QUOTE,
@@ -605,12 +606,24 @@ REASK_SCHEMA: dict[str, Any] = {
 _REASK_QUOTE_PREVIEW = 300
 
 
-_ALLOCATION_REASK_PROMPT = f"""
+_ALLOCATION_REASK_PROMPT_V53 = f"""
 For documents with meta.allocation_remaining, return allocation_entities with only those
 remaining explicit house calls (at most {MAX_ENTITIES} rows). Copy each listed unresolved_text,
 evidence_quote and direction verbatim. Use the primary annotation's entity format with
 signal_type positioning and measure allocation. Include neutral allocations with direction 0.
 Never repeat earlier calls or add supporting observations. Return allocation_entities
+alongside any requested repairs. Omit quotes when the document has no quote_fixes.
+"""
+
+
+_ALLOCATION_REASK_PROMPT = f"""
+For documents with meta.allocation_remaining, return allocation_entities with only those
+remaining explicit house calls (at most {MAX_ENTITIES} rows). Copy each listed unresolved_text,
+evidence_quote and direction verbatim. Use the primary annotation's entity format with
+signal_type positioning and measure allocation for allocation calls. Use signal_type forecast
+and the stated measure for explicit house forecasts. Include neutral allocations with direction 0.
+Include relative preferences, front-end and curve positioning, and explicit house forecasts
+such as a weaker-yen view. Never repeat earlier calls or add supporting observations. Return allocation_entities
 alongside any requested repairs. Omit quotes when the document has no quote_fixes.
 """
 _ALLOCATION_ENTITY_LIST = {
@@ -620,7 +633,11 @@ _ALLOCATION_ENTITY_LIST = {
 
 
 def quote_reask_contract(
-    schema_version: str, *, include_allocations: bool = False, pre_q11l: bool = False
+    schema_version: str,
+    *,
+    include_allocations: bool = False,
+    pre_q11l: bool = False,
+    legacy_allocations: bool = False,
 ) -> tuple[str, dict[str, Any]]:
     if schema_version not in {"v3", "v4"}:
         return REASK_PROMPT, REASK_SCHEMA
@@ -663,7 +680,9 @@ Return one entry per requested index in the quotes array. Set unused evidence_qu
         },
     }
     if include_allocations:
-        return prompt + _ALLOCATION_REASK_PROMPT, _with_allocation_reply(schema)
+        return prompt + (
+            _ALLOCATION_REASK_PROMPT_V53 if legacy_allocations else _ALLOCATION_REASK_PROMPT
+        ), _with_allocation_reply(schema)
     return prompt, schema
 
 
@@ -724,33 +743,42 @@ If both fields are present in meta, return both summary_en and quotes in the sam
     return prompt, schema
 
 
-def _remaining_allocations(raw: Any, text: str) -> list[dict[str, Any]]:
+def _remaining_allocations(
+    raw: Any, text: str, *, kept_indexes: set[int] | None = None
+) -> list[dict[str, Any]]:
     if not isinstance(raw, Mapping):
         return []
     remaining, entities = raw.get(ALLOCATION_REMAINDER_FIELD), raw.get("entities")
     if not isinstance(remaining, list) or not remaining or not isinstance(entities, list):
         return []
+
+    def allocation_key(row: Mapping[str, Any], call: tuple[str, str, int]) -> tuple[str, str, int]:
+        name, quote, sign = call
+        asset = allocation_asset_class(
+            {**row, "unresolved_text": name, "evidence_quote": quote, "direction": sign}
+        )
+        return asset, normalise_text(name), sign
+
     covered = set()
-    for row in entities[:MAX_ENTITIES]:
+    for index, row in enumerate(entities if kept_indexes is not None else entities[:MAX_ENTITIES]):
         if (
-            isinstance(row, Mapping)
-            and is_allocation(row)
+            (kept_indexes is None or index in kept_indexes)
+            and isinstance(row, Mapping)
+            and (is_allocation(row) or row.get("signal_type") == "forecast")
             and type(row.get("direction")) is int
             and (call := explicit_allocation(row, text))
         ):
-            covered.add((normalise_text(call[0]), allocation_asset_class(row)))
-    if len(covered) < MAX_ENTITIES:
-        return []
+            covered.add(allocation_key(row, call))
     pending = []
     for row in remaining[:MAX_ENTITIES]:
         if not isinstance(row, Mapping) or not (call := explicit_allocation(row, text)):
             continue
         name, quote, sign = call
-        key = (normalise_text(name), allocation_asset_class(row))
+        key = allocation_key(row, call)
         if key not in covered and type(row.get("direction")) is int and row["direction"] == sign:
             covered.add(key)
             pending.append({"unresolved_text": name, "evidence_quote": quote, "direction": sign})
-    return pending
+    return pending if len(covered) > MAX_ENTITIES else []
 
 
 def _failing_quotes(
@@ -759,6 +787,7 @@ def _failing_quotes(
     schema_version: str,
     *,
     pre_q11l: bool = False,
+    resolution_cache: ResolutionCache | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Return the repairable entity fields for each document, for a single re-ask."""
     teacher = schema_version in {"v3", "v4"}
@@ -775,10 +804,12 @@ def _failing_quotes(
             reasons |= {
                 DROP_HEADING_TARGET_MISMATCH,
                 "allocation_sign_mismatch",
+                DROP_ACTUAL_SIGN_MISMATCH,
                 DROP_ACTUAL_WITHOUT_COMPARATOR,
             }
     failing: dict[str, list[dict[str, Any]]] = {}
-    resolution_cache: ResolutionCache = {}
+    if resolution_cache is None:
+        resolution_cache = {}
     for doc in batch:
         entry = items.get(str(doc.id))
         raw = entry.data if isinstance(entry, BatchItem) else entry
@@ -835,6 +866,7 @@ def _failing_quotes(
                         DROP_QUOTE_TOO_LONG,
                         DROP_HEADING_TARGET_MISMATCH,
                         "allocation_sign_mismatch",
+                        DROP_ACTUAL_SIGN_MISMATCH,
                         DROP_ACTUAL_WITHOUT_COMPARATOR,
                     }
                     or (heading is not None and heading[1] != entity.get("direction"))
@@ -880,18 +912,29 @@ def reask_documents(
             item = items[str(doc.id)]
             raw = item.data if isinstance(item, BatchItem) else item
             quote_items[str(doc.id)] = {**raw, "summary_en": "Summary unavailable."}
-    failing = _failing_quotes(batch, quote_items, schema_version, pre_q11l=pre_q11l)
+    resolution_cache: ResolutionCache = {}
+    failing = _failing_quotes(
+        batch, quote_items, schema_version, pre_q11l=pre_q11l, resolution_cache=resolution_cache
+    )
     out = []
     for doc in batch:
         key = str(doc.id)
         listed = failing.get(key)
-        item = items.get(key)
+        item = quote_items.get(key)
         raw = item.data if isinstance(item, BatchItem) else item
-        remaining = (
-            _remaining_allocations(raw, doc.clean_text or "")
-            if not pre_q11l and schema_version == "v4"
-            else []
-        )
+        remaining = []
+        if not pre_q11l and schema_version == "v4":
+            _, outcome, _ = validate_for_schema(
+                raw,
+                doc,
+                schema_version,
+                session=object_session(doc),
+                _resolution_cache=resolution_cache,
+            )
+            if outcome is not None and outcome.ok:
+                remaining = _remaining_allocations(
+                    raw, doc.clean_text or "", kept_indexes=set(outcome.kept_indexes)
+                )
         if listed or remaining or doc.id in summaries:
             base = summaries.get(doc.id) or to_llm_document(doc)
             out.append(
@@ -935,9 +978,12 @@ def reask_records(
                 }
                 accepted = []
                 for row in answers[:MAX_ENTITIES]:
-                    if not isinstance(row, Mapping) or row.get("signal_type") != "positioning":
+                    if not isinstance(row, Mapping):
                         continue
-                    if canonical_measure(row.get("measure")) != "allocation":
+                    if row.get("signal_type") == "positioning":
+                        if canonical_measure(row.get("measure")) != "allocation":
+                            continue
+                    elif row.get("signal_type") != "forecast":
                         continue
                     match = explicit_allocation(row, doc.clean_text or "")
                     if (
