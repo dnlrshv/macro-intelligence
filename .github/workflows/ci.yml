@@ -25,8 +25,8 @@ jobs:
           - shard: llm-scoring-importers
             paths: tests/llm tests/scoring tests/importers
           - shard: ops-night-window
-            # test_night_window.py can kill an xdist worker and hang the run (private issue #396);
-            # it is skipped here until that is fixed. The rest of tests/ops and tests/night_window run.
+            # test_night_window.py can kill an xdist worker and hang the run (private issue #396),
+            # so it runs in its own step below instead.
             paths: tests/ops tests/night_window --ignore=tests/ops/test_night_window.py
           - shard: rest
             paths: >-
@@ -68,3 +68,8 @@ jobs:
         run: |
           uv run pytest -m "not network" -rfE -n auto --dist loadgroup --max-worker-restart=2 ${{ matrix.paths }} || \
             uv run pytest -m "not network" -rfE --last-failed --last-failed-no-failures none ${{ matrix.paths }}
+      - name: test_night_window.py in isolation (non-blocking until private issue #396 is fixed)
+        if: ${{ matrix.shard == 'ops-night-window' && !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 15
+        run: uv run pytest -m "not network" -rfE -p no:xdist tests/ops/test_night_window.py
