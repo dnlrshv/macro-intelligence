@@ -36,9 +36,7 @@ def test_cli_render(short_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.undo()
 
     bad = tmp_path / "bad.toml"
-    bad.write_text(
-        HOST1_TOML.read_text().replace('data = "/Volumes/mi-archive"', 'data = "/tmp"')
-    )
+    bad.write_text(HOST1_TOML.read_text().replace('data = "/Volumes/mi-archive"', 'data = "/tmp"'))
     result = invoke(["ops", "render", "--config", str(bad), "--out", str(tmp_path / "x")])
     assert result.exit_code == 2
     assert not (tmp_path / "x").exists()
@@ -244,7 +242,9 @@ def test_cli_parity_report_and_verify_blobs(
             },
         )
 
-    dump_dir = dump_database(src_engine, archive / "backups" / "pg", stamp="20261201T120000Z-cutover")
+    dump_dir = dump_database(
+        src_engine, archive / "backups" / "pg", stamp="20261201T120000Z-cutover"
+    )
     target = new_database()
     monkeypatch.setenv("MI_PG_DSN", target)
     monkeypatch.setenv("MI_DATA_ROOT", str(archive))
