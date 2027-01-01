@@ -1,2875 +1,1062 @@
 [
   {
     "slug": "adam_smith_institute",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "adb_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "aew_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "alfa_public",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "allianzgi_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "amundi_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "antipodes_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "apollo_daily_spark",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "aqr_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "artisan_canvas",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "aspi_strategist",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "atlantic_council_energysource",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "atlantic_council_indeepth_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "atlantic_council_new_atlanticist",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "atlantic_council_ukrainealert",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "aton",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "aviva_investors_views",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "baird_am_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "banca_italia_temi",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bank_underground",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "banque_de_france_wp",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "barrons_lists_rankings",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "barrons_market_data",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "bbc_world_europe",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bbva_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "bcs_express",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "bellingcat",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "berenberg_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bernstein_pw_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bfi_working_papers",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bis_quarterly_review",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "blackrock_public",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "bnp_wealth_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bnpparibas_am_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bny_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "boc_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "boe_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bof_research",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bofa_institute",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": true
   },
   {
     "slug": "boj_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bostonfed_speeches",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "brandes_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "brookings_articles",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "brown_advisory_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bruegel_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "bundesbank_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ca_cib_etudes",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "caia_blog",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "capital_group_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "causeway_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cbonds_review",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cbr_analytics",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": true
   },
   {
     "slug": "cepa_articles",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ceps_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cfa_research_foundation",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cfr_economics",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cfr_reports",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "cifra_broker",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "citi_gps",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "cnb_working_papers",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "coface_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "columbia_threadneedle",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "conversable_economist",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "csis_analysis",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "dallas_fed_economics",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "dallasfed_economics",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "danske_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "db_wealth_cio",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "defense_news_europe",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "defense_one",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "deloitte_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "dodge_cox_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "dws_insights",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "e_international_relations",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "eastspring_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ebrd_chief_economist",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ecb_blog",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ecb_economic_bulletin",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ecfr_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "econbrowser_blog",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "eia_reports",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "epc_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "esma_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ethenea_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "expert_ra",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fed_beige_book",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "federated_hermes_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fedny_liberty_street",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fidelity_institutional_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "finam_intl",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "finam_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "first_eagle_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "foreign_policy_analysis",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fpa_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fpri_articles",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "frank_rg",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "frbsf_economic_letter",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fred_blog",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "freedom_broker_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "fsb_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ft_companies",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ft_lex",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ft_markets",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "ft_opinion",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ft_the_big_read",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "gam_investments",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "gazprombank_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "global_energy_monitor_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "gmo_research_library",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "goldman_sachs_public",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": true
   },
   {
     "slug": "goldman_sachs_research_hub",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "guggenheim_perspectives",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "harding_loevner_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "heisenberg_report",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "hennessy_funds_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "hermes_eos_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "hermes_investment_insights",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "hkexnews_latest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "hrw_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "hsbc_am_au",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "iea_oil_market_report",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "imf_publications",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "impax_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ing_think",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "insight_investment_perspectives",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "interfax_top_stories",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "invesco_emea",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "investfunds_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "istories_media",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "isw_research",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "jamestown_edm",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "janes_defence_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "janus_henderson_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "jpm_am_public",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "just_security",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "kiel_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "kkr_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "kyiv_post",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "lawfare_media",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "lazard_am_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "lazard_research",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "lgim_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "liberty_street_economics",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "lombard_odier_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "loomis_sayles_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "lord_abbett_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "macquarie_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "man_group_insights",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "marginal_revolution",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "matthews_asia_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "meduza_english",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "minfin_documents",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "minneapolis_fed_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "moex_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "morganstanley_im",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "morganstanley_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "moscow_times_en",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "mts_invest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "mufg_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "muzinich_opinions",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "mwi_westpoint",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "naked_capitalism",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "natixis_im_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "nber_digest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ncr_ratings",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "new_lines_institute",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "new_lines_magazine",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "nordea_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "norges_bank_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "novayagazeta_eu",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "nra_ratings",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "nuveen_insights",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "oaktree_memos",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "oilprice_energy",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "opec_reports",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "opendemocracy",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "opinio_juris",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "osw_publikacje",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "partners_group_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "pemberton_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "pgim_outlooks",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "pimco_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "politico_europe",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "prime_tass_russian_economics",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "project_syndicate_europe",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "pzena_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "quintet_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rand_research_reports",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rand_russia",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rba_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rba_speeches",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rbc_wealth_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "real_vision_blog",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "responsible_statecraft",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "rferl_russia",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "rferl_ukraine",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "richmond_fed_economic_brief",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "richmond_fed_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "riksbank_working_papers",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ritholtz_big_picture",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "robeco_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "ruffer_thinking",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "sarasin_thinking",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "sbercib_public",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "schroders_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "seafarer_commentary",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "sec_edgar_latest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "sei_thought_leadership",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "sfed_economic_letter",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "sinara_finance",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "sipri_publications",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "snb_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "solid_invest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "sprott_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "standard_chartered_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "stimson_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "swissre_sigma",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "task_and_purpose",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tax_foundation_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tbank_invest_public",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tcw_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "td_global_investments",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_ak47pfl",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_bcs_express",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_brokervtb",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_if_stocks",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_investheroes",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_macroresearch",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_markettwits",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_mkb_investments",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_moex_official",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_omyinvestments",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_profitking",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_russianmacro",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_sberinvest",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_thewallstreetpro",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tg_truevalue",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "the_bell_english",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "the_diplomat",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "the_insider_en",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "the_intercept",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "tikehau_views",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "tnsr_journal",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "transparency_international_news",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "trowe_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "uacrisis_en",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ubs_cio_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "ukrainian_economic_news_unn",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "unctad_tdr",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "vanguard_research",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "veles_cap",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "verdad_archive",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "voxeu_columns",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "war_on_the_rocks",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "waverton_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "wellington_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "western_asset_blog",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "william_blair_insights",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "wilson_center",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "wilson_center_russia_file",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "worldbank_gep",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success"
-    ]
+    "legacy": false
   },
   {
     "slug": "wsj_economy",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "wsj_finance",
-    "present": true,
-    "legacy": true,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": true
   },
   {
     "slug": "wsj_heard_on_the_street",
-    "present": true,
-    "legacy": false,
-    "enabled": true,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   },
   {
     "slug": "wsj_markets",
-    "present": true,
-    "legacy": false,
-    "enabled": false,
-    "health_reasons": [
-      "last_status=None",
-      "no_success",
-      "zero_window_yield"
-    ]
+    "legacy": false
   }
 ]

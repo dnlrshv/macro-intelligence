@@ -14,7 +14,7 @@ The reusable `mi collect diagnose <source>` implementation initially produced **
 
 - [Current Generation-2 receipts and supersession metadata](../tests/fixtures/source_recovery/diagnoses-gen2.json) supersede the 34 affected Generation-1 receipts and record per-source request budgets and justifications.
 - [Immutable Generation-1 sanitized receipts](../tests/fixtures/source_recovery/diagnoses.json) retain the original 803 requests (SHA-256 `fc83bc56d6ea6b1fdc934c34de27eed447c7d8b49299ff751f681bd4f998e17a`).
-- [Frozen inclusive runtime scope](../tests/fixtures/source_recovery/runtime-scope.json) records presence, enabled flag and health reasons.
+- [Frozen inclusive runtime scope](../tests/fixtures/source_recovery/runtime-scope.json) records which sources were in scope.
 - [Recorded fixture handling and strict audit](../tests/fixtures/source_recovery/README.md) explain minimization, synthetic fixtures, Generation-2 supersession and the retained `--original` failing timing assertion.
 - [Reviewed adapter configuration](../src/mi/collectors/source-recovery-2026-11.json) contains exact URL filters, selectors, budgets, fixture names and decisions.
 - Historical sanitized samples and the initial read-only health snapshot from the retired host2 interim were archived when canonical MI cut over to `host1` (2026-11-15). Tests never access publishers.

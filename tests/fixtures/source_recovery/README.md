@@ -1,8 +1,8 @@
 # Q8b recorded public discovery evidence
 
 The 2026-11-15 builder probed the union of all 265 unvisited runtime sources and the 19
-legacy names. All legacy names were present. `runtime-scope.json` freezes that inclusive
-read-only inventory; `diagnoses.json` retains every source's cumulative request receipts,
+legacy names. All legacy names were present. `runtime-scope.json` lists the sources
+in that scope, without their live status; `diagnoses.json` retains every source's cumulative request receipts,
 including robots, redirects, failed attempts and bounded follow-ups.
 
 `recorded/` contains sanitized and minimized public discovery samples for every recovered

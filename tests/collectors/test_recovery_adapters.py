@@ -111,7 +111,7 @@ def test_every_runtime_non_ok_and_legacy_source_has_an_explicit_reviewed_decisio
     legacy = {slug for slug, entry in CATALOGUE.items() if entry["legacy"]}
     assert len(legacy) == 19
     assert {row["slug"] for row in scope if row["legacy"]} == legacy
-    assert all(row["present"] for row in scope if row["legacy"])  # build-time registry: none absent
+    assert all(set(row) == {"slug", "legacy"} for row in scope)  # no live status: this is public
     for entry in CATALOGUE.values():
         assert entry["status"] in {"recovered", "disabled", "needs-owner"}
         assert entry["classification"] in CLASSIFICATIONS
